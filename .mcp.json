@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "mobbin": { "type": "http", "url": "https://api.mobbin.com/mcp" },
+    "watermelon": { "type": "http", "url": "https://mcp.watermelon.sh/mcp" }
+  }
+}
