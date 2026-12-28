@@ -13,16 +13,17 @@ await once(srv, 'listening');
 const plan = JSON.parse(fs.readFileSync(path.join(root, 'build/plan.json')));
 async function open() {
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
-  const p = await b.newPage(); p.on('pageerror', e => { console.error(e); process.exit(1); }); p.on('console', m => m.type() === 'error' && console.error(m.text()));
+  const p = await b.newPage(); p.on('pageerror', e => { console.error(e); if (mode !== 'stills') process.exit(1); }); p.on('console', m => m.type() === 'error' && console.error(m.text()));
   await p.goto(`http://127.0.0.1:${srv.address().port}/engine/film.html?w=${w}`); await p.waitForFunction('window.ready', null, { timeout: 120000 });
   return { b, shot: async t => Buffer.from(await p.evaluate(t => window.frame(t), t), 'base64') };
 }
 if (mode === 'stills') {
   const dir = path.join(root, 'out/stills'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const { b, shot } = await open(); let n = 0, t0 = Date.now();
-  for (const s of plan.scenes) for (const k of s.cut ? [s.cut * .4, s.cut * .8, s.cut + 1.5] : s.dur <= 1 ? [.6] : s.type === 'skyline' || s.type === 'train' || s.type === 'blast' ? [s.dur * .3, s.dur * .85] : s.type === 'stadium' ? [1.2, s.dur - 1] : [s.dur * .65])
-    fs.writeFileSync(path.join(dir, `${String(n++).padStart(2, '0')}_${s.type}.jpg`), await shot(s.start + k));
-  console.log(`${n} stills, ${((Date.now() - t0) / n / 1000).toFixed(2)}s each`); await b.close();
+  const jobs = [], t0 = Date.now(), only = process.env.ONLY && new RegExp(process.env.ONLY); let bad = 0;   // ONLY="forest|fort" checks part of the film
+  plan.scenes.forEach((s, i) => { for (const k of s.cut ? [s.cut * .4, s.cut * .8, s.cut + 1.5] : s.dur <= 1 ? [.6] : s.type === 'seq' ? [s.dur * .2, s.dur * .55] : s.type === 'shot' ? [s.person || s.scan ? s.dur * .72 : s.dur * .5, ...(s.scan ? [s.dur * .35] : [])] : s.type === 'skyline' || s.type === 'train' || s.type === 'blast' ? [s.dur * .3, s.dur * .85] : s.type === 'stadium' ? [1.2, s.dur - 1] : [s.dur * .65]) jobs.push([`${String(jobs.length).padStart(2, '0')}_${s.set ?? s.name ?? s.type}${s.light ? '_' + s.light : ''}.jpg`, s.start + k]); });
+  const todo = jobs.filter(j => !only || only.test(j[0])); let next = 0;
+  await Promise.all(Array.from({ length: Math.min(+workers, 4) }, async () => { const { b, shot } = await open(); for (let j; (j = todo[next++]);) try { fs.writeFileSync(path.join(dir, j[0]), await shot(j[1])); } catch (e) { bad++; console.error('FAILED', j[0], String(e).slice(0, 160)); } await b.close(); }));
+  console.log(`${todo.length - bad} stills, ${bad} failed, ${((Date.now() - t0) / 1000).toFixed(0)}s`); if (bad) process.exitCode = 1;
 } else {
   const N = Math.round(plan.duration * plan.fps), t0 = Date.now(), size = 48, parts = Math.ceil(N / size), dir = path.join(root, 'build/parts_' + mode);
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true }); let next = 0, done = 0;

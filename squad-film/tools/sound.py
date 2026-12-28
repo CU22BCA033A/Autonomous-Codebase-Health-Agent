@@ -69,6 +69,7 @@ def score(plan, vo, out):
     def pulse(t0, d, r, g=.34):
         for i, k in enumerate(np.arange(0, d-.01, .125 if g > .3 else .25)): add(pluck(r*[1, 1, 2, 1, 1.5, 1, 1.189, 2][i % 8])*(.6+.4*(i % 4 == 0)), t0+k, g, .4*(-1)**i)
     whoosh = lambda d=.7: filt(noise(d), [400, 3500], "band")*np.sin(np.pi*T(d)/d)**3
+    dawns = 0
     for n, s in enumerate(plan["scenes"]):
         t0, d, ty = s["start"], s["dur"], s["type"]
         if ty == "cold":
@@ -76,6 +77,46 @@ def score(plan, vo, out):
             add(filt(noise(3), 110)*np.exp(-T(3)*1.2), t0+1.5, 3)
             add(pad([36.7, 73.4], d+1), t0, .8)
         if ty == "empty": add(filt(noise(d+1), [200, 900], "band")*env(d+1, 2, 2), t0, .12); add(pad([73.4, 110, 146.8], d+1, 3, 2, 500), t0, .8); theme(t0+4, d-4, .22)
+        if ty in ("shot", "seq"):
+            st, p, q = s.get("set") or s.get("name"), s.get("person"), s.get("at", .9)
+            run = st in ("roof", "alley", "garage", "server", "carriage", "chase", "train"); dawn = p and s.get("credit") is False
+            if dawn:   # the morning after: open major chords, one per four beats
+                dawns += 1
+                if dawns % 4 == 1: ch = ([73.4, 110, 146.8, 185], [98, 123.5, 146.8, 196], [82.4, 123.5, 164.8, 196], [98, 130.8, 164.8, 220])[(dawns // 4) % 4]; add(pad(ch, 4.6, .08, .6, 2600), t0, 1.8); add(boom(2), t0, .5)
+                add(kick(), t0, .6); add(kick(), t0+.5, .5); add(snare(), t0+.5, .22); add(whoosh(.4), t0-.2, .3)
+            else:
+                r = roots[(n // 2) % 4]
+                if run: drums(t0, d, .5 if not p else .42); pulse(t0, d, r, .35); add(pad([r/2, r, r*1.5], d+.3, .1, .3, 900), t0, .9)
+                elif st in ("forest", "fort"): pulse(t0, d, r, .2); add(pad([r/2, r, r*1.189], d+.5, .4, .5, 650), t0, 1.1); [add(heart(), t0+k, .4) for k in np.arange(0, d, 1.)]
+                elif st in ("office", "relic"): add(pad([36.7, 73.4, 110], d+.5, .4, .5, 500), t0, 1.); [add(tick(), t0+k, .22, .4*(-1)**int(k*2)) for k in np.arange(0, d, .5)]
+                elif st == "hall": add(pad([36.7, 73.4, 110, 146.8], d+.6, .4, .6, 800), t0, 1.2); [add(heart(), t0+k, .45) for k in np.arange(0, d, 1.)]
+                if p:   # the stone lands in the next hands: a held breath, then the hit
+                    add(riser(min(q, 1.2)), t0+q-min(q, 1.2), .3); add(boom(2.2), t0+q, .6); add(braam(r/2, 2.2), t0+q, .28); add(np.sin(2*np.pi*1174.7*T(1.6))*np.exp(-T(1.6)*3.2)*.5+np.sin(2*np.pi*1764*T(1.6))*np.exp(-T(1.6)*4)*.25, t0+q, .13)
+                for f in s.get("run") or []:
+                    for k in np.arange(.1, d, .27): add(step_(), t0+k, .75, .3*(-1)**int(k/.27))
+                for z in s.get("sparks") or []: add(filt(noise(.7), 3000, "high")*np.exp(-T(.7)*6), t0+z.get("t", 0), .5, .4)
+            if s.get("rain"): add(filt(noise(d+.3), [900, 7500], "band")*env(d+.3, .15, .15), t0, .11); add(filt(noise(d+.3), 300)*env(d+.3, .15, .15), t0, .35)
+            for z in (s.get("strikes") or ([.9, 2.9] if s.get("light") == "lightning" else [])): add(filt(noise(3), 170)*np.exp(-T(3)*1.5), t0+z+.12, 2.4); add(filt(noise(.5), 1500, "high")*np.exp(-T(.5)*14), t0+z+.08, .5)
+            if st in ("fort", "hall") and not dawn:
+                c = np.zeros(int((d+.2)*SR)); ix = rng.integers(0, len(c)-600, int(d*26)); c[ix] = rng.uniform(.3, 1, len(ix)); add(filt(np.convolve(c, np.exp(-np.arange(500)/60.), "same")*noise(d+.2), [500, 6000], "band"), t0, .5); add(filt(noise(d+.2), 220)*env(d+.2, .2, .2), t0, .25)
+            if st == "forest" and not dawn: add(filt(noise(d+.4), [220, 900], "band")*env(d+.4, .4, .4)*(1+.4*np.sin(T(d+.4)*1.7)), t0, .2)
+            if st == "server" and not dawn: tt = T(d); add(np.sign(np.sin(2*np.pi*np.where((tt*1.655) % 1 < .5, 620, 466)*tt))*.05*env(d, .05, .1), t0, .55 if s.get("light") == "red" else .15)
+            if st in ("carriage", "train") and not dawn:
+                add(filt(noise(d+.3), [70, 420], "band")*env(d+.3, .2, .2), t0, .5); [(add(step_(), t0+k, .5, -.3), add(step_(), t0+k+.13, .4, .3)) for k in np.arange(0, d, .75)]
+            if st == "train": add(sum(np.sin(2*np.pi*f*T(1.8)) for f in (311, 370, 466, 554))*env(1.8, .1, .7)*.06, t0+.3, 1)
+            if st == "chase": tt = T(d); add(np.tanh(np.sin(2*np.pi*np.cumsum(70+45*((tt*.5) % 1))/SR)*3)*.13*env(d, .1, .3), t0, 1); add(whoosh(1.), t0+1, .6, -.7); add(whoosh(1.), t0+2.4, .6, .7)
+            if s.get("enter") == "whip" or s.get("exit") == "whip": add(whoosh(.6), t0+d-.35, .7)
+            if s.get("scan") or s.get("facescan"): [add(np.sin(2*np.pi*rng.choice([1175, 1760, 2349])*T(.05))*np.exp(-T(.05)*70), t0+k, .09, rng.uniform(-.8, .8)) for k in np.arange(.2, min(d, 4), .0625)]
+            if st == "seal":
+                h_ = s.get("hit", .6); shards = [(rng.uniform(0, 2.4)**1.0, rng.uniform(.2, .8)) for _ in range(46)]
+                rock = lambda: filt(noise(.35), rng.uniform(300, 1400))*np.exp(-T(.35)*22)
+                if s.get("reverse"):
+                    x = np.zeros(int((h_+.2)*SR))
+                    for a_, g_ in shards: y = rock()[::-1]; i = int(min(a_*1.75, h_-.4)*SR); x[i:i+len(y)] += y*g_
+                    add(x, t0, 1.1); add(riser(h_), t0, .8); add(boom(4), t0+h_, 1.7); add(pad([73.4, 110, 146.8, 185, 220], d-h_+2, .05, 1.8, 2400), t0+h_, 1.8)
+                else: add(riser(h_), t0, .5); add(boom(4), t0+h_, 1.8); add(braam(36.7, 4), t0+h_, .9); add(filt(noise(2), [80, 2500], "band")*np.exp(-T(2)*3), t0+h_, 1.2); [add(rock(), t0+h_+.25+a_, g_*.9, rng.uniform(-.7, .7)) for a_, g_ in shards]
+        if s.get("fireworks"):
+            for i in range(26): tt = 4.2+i*.42; add(filt(noise(1.2), 260)*np.exp(-T(1.2)*5), t0+tt+.25, 1.5, rng.uniform(-.7, .7)); add(filt(noise(.9), 3500, "high")*np.exp(-T(.9)*4)*(rng.random(int(.9*SR)) > .985), t0+tt+.7, 1.2, rng.uniform(-.8, .8))
         if ty == "skyline" and s["mode"] == "off":
             add(pad([36.7, 73.4, 77.8], d+.5, 1, .8, 500), t0, 1.2)
             for k in np.arange(4, d-.5, 1): add(boom(1.6), t0+k, .5, .3*(-1)**int(k)); add(buzz()[:SR//3], t0+k, .12)

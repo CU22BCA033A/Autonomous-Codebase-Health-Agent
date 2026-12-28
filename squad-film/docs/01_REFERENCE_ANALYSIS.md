@@ -18,10 +18,10 @@
 5. Longer is not a problem when there is a story: the longest film here is also the most watched. RCB's fan base explains part of that.
 
 ## How EIGHTEEN uses this
-- One mission in one sentence: stop the blackout before midnight.
-- The Commander is introduced last of the sixteen: the star entrance.
+- One mission in one sentence: get the stone home before midnight.
+- Players are met in the middle of the chase, by name and role only.
+- The captain is the last of the sixteen: the star entrance.
 - One owner opens the story, the other is its twist.
-- The shareable moment is the relay: sixteen people, sixteen verbs, one second each.
 
 ## Sources
 - [Yahoo Sports: Archer and the Royals video](https://sports.yahoo.com/cricket/articles/jofra-archer-appears-snub-psl-120020041.html)
@@ -32,4 +32,4 @@
 - [RR: squad film](https://www.youtube.com/watch?v=HCFTLhxLhfo), [KKR: The Heist Film](https://www.youtube.com/watch?v=Plvunbe6RqA), [LSG: Super Giants Assemble](https://www.youtube.com/watch?v=3SkiQ5ImSXY), [Punjab Kings](https://www.youtube.com/watch?v=uMGV2qUitZg)
 
 ## Launch idea borrowed from RCB
-Two teasers before the film: (1) the city going dark under Vesper's voice; (2) sixteen files landing on the table, faces hidden.
+Two teasers before the film: (1) the city going dark under Vesper's voice; (2) the Seal shattering, cut before the surviving piece is seen.

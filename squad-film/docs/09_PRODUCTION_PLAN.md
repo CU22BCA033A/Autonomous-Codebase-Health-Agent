@@ -1,21 +1,19 @@
-# Producer's plan
+# Production plan
 
-| Stage | Who | What | Done when |
-|---|---|---|---|
-| 1. Lock story | You | Watch the preview, change any line | You say "story locked" |
-| 2. Collect | You | Team details, photos, true facts, clips, voices | Checklist below is full |
-| 3. Casting | Claude | Cut out, check faces, choose a light for each person | Stills approved |
-| 4. Rewrite | Claude | Tune each line to the real person | Script approved |
-| 5. Rough cut | Claude | 5:00 draft with real faces | Notes given |
-| 6. Final | Claude | Full HD master, plus vertical cutdowns if wanted | Delivered |
+## What to send
+- [ ] Team name, logo (transparent PNG), two colours
+- [ ] Jersey, back view, without name or number
+- [ ] 16 players: name, role as it should appear ("RIGHT-HAND BATTER"), number, photo
+- [ ] 2 owners: name, title, photo, and a phone recording of their one line
+- [ ] Optional: a 10-second phone clip of any player, looking up into the lens. It replaces the photo in their shot
+- [ ] Everyone's permission to appear
 
-## Checklist
-- [ ] Team name, logo (transparent PNG), two colours, tagline, season
-- [ ] Team jersey: back view, no name or number, laid flat, plain background (plus a front view for reference)
-- [ ] Every player: name, role, shirt number, city, photo
-- [ ] Who plays which character (or one word about each person, and I will cast them)
-- [ ] Owners: name, title, photo, recorded lines
-- [ ] 10-second phone clips (optional, the biggest upgrade)
-- [ ] Vera's voice recorded (optional, the second biggest)
-- [ ] Language decided
-- [ ] Everyone has agreed to appear
+## Photo guide
+Waist up, 2000 pixels or taller, even soft light, plain background, arms inside the frame, serious face. Even light matters: the film adds its own.
+
+## Steps
+1. Put photos in `cast/photos/`, edit names and roles in `film.yaml`.
+2. `python make_film.py --stills` for one frame of every shot.
+3. `--draft`, then `--final` for 1080p.
+
+Locations only need rendering once (`bash blender/render_all.sh`, about two hours).

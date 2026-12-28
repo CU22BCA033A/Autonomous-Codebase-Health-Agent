@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { makeShots } from './shots.js';
 const W = +new URLSearchParams(location.search).get('w') || 960, H = W * 9 / 16;
 const plan = await (await fetch('/build/plan.json')).json(), team = plan.team;
 await Promise.all(['100px Anton', '600 100px Cinzel', '100px Barlow'].map(f => document.fonts.load(f)));
@@ -12,7 +13,7 @@ const wob = (t, s) => Math.sin(t * 1.1 + s) * .5 + Math.sin(t * 2.3 + s * 2.1) *
 const R = new T.WebGLRenderer({ preserveDrawingBuffer: true, antialias: false }); R.setSize(W, H, false); R.outputColorSpace = T.LinearSRGBColorSpace; document.body.append(R.domElement);
 const loader = new T.TextureLoader(), img = u => loader.loadAsync(u).then(t => (t.anisotropy = 8, t));
 const people = [...plan.players, ...plan.owners], tex = {};
-await Promise.all(people.map(async p => { tex[p.img.key] = { cut: await img(`/build/cast/${p.img.key}_cut.png`), photo: await img(`/build/cast/${p.img.key}_photo.jpg`) }; }));
+await Promise.all(people.map(async p => { tex[p.img.key] = { cut: await img(`/build/cast/${p.img.key}_cut.png`), nrm: await img(`/build/cast/${p.img.key}_nrm.png`), photo: await img(`/build/cast/${p.img.key}_photo.jpg`) }; }));
 const jersey = team.jersey ? (await img('/' + team.jersey)).image : null;
 const logo = team.logo ? await img('/' + team.logo) : null;
 
@@ -31,11 +32,13 @@ const ui = document.createElement('canvas'); ui.width = W; ui.height = H; const 
 const quad = plane(2, 2, null), qs = new T.Scene(), qc = new T.OrthographicCamera(-1, 1, 1, -1, 0, 1); quad.frustumCulled = false; qs.add(quad);
 const bright = shader('uniform sampler2D a;void main(){vec3 c=texture2D(a,u).rgb;gl_FragColor=vec4(max(c-.62,0.)*1.5,1.);}', { a: rt.texture });
 const blur = shader('uniform sampler2D a;uniform vec2 d;void main(){vec3 s=vec3(0);float w=0.;for(int i=-6;i<=6;i++){float k=exp(-float(i*i)/14.);s+=texture2D(a,u+d*float(i)).rgb*k;w+=k;}gl_FragColor=vec4(s/w,1.);}', { a: null, d: new T.Vector2() });
-const post = shader(`uniform sampler2D a,b,x;uniform float t,fade,flash;
+const post = shader(`uniform sampler2D a,b,x;uniform float t,fade,flash,wb;uniform vec3 gr;
 void main(){vec2 q=u-.5;float ca=dot(q,q)*.004;vec3 c=vec3(texture2D(a,u+q*ca).r,texture2D(a,u).g,texture2D(a,u-q*ca).b)+texture2D(b,u).rgb*.75;
+if(wb>.001){c=vec3(0.);for(int i=-8;i<=8;i++)c+=texture2D(a,u+vec2(float(i)/8.*wb,0.)).rgb;c=c/17.+texture2D(b,u).rgb*.5;}
+if(gr.z>0.){vec3 r=vec3(0.);float w=1.;for(int i=0;i<24;i++){vec2 p=mix(u,gr.xy,(float(i)+h(u*733.+t))/26.);r+=max(texture2D(a,p).rgb-.5,0.)*w;w*=.95;}c+=r/12.*gr.z;}
 c=mix(c,c*c*(3.-2.*clamp(c,0.,1.)),.3);float l=dot(c,vec3(.3,.59,.11));c+=mix(vec3(-.004,.006,.014),vec3(.014,.004,-.01),smoothstep(0.,.7,l));
 c*=1.-dot(q,q)*1.05;c+=flash;c+=(h(u*vec2(917.,613.)+fract(t*7.13)*91.)-.5)*.045;c*=fade;
-float y=abs(q.y);c*=1.-smoothstep(.3815,.3825,y);vec4 o=texture2D(x,u);c=c*(1.-o.a)+o.rgb;gl_FragColor=vec4(c,1.);}`, { a: rt.texture, b: b1.texture, x: uiT, t: 0, fade: 1, flash: 0 });
+float y=abs(q.y);c*=1.-smoothstep(.3815,.3825,y);vec4 o=texture2D(x,u);c=c*(1.-o.a)+o.rgb;gl_FragColor=vec4(c,1.);}`, { a: rt.texture, b: b1.texture, x: uiT, t: 0, fade: 1, flash: 0, wb: 0, gr: new T.Vector3() });
 [bright, blur, post].forEach(m => { m.depthTest = false; m.blending = T.NoBlending; });
 const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(qs, qc); };
 
@@ -136,9 +139,9 @@ function stage(p, i, gold, word) {
 const lower = (p, t, side, gold) => { const x = side > 0 ? 1770 : 150, al = side > 0 ? 'right' : 'left', k = out(t / .5), dx = (1 - k) * 60 * side; text(p.role, x + dx, 752, 38, { sp: 9, al, a: k, col: gold ? team.colors.accent : p.color || '#dfe4e8' }); text(p.name, x + dx * 2, 858, 112, { font: 'Anton', al, a: k, max: 820 }); };
 // Real footage of the player (their own performance), used full-frame in place of the photo close-up
 const clipScene = () => once('clip', () => { const sc = new T.Scene(), m = shader('uniform sampler2D a;uniform float k;void main(){gl_FragColor=vec4(texture2D(a,u).rgb*k,1.);}', { a: null, k: 1 }); m.vertexShader = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}'; const q = plane(2, 2, m); q.frustumCulled = false; sc.add(q); return { sc, m, c: newCam() }; });
-async function footage(s, t) {
+async function footage(s, t, clean) {
   const o = clipScene(), n = Math.min(s.person.clipFrames, Math.floor(t * plan.fps) + 1); o.m.uniforms.a.value?.dispose(); o.m.uniforms.a.value = await img(`/build/clips/${s.person.img.key}/${String(n).padStart(4, '0')}.jpg`);
-  o.m.uniforms.k.value = .92; text(typed(s.type === 'owner' ? 'THE CALLER' : `FILE ${String(s.idx + 1).padStart(3, '0')}`, t / .4), 150, 300, 62, { font: 'Anton' }); return [o, ss(0, .15, t)];
+  o.m.uniforms.k.value = .92; if (!clean) text(typed(s.type === 'owner' ? 'THE CALLER' : `FILE ${String(s.idx + 1).padStart(3, '0')}`, t / .4), 150, 300, 62, { font: 'Anton' }); return [o, ss(0, .15, t)];
 }
 function solo(s, t) {
   if (s.person.clipFrames && t < s.cut) return footage(s, t);
@@ -271,7 +274,7 @@ function lockers(s, t) {
 }
 // ---- ACTION SETS
 const full = (fs, un) => { const sc = new T.Scene(), m = shader(fs, un); m.vertexShader = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}'; const q = plane(2, 2, m); q.frustumCulled = false; sc.add(q); return { sc, m, c: newCam() }; };
-const poster = (p, own) => canvasTex(560, 840, (g, w, h) => { const col = own ? team.colors.accent : p.color || team.colors.primary, gd = g.createLinearGradient(0, 0, 0, h); gd.addColorStop(0, '#0a0c11'); gd.addColorStop(.75, col); g.fillStyle = gd; g.fillRect(0, 0, w, h); const im = tex[p.img.key].cut.image, f = p.img.face, k = 215 / f[3]; g.drawImage(im, w / 2 - (f[0] + f[2] / 2) * k, 250 - (f[1] + f[3] / 2) * k, im.width * k, im.height * k); const q = g.createLinearGradient(0, h * .55, 0, h); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.55, 'rgba(0,0,0,.88)'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, h * .55, w, h * .45); g.textAlign = 'center'; g.fillStyle = '#fff'; fit(g, p.name, '$px Anton', 92, w * .9); g.fillText(p.name, w / 2, 738); g.fillStyle = col; fit(g, p.codename || p.role, '$px Barlow', 50, w * .9); g.fillText(p.codename || p.role, w / 2, 802); });
+const poster = (p, own) => canvasTex(560, 840, (g, w, h) => { const col = own ? team.colors.accent : p.color || team.colors.primary, gd = g.createLinearGradient(0, 0, 0, h); gd.addColorStop(0, '#0a0c11'); gd.addColorStop(.75, col); g.fillStyle = gd; g.fillRect(0, 0, w, h); const im = tex[p.img.key].cut.image, f = p.img.face, k = 215 / f[3]; g.drawImage(im, w / 2 - (f[0] + f[2] / 2) * k, 250 - (f[1] + f[3] / 2) * k, im.width * k, im.height * k); const q = g.createLinearGradient(0, h * .55, 0, h); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.55, 'rgba(0,0,0,.88)'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, h * .55, w, h * .45); g.textAlign = 'center'; g.fillStyle = '#fff'; fit(g, p.name, '$px Anton', 92, w * .9); g.fillText(p.name, w / 2, 738); g.fillStyle = col; fit(g, p.credit || p.codename || p.role, '$px Barlow', 50, w * .9); g.fillText(p.credit || p.codename || p.role, w / 2, 802); });
 function skyline(s, t) {
   const fin = s.mode === 'on', o = once('sky' + s.mode, () => {
     const sc = new T.Scene(), c = newCam(); c.fov = 46; c.updateProjectionMatrix(); const U = { w: { value: 0 }, on: { value: fin ? 1 : 0 }, t: { value: 0 }, p: { value: PRI } };
@@ -288,7 +291,7 @@ function skyline(s, t) {
   });
   const k = t / s.dur; o.U.t.value = t; o.d.material.uniforms.t.value = t; let fl = 0;
   if (!fin) { o.U.w.value = 14 - (t - s.dur * .3) / (s.dur * .6) * 14; o.U.on.value = 1; o.c.position.set(Math.sin(t * .3) * 1.5, mix(34, 22, ss(0, 1, k)), mix(66, 5, k)); o.c.lookAt(Math.sin(t * .22) * 8, mix(16, 17, k), mix(66, 5, k) - 60); o.c.rotateZ(Math.sin(t * .4) * .05); }
-  else { o.U.w.value = (t - 1) * 3.6; o.S.forEach(([m, i]) => { const q = t - 1.5 - i * .22; m.uniforms.i.value = q < 0 ? 0 : q < .2 ? (rnd(Math.floor(q * 24) + i) > .5 ? 1 : .15) : 1; }); const e = ss(0, 1, k); o.c.position.set(mix(-9, 0, e), mix(7, 27, e), mix(2, 27, e)); o.c.lookAt(0, mix(20, 27, e), -50); fl = t > 1 ? Math.exp(-(t - 1) * 6) * .3 : 0; }
+  else { o.U.w.value = (t - 1) * 3.6; o.S.forEach(([m, i]) => { const q = t - 1.5 - i * .22; m.uniforms.i.value = q < 0 ? 0 : q < .2 ? (rnd(Math.floor(q * 24) + i) > .5 ? 1 : .15) : 1; }); const e = ss(0, 1, k); o.c.position.set(mix(-9, 0, e), mix(7, 27, e), mix(2, 27, e)); o.c.lookAt(0, mix(20, 27, e), -50); fl = (t > 1 ? Math.exp(-(t - 1) * 6) * .3 : 0) + (s.fireworks ? fireworks(o, t) : 0); }
   return [o, ss(0, .6, t), fl];
 }
 function clock(s, t) {
@@ -342,10 +345,22 @@ c=mix(c,st*.8,smoothstep(.452,.448,d));c*=1.-.75*ring(d,.45,.007);c=mix(c,st*1.2
 c*=1.-.7*ring(d,.372,.005);float seg=smoothstep(.02,.0,abs(fract((a+r)/1.0472)-.5)-.44);c*=mix(1.,.72,seg*step(d,.37)*step(.2,d));c=mix(c,st*1.5,ring(d,.195,.014));for(int i=0;i<5;i++){float an=float(i)*1.2566+r*2.2;vec2 dir=vec2(cos(an),sin(an));float l=dot(p,dir);float w=abs(p.x*dir.y-p.y*dir.x);c=mix(c,st*1.9,smoothstep(.012,.009,w)*step(0.,l)*step(l,.235));c=mix(c,vec3(.42,.44,.48)*(.6+.6*br),smoothstep(.021,.018,length(p-dir*.24)));}c=mix(c,st*2.1,smoothstep(.062,.058,d));
 float g=op*op*.95;float gap=smoothstep(g+.004,g-.004,d);float ray=.6+.4*n(vec2(a*9.,t*.5));vec3 wl=vec3(.88,.95,1.);c+=wl*op*.55*exp(-max(0.,d-g)*5.)*ray;c=mix(c,wl*1.25,gap*step(.001,op));c*=smoothstep(1.15,.35,d);gl_FragColor=vec4(c,1.);}`, { t: 0, r: 0, op: 0, bo: 0 })); const U = o.m.uniforms, st = Math.min(6, Math.max(0, (t - .3) / .25)), q = Math.floor(st) + ss(.3, 1, st % 1); U.t.value = t; U.r.value = q * .26 + ss(1.8, 3, t) * 2; U.bo.value = ss(1.9, 2.6, t); U.op.value = ss(3, s.dur - .3, t) * .92; return [o, ss(0, .2, t), ss(s.dur - 1.2, s.dur, t) * .75];
 }
-const kinds = { skyline, clock, dossier, code, blast, sky, train, vault,  empty: stadium, phone, road, map, ticket, tunnel, lockers,  cold, board: boardScene, turn: boardScene, hero: solo, owner: solo, squad, chosen, stadium, title, stinger };
+const glowTex = canvasTex(128, 128, (g, w) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, '#fff'); q.addColorStop(.18, 'rgba(255,255,255,.55)'); q.addColorStop(.5, 'rgba(255,255,255,.12)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, w); });
+const { shot: setShot, seq, burst } = makeShots({ R, W, H, plan, tex, img, NOISE, text, g, ss, out, mix, clamp, rnd, wob, dust, ACC, canvasTex, U: { glowTex, accent: team.colors.accent, post } });
+async function shot(s, t) {   // a real clip, when supplied, plays in place of the photograph
+  const p = s.person; if (!p?.clipFrames || s.credit === false) return setShot(s, t);
+  const r = await footage(s, t, true), a = out((t - 1) / .45); text(p.name, 170 - (1 - a) * 40, 800, 88, { font: 'Anton', a, sp: 2 }); text(p.role, 170 - (1 - a) * 40, 850, 34, { a: ss(1.2, 1.5, t), sp: 7 }); return r;
+}
+// Fireworks over the finale: particle shells with drag, gravity and twinkle
+const SHELLS = Array.from({ length: 26 }, (_, i) => ({ t: 4.2 + i * .42 + rnd(i) * .3, x: (rnd(i + 9) - .5) * 88, y: 44 + rnd(i + 21) * 20, z: -52 - rnd(i + 31) * 24, c: [[1, .55, .15], [1, .12, .18], [.35, .65, 1], [1, .85, .5], [.3, 1, .6]][i % 5], v: 17 + rnd(i + 3) * 13 }));
+function fireworks(o, t) {
+  o.fw ??= SHELLS.map((f, i) => { const b = burst(420, i * 131, 34), u = b.material.uniforms; b.position.set(f.x, f.y, f.z); u.c.value.set(...f.c); u.sp.value = f.v; u.gr.value = 3.2; u.li.value = 2.3; o.sc.add(b); return b; });
+  let k = 0; o.fw.forEach((b, i) => { const q = t - SHELLS[i].t; b.visible = q > 0 && q < 3; b.material.uniforms.q.value = q; if (q > 0) k += Math.exp(-q * 6); }); return k * .07;
+}
+const kinds = { shot, seq, skyline, clock, dossier, code, blast, sky, train, vault,  empty: stadium, phone, road, map, ticket, tunnel, lockers,  cold, board: boardScene, turn: boardScene, hero: solo, owner: solo, squad, chosen, stadium, title, stinger };
 window.frame = async time => {
   const s = plan.scenes.findLast(s => time >= s.start - 1e-6), t = Math.max(0, time - s.start); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(W / 1920, 0, 0, W / 1920, 0, 0);
-  const [o, fade = 1, flash = 0] = await kinds[s.type](s, t);
+  post.uniforms.wb.value = 0; post.uniforms.gr.value.z = 0; const [o, fade = 1, flash = 0] = await kinds[s.type](s, t);
   for (const [a, b, c, who] of plan.caps) if (time >= a && time < b + .25) text(c, 960, 1016, 36, { al: 'center', col: who === plan.narrator ? '#e4e7ea' : /^(owner|caller)/.test(who) ? team.colors.accent : who === 'vesper' ? '#ff6a5c' : who === '' ? team.colors.accent : '#9fb3c2', a: ss(a, a + .15, time) });
   uiT.needsUpdate = true; R.setClearColor('#000'); R.setRenderTarget(rt); R.render(o.sc, o.c);
   pass(bright, b1); for (const r of [1, 2.2]) { blur.uniforms.a.value = b1.texture; blur.uniforms.d.value.set(6 * r / W, 0); pass(blur, b2); blur.uniforms.a.value = b2.texture; blur.uniforms.d.value.set(0, 6 * r / H); pass(blur, b1); }

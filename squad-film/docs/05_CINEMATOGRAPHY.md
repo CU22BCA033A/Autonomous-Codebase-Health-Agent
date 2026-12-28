@@ -1,25 +1,55 @@
-# Cinematography
+# Cinematography and lighting
 
-Frame 2.35:1 inside 16:9, 24 fps, fine grain, soft bloom, every cut on a 120 bpm beat.
+2.35:1 inside 16:9, 24 fps, every cut on a 120 bpm beat.
 
-| Set piece | Camera | Light |
+## Who is lit how
+| Shot | Place | Lighting |
 |---|---|---|
-| City blackout | Aerial between towers, darkness chasing the lens | Warm and cold windows dying block by block, red beacons left |
-| Countdown | Extreme close, shaking harder each time | Red digits only |
-| War room | Overhead glide as files land | One cold pool |
-| Expressway chase | Bumper height, weaving, banked turns | Streetlights strobing, tail lights |
-| Server room | Push into the screen | Green code; red DENIED turns green |
-| Bridge | Long lens, locked, then blast shake | Black, then fire on water |
-| Storm flight | Behind the aircraft, horizon rolling | Moon and lightning |
-| The Meridian | From the wheels, up and over the roof, at full speed | Red windows, amber lamps whipping past |
-| Vault | Perfect symmetry, slow push | Steel, then pure white |
-| Armoury | Lateral dolly, stops on the empty locker | One spot per shirt |
-| Midnight | Rising crane | The whole city, and eighteen lit portraits |
+| Owner One | Top floor | Venetian blinds |
+| 1 | Top floor | Practicals only |
+| 2 | Rooftop | Lightning flash |
+| 3 | Rooftop | Hard top light |
+| 4 | Neon alley | Coloured gels |
+| 5 | Alley doorway | Split lighting |
+| 6 | Garage | Sodium vapour |
+| 7 | Garage | Direct flash |
+| 8 | Grid control | Red emergency |
+| 9 | Grid control | Fluorescent, with face scan |
+| 10 | Night train | Passing lamps |
+| 11 | Last carriage | Low key |
+| 12 | Forest | Moonlight |
+| 13 | Deep forest | Flashlight |
+| 14 | Fort gate | Firelight |
+| 15 | Ramparts | Backlit silhouette, then reveal |
+| Final run | Hall | Candlelight |
+| 16, Captain | Hall | Underlighting, from the stone |
+| Owner Two | Hall | Rembrandt |
+| All sixteen again | The morning after | Golden hour, overcast, high key, clamshell, dappled |
 
-## Character coverage
-1. **Close-up**, half lit, five setups in rotation: swinging lamp, failing tube, sweep, side light, slash.
-2. **Snap reveal**, low angle, crew-colour edge light, codename the size of the frame, the crew's world moving behind: speed, code, fire or storm.
-3. **Relay**, one second: whip in, one verb.
+Rim light runs through every setup.
 
-## Phone clips (the biggest free upgrade)
-Dark room, one lamp at 45 degrees, 4K, 24 or 25 fps, 10 seconds each: (a) eyes down, slowly up into the lens; (b) glance at a ringing phone, then answer; (c) turn and leave the light. The film drops the clip into the close-up.
+## How a face is lit
+1. The photo is cut out. A check proves no pixel inside it changed.
+2. A depth scan of the photo produces a surface map.
+3. Lights are placed around that surface with soft shadows and ambient occlusion. They only brighten, darken or tint the photograph. Nothing is redrawn.
+
+## Techniques, and where to see them
+| Technique | Where |
+|---|---|
+| Ray tracing, soft shadows, ambient occlusion | Every location, chase, train, Seal |
+| Fractal trees, alpha-masked leaves | Forest, fort, train |
+| Displacement, voxel remeshing, stone wear, weathering | Fort and hall stonework |
+| Procedural textures, noise, normal and roughness | Every surface |
+| Boolean cutting, modular modelling | Car wheel arches, Seal carving, buildings, carriages |
+| Planar reflection | Wet roof, alley, grid control |
+| Flow map | Drifting fog |
+| Volumetric lighting | Hall shaft, forest, headlights |
+| Emissive lights and bloom | Neon, server lights, the stone |
+| Depth of field, focus pulls | Every player's entrance |
+| Fracture, rigid-body physics | The Seal bursting |
+| Reverse physics | The Seal rebuilding |
+| Point cloud, meshing | The drone scan of the fort |
+| Rigging | The running figure |
+| Particles, dust, embers, fireworks | Garage, hall, finale |
+| Physical sky (in place of an HDRI photo) | The morning after |
+| Light animation, colour grading | Throughout |

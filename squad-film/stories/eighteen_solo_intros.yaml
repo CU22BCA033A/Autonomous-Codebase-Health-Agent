@@ -1,0 +1,83 @@
+# EIGHTEEN: an action thriller. This is the one file to edit.
+title: "EIGHTEEN"
+target_seconds: 300
+locate_label: "LOCATED"
+team:
+  name: "TEAM NAME"
+  tagline: "SIXTEEN STRANGERS. TWO MASTERMINDS. ONE NIGHT."
+  season: "SEASON 2027"
+  logo: ""                 # cast/brand/logo.png (transparent PNG)
+  jersey: ""               # cast/brand/jersey_back.png: BACK of the shirt, blank, transparent PNG
+  jersey_text: "#ffffff"
+  colors: { primary: "#c8102e", accent: "#f2b64a" }
+
+# TEMP voices, all synthetic. Replace any line: { who: owner1, say: "caption", file: cast/voices/x.wav }
+voices:
+  vera:   { voice: bf_emma,    speed: 0.95, lang: en-gb }            # mission control, narrates
+  vesper: { voice: bm_lewis,   speed: 0.84, lang: en-gb, fx: phone } # the voice on every screen
+  owner1: { voice: am_michael, speed: 0.92, lang: en-us }            # to be recorded by the real owner
+  owner2: { voice: bm_lewis,   speed: 0.84, lang: en-gb }            # to be recorded by the real owner
+narrator: vera
+
+crews:   # each crew has its own colour and its own world behind the character
+  ROAD:   { color: "#ff9a2e", world: 1 }
+  GHOSTS: { color: "#25d6a8", world: 2 }
+  FORCE:  { color: "#ff4322", world: 3 }
+  SKY:    { color: "#4c92ff", world: 4 }
+
+# codename = the giant word. verb = their one job in the climax. line = Vera's introduction.
+players:
+  - { name: "PLAYER ONE",      codename: "DRIVER",    crew: ROAD,   skill: "GETAWAY",         verb: "DRIVE",   number: 1,  city: "CITY A", photo: "", clue: "NEVER BEEN CAUGHT",     line: "The Driver. Never asks where. Only how fast." }
+  - { name: "PLAYER TWO",      codename: "RIDER",     crew: ROAD,   skill: "PURSUIT",         verb: "CHASE",   number: 2,  city: "CITY B", photo: "", clue: "11 BROKEN BONES",       line: "The Rider. Eleven broken bones. Zero brakes." }
+  - { name: "PLAYER THREE",    codename: "MECHANIC",  crew: ROAD,   skill: "ENGINEER",        verb: "REPAIR",  number: 3,  city: "CITY C", photo: "", clue: "TALKS TO ENGINES",      line: "The Mechanic. Machines confess everything to those hands." }
+  - { name: "PLAYER FOUR",     codename: "COMPASS",   crew: ROAD,   skill: "NAVIGATOR",       verb: "FIND",    number: 4,  city: "CITY D", photo: "", clue: "NO MAP. NO PHONE",      line: "The Compass. Knows every road in the city. Even the ones that aren't there." }
+  - { name: "PLAYER FIVE",     codename: "CIPHER",    crew: GHOSTS, skill: "HACKER",          verb: "HACK",    number: 5,  city: "CITY E", photo: "", clue: "STOLE A SATELLITE",     line: "The Cipher. Stole a satellite at fifteen. Gave it back, with a thank you note." }
+  - { name: "PLAYER SIX",      codename: "LOCKSMITH", crew: GHOSTS, skill: "SAFECRACKER",     verb: "UNLOCK",  number: 6,  city: "CITY F", photo: "", clue: "19 VAULTS. 0 ALARMS",   line: "The Locksmith. Nineteen vaults. Not one alarm." }
+  - { name: "PLAYER SEVEN",    codename: "CHAMELEON", crew: GHOSTS, skill: "CON ARTIST",      verb: "DECEIVE", number: 7,  city: "CITY G", photo: "", clue: "9 PASSPORTS",           line: "The Chameleon. Nine passports. One smile. You would believe all of them." }
+  - { name: "PLAYER EIGHT",    codename: "SHADOW",    crew: GHOSTS, skill: "INFILTRATOR",     verb: "VANISH",  number: 8,  city: "CITY H", photo: "", clue: "NO IMAGE ON CAMERA",    line: "The Shadow. You have already walked past this one. Twice." }
+  - { name: "PLAYER NINE",     codename: "HAMMER",    crew: FORCE,  skill: "BREACHER",        verb: "BREAK",   number: 9,  city: "CITY I", photo: "", clue: "DOES NOT KNOCK",        line: "The Hammer. Thinks of a locked door as a suggestion." }
+  - { name: "PLAYER TEN",      codename: "FUSE",      crew: FORCE,  skill: "DEMOLITION",      verb: "IGNITE",  number: 10, city: "CITY J", photo: "", clue: "ALWAYS CALM",           line: "The Fuse. Always calm. That is the part that should worry you." }
+  - { name: "PLAYER ELEVEN",   codename: "SHIELD",    crew: FORCE,  skill: "PROTECTOR",       verb: "PROTECT", number: 11, city: "CITY K", photo: "", clue: "NEVER STEPPED BACK",    line: "The Shield. Has never once taken a step back." }
+  - { name: "PLAYER TWELVE",   codename: "MEDIC",     crew: FORCE,  skill: "COMBAT DOCTOR",   verb: "SAVE",    number: 12, city: "CITY L", photo: "", clue: "CARRIES ONE NAME",      line: "The Medic. Lost one patient, years ago. Still carries the name." }
+  - { name: "PLAYER THIRTEEN", codename: "PILOT",     crew: SKY,    skill: "ANYTHING WITH WINGS", verb: "FLY", number: 13, city: "CITY M", photo: "", clue: "LICENCE: REVOKED",      line: "The Pilot. Grounded for life. Flies anyway." }
+  - { name: "PLAYER FOURTEEN", codename: "CLIMBER",   crew: SKY,    skill: "HIGH ACCESS",     verb: "CLIMB",   number: 14, city: "CITY N", photo: "", clue: "NO ROPE FOUND",         line: "The Climber. Afraid of only one thing. The ground." }
+  - { name: "PLAYER FIFTEEN",  codename: "ROOKIE",    crew: SKY,    skill: "UNKNOWN",         verb: "JUMP",    number: 15, city: "CITY O", photo: "", clue: "NOT ON THE LIST",       line: "The Rookie. Nobody called. Came anyway." }
+  - { name: "PLAYER SIXTEEN",  codename: "COMMANDER", crew: SKY,    skill: "LEADER",          verb: "LEAD",    number: 16, city: "CITY P", photo: "", clue: "RETIRED 5 YEARS AGO",   line: "And the one they would all follow. The Commander. Five years ago, swore never to come back." }
+owners:
+  - { name: "OWNER ONE", codename: "ARCHITECT", role: "THE ARCHITECT", intro: "THE ARCHITECT", photo: "" }
+  - { name: "OWNER TWO", codename: "GHOST",     role: "THE GHOST",     intro: "THE VOICE",     photo: "" }
+
+# gap = seconds of silence between lines. plain text = the narrator. Others: [who, "words"]. type crew / relay expand to every member of that crew.
+scenes:
+  - { act: "ACT ONE: LIGHTS OUT", type: skyline, mode: "off", min: 11, slug: "EXT. THE CITY, NIGHT", action: "Ten million lights. Then a voice on every screen, and the districts die one by one.", shot: "Aerial, gliding between towers as darkness chases the camera",
+      lines: [[vesper, "Good evening. At midnight, I turn off your city. Forever."], "Nobody knew the face. Everybody knew the voice. Vesper."] }
+  - { type: clock, min: 5, from: 17999, slug: "INSERT. THE COUNTDOWN", action: "Five hours. Every clock in the city shows the same number.", shot: "Extreme close, red digits, shaking", lines: ["Five hours. No army could reach the switch in time."] }
+  - { type: owner, who: 0, slug: "INT. TOP FLOOR, NO LIGHTS", action: "Blinds. A match-flame of gold. THE ARCHITECT turns from the window.", shot: "Venetian shadow, slow creep, then the snap", lines: [[owner1, "Then don't send an army. Send me sixteen people."]] }
+  - { type: dossier, min: 8, slug: "INT. WAR ROOM", action: "Sixteen files hit the table like playing cards.", shot: "Overhead glide as the cards land", lines: ["Sixteen names. They had never met.", "And every one of them had already said no to money."] }
+
+  - { act: "ACT TWO: THE SIXTEEN", type: road, chase: true, min: 6, slug: "EXT. EXPRESSWAY, NIGHT", action: "Three cars, one gap, two hundred and ten kilometres an hour.", shot: "Bumper-height pursuit, streetlights strobing", lines: ["First, the road."] }
+  - { type: crew, crew: ROAD, slug: "THE ROAD CREW", action: "Engine heat, amber light. Each looks up as the call comes in.", shot: "Close-up in half light, then whip out to the reveal against speeding light" }
+  - { type: code, min: 6, slug: "INT. A SERVER ROOM THAT DOES NOT EXIST", action: "A wall of falling code. Something is already inside it.", shot: "Push into the screen until it fills the frame", lines: ["Then, the ones who leave no trace."] }
+  - { type: crew, crew: GHOSTS, slug: "THE GHOSTS", action: "Cold green light. Faces that prefer not to be seen.", shot: "Side light, tilted frames, reveals out of code" }
+  - { type: blast, min: 6, slug: "EXT. A BRIDGE, NIGHT", action: "Silence. A spark. Then no bridge.", shot: "Long lens, locked. The blast shakes the camera", lines: ["Then, the ones who do."] }
+  - { type: crew, crew: FORCE, slug: "THE FORCE", action: "Embers falling. Nobody flinches.", shot: "Low angles, fire behind" }
+  - { type: sky, min: 6, slug: "EXT. ABOVE THE STORM", action: "An unregistered aircraft drops through lightning.", shot: "Flying through cloud, horizon rolling", lines: ["And the ones who fell from the sky."] }
+  - { type: crew, crew: SKY, slug: "THE SKY TEAM", action: "Wind and lightning. The last to arrive is the one they were all waiting for.", shot: "Heroic low angle. The Commander gets the longest hold" }
+
+  - { act: "ACT THREE: THE MERIDIAN", type: train, min: 11, slug: "EXT. THE MERIDIAN EXPRESS, NIGHT", action: "An armoured train, no lights, no stops. The switch is in the last carriage.", shot: "Skimming over the roof at full speed", lines: ["The switch was on a train that never stops.", "Eleven minutes to midnight. So they did not ask it to."] }
+  - { type: relay, crew: ROAD, slug: "THE RELAY: ROAD", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
+  - { type: blast, min: 3, slug: "EXT. THE LAST BRIDGE", action: "The track behind them disappears.", shot: "Same angle as before, closer" }
+  - { type: relay, crew: FORCE, slug: "THE RELAY: FORCE", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
+  - { type: sky, min: 3, slug: "EXT. ABOVE THE TRAIN", action: "The aircraft matches speed. A door opens.", shot: "Diving through cloud" }
+  - { type: relay, crew: SKY, slug: "THE RELAY: SKY", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
+  - { type: clock, min: 3, from: 19, slug: "INSERT. THE COUNTDOWN", action: "Nineteen seconds.", shot: "Extreme close, shaking harder" }
+  - { type: relay, crew: GHOSTS, slug: "THE RELAY: GHOSTS", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
+  - { type: vault, min: 8, gap: 3.4, slug: "INT. LAST CARRIAGE, THE VAULT", action: "Bolts draw back. The door opens on pure white light.", shot: "Symmetrical, slow push into the opening", lines: ["Midnight. The door opened.", "And there was no switch."] }
+
+  - { act: "ACT FOUR: EIGHTEEN", type: phone, min: 7, slug: "INT. THE VAULT", action: "Just a phone, ringing.", shot: "Table-level, slow push", text: "VESPER", sub: "INCOMING", lines: [[vesper, "Sixteen strangers. Not one of you turned back."]] }
+  - { type: owner, who: 1, slug: "INT. THE VAULT", action: "The voice, no longer on a phone, is in the room. THE GHOST steps into the light.", shot: "Mirror of the Architect's entrance", lines: [[owner2, "I never wanted the city. I wanted the people who would save it."]] }
+  - { type: chosen, min: 6, slug: "BLACK", action: "Silence. Just the words.", shot: "Title cards", lines: ["You can buy talent.", "You cannot buy this."] }
+  - { type: lockers, min: 9, last: { name: "YOU", number: "?" }, slug: "INT. THE ARMOURY", action: "One shirt for each of them. At the end of the row, a locker with no owner.", shot: "Long lateral dolly along the shirts, stopping on the last", lines: ["Sixteen lockers were waiting.", "And one more. With no name on it. Yet."] }
+  - { type: skyline, mode: "on", min: 15, lead: 1.6, slug: "EXT. THE CITY, MIDNIGHT", action: "District by district the lights return, and the faces of all eighteen burn across the towers.", shot: "Rising crane, light racing toward camera", lines: ["And then, the lights came back.", "And the city learned their names."] }
+  - { type: title, min: 6, slug: "TITLE", action: "Team name. Tagline.", shot: "Smoke, embers, brass" }
+  - { type: stinger, min: 6, text: "INCOMING CALL", sub: "VESPER", punch: "ONE SEAT LEFT.", slug: "TAG. BLACK", action: "A phone buzzes. This time it is yours.", shot: "Text only" }

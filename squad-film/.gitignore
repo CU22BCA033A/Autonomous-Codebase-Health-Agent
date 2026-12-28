@@ -9,3 +9,4 @@ cast/voices/*
 cast/brand/*
 !cast/*/.gitkeep
 __pycache__/
+.venv-blender/

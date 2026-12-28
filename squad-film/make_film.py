@@ -35,7 +35,7 @@ def write_script(cfg, beats):
 
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group()
-    g.add_argument("--draft", action="store_true"); g.add_argument("--final", action="store_true"); g.add_argument("--stills", action="store_true")
+    g.add_argument("--draft", action="store_true"); g.add_argument("--final", action="store_true"); g.add_argument("--stills", action="store_true"); g.add_argument("--audio", action="store_true")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--config", default="film.yaml"); a = ap.parse_args()
     cfg = yaml.safe_load((ROOT / a.config).read_text()); B = ROOT / "build"; B.mkdir(exist_ok=True); (ROOT / "out").mkdir(exist_ok=True)
     for k in ("logo", "jersey"):
@@ -48,6 +48,10 @@ def main():
     # crew / relay scenes expand to one scene per member, using that member's own line or verb
     script = []
     for q in cfg["scenes"]:
+        if q["type"] == "montage":   # one beat each, a different look for every face
+            for i, p in enumerate(cfg["players"]): lk = q["looks"][i % len(q["looks"])]; script.append(dict({k: v for k, v in q.items() if k not in ("looks", "lines", "act") or (i == 0 and k != "looks")}, **lk, type="shot", person=p, credit=False, min=q.get("each", 1), slug=f"{q['slug']}: {p['name']}"))
+            continue
+        if q["type"] == "shot" and "who" in q: q = dict(q, person=cfg["owners"][int(q["who"][1:]) - 1] if q["who"][0] == "o" else cfg["players"][int(q["who"][1:]) - 1])
         if q["type"] not in ("crew", "relay"): script.append(q); continue
         crew = [(i, p) for i, p in enumerate(cfg["players"]) if p.get("crew") == q["crew"]]
         if not crew: raise SystemExit(f"{q['slug']}: no players in crew {q['crew']}")
@@ -61,7 +65,7 @@ def main():
         if c: p.update(color=c["color"], world=c["world"], role=p.get("role") or p["skill"])
     beats = []   # one per script scene, before timing is fixed
     for q in script:
-        at, caps, takes = q.get("lead", .8), [], []
+        at, caps, takes = q.get("lead", .4 if q["type"] in ("shot", "seq") else .8), [], []
         for ln in q.get("lines", []):
             if not ln: continue
             ln = dict(who=cfg.get("narrator", "meera"), say=ln) if isinstance(ln, str) else dict(who=ln[0], say=ln[1]) if isinstance(ln, list) else ln
@@ -80,29 +84,31 @@ def main():
     # land on the target: quiet shots breathe first, one second at a time so cuts stay on the beat
     want = cfg.get("target_seconds"); have = sum(b[1] for b in beats)
     if want and have > want: print(f"  ! Script runs {have}s, over the {want}s target. Trim lines or lower the squad run's 'each'.")
-    room = [b for k in range(4) for b in beats if b[0]["type"] in ("hero", "owner", "stadium", "lockers", "ticket", "tunnel", "map", "road", "empty", "board", "skyline", "train", "dossier", "vault", "phone")]
+    room = [b for k in range(4) for b in beats if b[0]["type"] in ("hero", "owner", "stadium", "lockers", "ticket", "tunnel", "map", "road", "empty", "board", "skyline", "train", "dossier", "vault", "phone") or (b[0]["type"] == "shot" and b[1] > 4 and k < 2)]
     for b in room[:max(0, (want or 0) - have)]: b[1] += 1
     scenes, vo, t = [], [], 0.0
     for q, dur, caps, takes in beats:
         vo += [(x, t + c[0]) for x, c in zip(takes, caps)]
-        base = {k: q[k] for k in ("act", "slug", "action", "shot", "move", "text", "place", "sub", "mode", "from", "chase", "last", "punch", "word") if k in q}
+        base = {k: q[k] for k in ("act", "slug", "action", "shot", "move", "text", "place", "sub", "mode", "from", "chase", "last", "punch", "word", "fireworks", "set", "cam", "light", "x", "y", "face", "enter", "exit", "at", "credit", "stone", "rain", "leaves", "sparks", "embers", "run", "scan", "facescan", "strikes", "shake", "hit", "bright", "fog", "flip", "ray", "rayk", "hot", "fadein", "fadeout", "focus", "name", "to", "speed", "reverse", "zoom", "gain", "whip", "day") if k in q}
         if q["type"] == "squad_run":   # whole-second cuts, spread evenly
             marks = [round(i * dur / len(squad)) for i in range(len(squad) + 1)]
             for i, p in enumerate(squad): scenes.append(dict(base, type="squad", start=t + marks[i], dur=float(marks[i+1] - marks[i]), person=p, idx=i, caps=caps if i == 0 else []))
         else:
             s = dict(base, type=q["type"], start=t, dur=float(dur), caps=caps)
             if q["type"] in ("hero", "owner"): s.update(person=q.get("person") or (heroes if q["type"] == "hero" else cfg["owners"])[q["who"]], idx=q.get("idx", q.get("who")), cut=dur - (3. if "person" in q else 4.))
+            if q["type"] == "shot" and q.get("person"): s.update(person=q["person"])
             if q["type"] == "squad": s.update(person=q["person"], idx=q["idx"])
             scenes.append(s)
         t += dur
     if a.config == "film.yaml": write_script(cfg, beats)
     for s in scenes:
-        if s.get("cut") and s["person"].get("clip"): footage(s["person"], s["person"]["img"]["key"], s["cut"])
+        if s.get("person", {}).get("clip") and (s.get("cut") or s["type"] == "shot" and s.get("credit") is not False): footage(s["person"], s["person"]["img"]["key"], s.get("cut") or s["dur"])
     plan = dict(fps=FPS, duration=t, team=cfg["team"], locate=cfg.get("locate_label", "LAST SEEN"), narrator=cfg.get("narrator", "meera"), players=cfg["players"], owners=cfg.get("owners", []), scenes=scenes,
                 caps=[[s["start"] + c[0], s["start"] + c[1], *c[2:]] for s in scenes if s["type"] != "chosen" for c in s["caps"]])
     (B / "plan.json").write_text(json.dumps(plan)); print(f"Film length {t:.0f}s, {len(scenes)} scenes")
     if a.stills: return subprocess.run(["node", "engine/render.mjs", "stills", "960"], cwd=ROOT, check=True)
     sound.score(plan, vo, B / "mix.wav")
+    if a.audio: return print("Soundtrack:", B / "mix.wav")
     mode = "final" if a.final else "draft"; w = "1920" if a.final else "960"
     subprocess.run(["node", "engine/render.mjs", mode, w, str(a.workers)], cwd=ROOT, check=True)
     out = ROOT / f"out/squad_film_{mode}.mp4"

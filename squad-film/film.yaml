@@ -1,10 +1,9 @@
-# EIGHTEEN: an action thriller. This is the one file to edit.
+# EIGHTEEN: one night, one stone, sixteen pairs of hands. This is the one file to edit.
 title: "EIGHTEEN"
 target_seconds: 300
-locate_label: "LOCATED"
 team:
   name: "TEAM NAME"
-  tagline: "SIXTEEN STRANGERS. TWO MASTERMINDS. ONE NIGHT."
+  tagline: "SIXTEEN HANDS. ONE LIGHT."
   season: "SEASON 2027"
   logo: ""                 # cast/brand/logo.png (transparent PNG)
   jersey: ""               # cast/brand/jersey_back.png: BACK of the shirt, blank, transparent PNG
@@ -13,71 +12,91 @@ team:
 
 # TEMP voices, all synthetic. Replace any line: { who: owner1, say: "caption", file: cast/voices/x.wav }
 voices:
-  vera:   { voice: bf_emma,    speed: 0.95, lang: en-gb }            # mission control, narrates
+  vera:   { voice: bf_emma,    speed: 1.0,  lang: en-gb }            # mission control, in everyone's ear
   vesper: { voice: bm_lewis,   speed: 0.84, lang: en-gb, fx: phone } # the voice on every screen
   owner1: { voice: am_michael, speed: 0.92, lang: en-us }            # to be recorded by the real owner
   owner2: { voice: bm_lewis,   speed: 0.84, lang: en-gb }            # to be recorded by the real owner
 narrator: vera
 
-crews:   # each crew has its own colour and its own world behind the character
-  ROAD:   { color: "#ff9a2e", world: 1 }
-  GHOSTS: { color: "#25d6a8", world: 2 }
-  FORCE:  { color: "#ff4322", world: 3 }
-  SKY:    { color: "#4c92ff", world: 4 }
-
-# codename = the giant word. verb = their one job in the climax. line = Vera's introduction.
+# name + role is all that appears on screen. The order here is the order the stone travels.
+# Optional: clip: cast/photos/x.mp4 plays a real 10-second clip in place of the photo.
 players:
-  - { name: "PLAYER ONE",      codename: "DRIVER",    crew: ROAD,   skill: "GETAWAY",         verb: "DRIVE",   number: 1,  city: "CITY A", photo: "", clue: "NEVER BEEN CAUGHT",     line: "The Driver. Never asks where. Only how fast." }
-  - { name: "PLAYER TWO",      codename: "RIDER",     crew: ROAD,   skill: "PURSUIT",         verb: "CHASE",   number: 2,  city: "CITY B", photo: "", clue: "11 BROKEN BONES",       line: "The Rider. Eleven broken bones. Zero brakes." }
-  - { name: "PLAYER THREE",    codename: "MECHANIC",  crew: ROAD,   skill: "ENGINEER",        verb: "REPAIR",  number: 3,  city: "CITY C", photo: "", clue: "TALKS TO ENGINES",      line: "The Mechanic. Machines confess everything to those hands." }
-  - { name: "PLAYER FOUR",     codename: "COMPASS",   crew: ROAD,   skill: "NAVIGATOR",       verb: "FIND",    number: 4,  city: "CITY D", photo: "", clue: "NO MAP. NO PHONE",      line: "The Compass. Knows every road in the city. Even the ones that aren't there." }
-  - { name: "PLAYER FIVE",     codename: "CIPHER",    crew: GHOSTS, skill: "HACKER",          verb: "HACK",    number: 5,  city: "CITY E", photo: "", clue: "STOLE A SATELLITE",     line: "The Cipher. Stole a satellite at fifteen. Gave it back, with a thank you note." }
-  - { name: "PLAYER SIX",      codename: "LOCKSMITH", crew: GHOSTS, skill: "SAFECRACKER",     verb: "UNLOCK",  number: 6,  city: "CITY F", photo: "", clue: "19 VAULTS. 0 ALARMS",   line: "The Locksmith. Nineteen vaults. Not one alarm." }
-  - { name: "PLAYER SEVEN",    codename: "CHAMELEON", crew: GHOSTS, skill: "CON ARTIST",      verb: "DECEIVE", number: 7,  city: "CITY G", photo: "", clue: "9 PASSPORTS",           line: "The Chameleon. Nine passports. One smile. You would believe all of them." }
-  - { name: "PLAYER EIGHT",    codename: "SHADOW",    crew: GHOSTS, skill: "INFILTRATOR",     verb: "VANISH",  number: 8,  city: "CITY H", photo: "", clue: "NO IMAGE ON CAMERA",    line: "The Shadow. You have already walked past this one. Twice." }
-  - { name: "PLAYER NINE",     codename: "HAMMER",    crew: FORCE,  skill: "BREACHER",        verb: "BREAK",   number: 9,  city: "CITY I", photo: "", clue: "DOES NOT KNOCK",        line: "The Hammer. Thinks of a locked door as a suggestion." }
-  - { name: "PLAYER TEN",      codename: "FUSE",      crew: FORCE,  skill: "DEMOLITION",      verb: "IGNITE",  number: 10, city: "CITY J", photo: "", clue: "ALWAYS CALM",           line: "The Fuse. Always calm. That is the part that should worry you." }
-  - { name: "PLAYER ELEVEN",   codename: "SHIELD",    crew: FORCE,  skill: "PROTECTOR",       verb: "PROTECT", number: 11, city: "CITY K", photo: "", clue: "NEVER STEPPED BACK",    line: "The Shield. Has never once taken a step back." }
-  - { name: "PLAYER TWELVE",   codename: "MEDIC",     crew: FORCE,  skill: "COMBAT DOCTOR",   verb: "SAVE",    number: 12, city: "CITY L", photo: "", clue: "CARRIES ONE NAME",      line: "The Medic. Lost one patient, years ago. Still carries the name." }
-  - { name: "PLAYER THIRTEEN", codename: "PILOT",     crew: SKY,    skill: "ANYTHING WITH WINGS", verb: "FLY", number: 13, city: "CITY M", photo: "", clue: "LICENCE: REVOKED",      line: "The Pilot. Grounded for life. Flies anyway." }
-  - { name: "PLAYER FOURTEEN", codename: "CLIMBER",   crew: SKY,    skill: "HIGH ACCESS",     verb: "CLIMB",   number: 14, city: "CITY N", photo: "", clue: "NO ROPE FOUND",         line: "The Climber. Afraid of only one thing. The ground." }
-  - { name: "PLAYER FIFTEEN",  codename: "ROOKIE",    crew: SKY,    skill: "UNKNOWN",         verb: "JUMP",    number: 15, city: "CITY O", photo: "", clue: "NOT ON THE LIST",       line: "The Rookie. Nobody called. Came anyway." }
-  - { name: "PLAYER SIXTEEN",  codename: "COMMANDER", crew: SKY,    skill: "LEADER",          verb: "LEAD",    number: 16, city: "CITY P", photo: "", clue: "RETIRED 5 YEARS AGO",   line: "And the one they would all follow. The Commander. Five years ago, swore never to come back." }
+  - { name: "PLAYER ONE",      role: "RIGHT-HAND BATTER",      number: 1,  photo: "" }
+  - { name: "PLAYER TWO",      role: "LEFT-HAND BATTER",       number: 2,  photo: "" }
+  - { name: "PLAYER THREE",    role: "RIGHT-ARM FAST BOWLER",  number: 3,  photo: "" }
+  - { name: "PLAYER FOUR",     role: "LEFT-ARM SPINNER",       number: 4,  photo: "" }
+  - { name: "PLAYER FIVE",     role: "WICKETKEEPER BATTER",    number: 5,  photo: "" }
+  - { name: "PLAYER SIX",      role: "BATTING ALL-ROUNDER",    number: 6,  photo: "" }
+  - { name: "PLAYER SEVEN",    role: "LEFT-ARM FAST BOWLER",   number: 7,  photo: "" }
+  - { name: "PLAYER EIGHT",    role: "LEG SPINNER",            number: 8,  photo: "" }
+  - { name: "PLAYER NINE",     role: "RIGHT-HAND BATTER",      number: 9,  photo: "" }
+  - { name: "PLAYER TEN",      role: "BOWLING ALL-ROUNDER",    number: 10, photo: "" }
+  - { name: "PLAYER ELEVEN",   role: "RIGHT-ARM MEDIUM PACER", number: 11, photo: "" }
+  - { name: "PLAYER TWELVE",   role: "OFF SPINNER",            number: 12, photo: "" }
+  - { name: "PLAYER THIRTEEN", role: "RIGHT-ARM FAST BOWLER",  number: 13, photo: "" }
+  - { name: "PLAYER FOURTEEN", role: "LEFT-HAND BATTER",       number: 14, photo: "" }
+  - { name: "PLAYER FIFTEEN",  role: "MYSTERY SPINNER",        number: 15, photo: "" }
+  - { name: "PLAYER SIXTEEN",  role: "CAPTAIN",                number: 16, photo: "" }
 owners:
-  - { name: "OWNER ONE", codename: "ARCHITECT", role: "THE ARCHITECT", intro: "THE ARCHITECT", photo: "" }
-  - { name: "OWNER TWO", codename: "GHOST",     role: "THE GHOST",     intro: "THE VOICE",     photo: "" }
+  - { name: "OWNER ONE", role: "CO-OWNER", photo: "" }
+  - { name: "OWNER TWO", role: "CO-OWNER", photo: "" }
 
-# gap = seconds of silence between lines. plain text = the narrator. Others: [who, "words"]. type crew / relay expand to every member of that crew.
+# type shot: set (office garage alley server carriage forest fort hall roof), cam 0/1, light (see engine/shots.js), who p1..p16 / o1 o2,
+#   enter rack|walk|left|right|rise, move push|pull|left|right|rise|tilt|hand, x = where the face sits (-1 left .. 1 right), run = stunt silhouettes [x, y, z] in metres.
+# type seq: ray-traced animation. Plain text = the narrator. Others: [who, "words"].
 scenes:
-  - { act: "ACT ONE: LIGHTS OUT", type: skyline, mode: "off", min: 11, slug: "EXT. THE CITY, NIGHT", action: "Ten million lights. Then a voice on every screen, and the districts die one by one.", shot: "Aerial, gliding between towers as darkness chases the camera",
-      lines: [[vesper, "Good evening. At midnight, I turn off your city. Forever."], "Nobody knew the face. Everybody knew the voice. Vesper."] }
-  - { type: clock, min: 5, from: 17999, slug: "INSERT. THE COUNTDOWN", action: "Five hours. Every clock in the city shows the same number.", shot: "Extreme close, red digits, shaking", lines: ["Five hours. No army could reach the switch in time."] }
-  - { type: owner, who: 0, slug: "INT. TOP FLOOR, NO LIGHTS", action: "Blinds. A match-flame of gold. THE ARCHITECT turns from the window.", shot: "Venetian shadow, slow creep, then the snap", lines: [[owner1, "Then don't send an army. Send me sixteen people."]] }
-  - { type: dossier, min: 8, slug: "INT. WAR ROOM", action: "Sixteen files hit the table like playing cards.", shot: "Overhead glide as the cards land", lines: ["Sixteen names. They had never met.", "And every one of them had already said no to money."] }
+  - { act: "ACT ONE: THE BREAK", type: skyline, mode: "off", min: 10, slug: "EXT. THE CITY, NIGHT", action: "Ten million lights. A voice on every screen. The districts die one by one.", shot: "Aerial between towers, darkness chasing the camera",
+      lines: [[vesper, "Good evening. At midnight, I turn off your city. Forever."]] }
+  - { type: seq, name: seal, from: 1, to: 96, speed: 0.8, min: 5, hit: 0.75, shake: 1, rayk: .5, slug: "INT. THE OLD HALL", action: "The Seal, the stone heart that has kept the city lit for a thousand years. It cracks, glows, and bursts.", shot: "Locked wide. Real rigid-body physics", lines: [{ who: vesper, say: "I have already broken its heart." }] }
+  - { type: shot, set: office, cam: 0, who: o1, light: venetian, enter: rack, x: -.36, at: 1.3, min: 7, move: push, slug: "INT. TOP FLOOR, NO LIGHTS", action: "Blinds, city glow. Someone has been waiting in the dark for this call.", shot: "Rack focus from the window to the face, venetian shadow", lines: [[owner1, "Then you should have counted the pieces."]] }
+  - { type: seq, name: relic, from: 1, to: 120, min: 5, zoom: .1, rayk: .25, slug: "INSERT. THE LAST PIECE", action: "A shard of the Seal, still burning inside.", shot: "Macro, shallow focus, slow orbit", lines: ["One piece survived. It has to be home by midnight."] }
+  - { type: shot, set: office, cam: 1, who: p1, light: practicals, enter: right, stone: true, x: .34, at: .9, min: 5, move: left, exit: whip, slug: "INT. TOP FLOOR", action: "The stone changes hands for the first time.", shot: "Lit only by desk lamps and the stone", lines: ["You have five hours. Go."] }
 
-  - { act: "ACT TWO: THE SIXTEEN", type: road, chase: true, min: 6, slug: "EXT. EXPRESSWAY, NIGHT", action: "Three cars, one gap, two hundred and ten kilometres an hour.", shot: "Bumper-height pursuit, streetlights strobing", lines: ["First, the road."] }
-  - { type: crew, crew: ROAD, slug: "THE ROAD CREW", action: "Engine heat, amber light. Each looks up as the call comes in.", shot: "Close-up in half light, then whip out to the reveal against speeding light" }
-  - { type: code, min: 6, slug: "INT. A SERVER ROOM THAT DOES NOT EXIST", action: "A wall of falling code. Something is already inside it.", shot: "Push into the screen until it fills the frame", lines: ["Then, the ones who leave no trace."] }
-  - { type: crew, crew: GHOSTS, slug: "THE GHOSTS", action: "Cold green light. Faces that prefer not to be seen.", shot: "Side light, tilted frames, reveals out of code" }
-  - { type: blast, min: 6, slug: "EXT. A BRIDGE, NIGHT", action: "Silence. A spark. Then no bridge.", shot: "Long lens, locked. The blast shakes the camera", lines: ["Then, the ones who do."] }
-  - { type: crew, crew: FORCE, slug: "THE FORCE", action: "Embers falling. Nobody flinches.", shot: "Low angles, fire behind" }
-  - { type: sky, min: 6, slug: "EXT. ABOVE THE STORM", action: "An unregistered aircraft drops through lightning.", shot: "Flying through cloud, horizon rolling", lines: ["And the ones who fell from the sky."] }
-  - { type: crew, crew: SKY, slug: "THE SKY TEAM", action: "Wind and lightning. The last to arrive is the one they were all waiting for.", shot: "Heroic low angle. The Commander gets the longest hold" }
+  - { act: "ACT TWO: THE RUN", type: shot, set: roof, cam: 0, light: lightning, rain: true, strikes: [.35, 2.1], min: 4, move: hand, focus: 9, run: [{ from: [-6.5, 8.5, 0], to: [6, 7, 0], stone: true, jump: [.42, .66, 1.1] }], slug: "EXT. ROOFTOPS, STORM", action: "A figure with a light in its hands runs the edge of the city.", shot: "Handheld wide, lightning silhouettes" }
+  - { type: shot, set: roof, cam: 1, light: lightning, rain: true, strikes: [.9], min: 3, move: right, focus: 8, run: [{ from: [6.5, 9.5, 0], to: [-3.5, 7.5, 0] }, { from: [8.2, 10, 0], to: [-2, 8.6, 0] }, { from: [9.4, 9, 0], to: [-.6, 6.6, 0] }], slug: "EXT. ROOFTOPS, BEHIND", action: "Three hunters. No light in their hands.", shot: "Low, tracking against them", lines: [[vesper, "Find the light."]] }
+  - { type: shot, set: roof, cam: 1, who: p2, light: lightning, strikes: [.7, 2.6], rain: true, enter: rise, stone: true, x: -.32, at: .75, min: 5, move: rise, slug: "EXT. ROOFTOPS", action: "Over the parapet and into the lightning.", shot: "Low angle, the strike reveals the face", lines: ["They are on the roof behind you."] }
+  - { type: shot, set: roof, cam: 1, light: lightning, rain: true, strikes: [1.1], min: 3, move: hand, focus: 7, run: [{ from: [-4.5, 5.6, 0], to: [6.5, 7.5, 0], stone: true, jump: [.2, .62, 1.7] }], slug: "EXT. ROOFTOPS, THE GAP", action: "Too far to jump. Jumps.", shot: "From below, frozen by lightning" }
+  - { type: shot, set: roof, cam: 0, who: p3, light: hardtop, rain: true, enter: walk, stone: true, x: .3, at: .9, min: 5, move: push, exit: whip, slug: "EXT. ROOFTOPS, THE EDGE", action: "A searchlight pins the next pair of hands. One look down. The stone drops.", shot: "Hard top light, straight down", lines: ["Drop it. Trust me."] }
+  - { type: shot, set: alley, cam: 0, light: gels, rain: true, min: 4, move: hand, focus: 9, run: [{ from: [-.6, 15, 0], to: [.3, 3.2, 0], stone: true, rim: "#ff4fa0" }], slug: "EXT. NEON ALLEY", action: "Caught before it hits the ground. Already running.", shot: "Long lens, running into camera, reflections in the wet" }
+  - { type: shot, set: alley, cam: 0, who: p4, light: gels, rain: true, enter: left, stone: true, x: -.3, at: .8, min: 5, move: tilt, slug: "EXT. NEON ALLEY", action: "Pink on one side, blue on the other. No hesitation.", shot: "Two coloured gels, dutch tilt", lines: ["Left. No. Your other left."] }
+  - { type: shot, set: alley, cam: 1, light: gels, rain: true, min: 3, move: left, focus: 7, run: [{ from: [-1.6, 13, 0], to: [.9, 3.4, 0], rim: "#35d6ff" }, { from: [.4, 15, 0], to: [1.7, 4.6, 0], rim: "#ff4fa0" }], slug: "EXT. NEON ALLEY, SECONDS LATER", action: "The hunters come through the same puddles.", shot: "Ankle height" }
+  - { type: shot, set: alley, cam: 1, who: p5, light: split, enter: rack, stone: true, x: .34, at: .9, min: 5, move: right, exit: whip, slug: "EXT. ALLEY, A DOORWAY", action: "Half a face in the dark. The hand-over takes less than a second.", shot: "Split light" }
+  - { type: shot, set: garage, cam: 0, who: p6, light: sodium, enter: walk, stone: true, x: -.34, at: 1, min: 5, move: push, sparks: [{ at: [3.6, 6.8, 1.4], t: .3 }, { at: [3.6, 6.8, 1.4], t: 1.5 }], slug: "INT. GARAGE", action: "Sparks, engine heat, a red car with its bonnet still warm.", shot: "Sodium light", lines: ["The keys are in it."] }
+  - { type: shot, set: garage, cam: 0, light: sodium, min: 3, move: hand, focus: 6, sparks: [{ at: [3.6, 6.8, 1.4], t: .2 }, { at: [-3, 7.6, 2], t: 1.2 }], run: [{ from: [-4.6, 4.2, 0], to: [-.6, 3.3, 0], stone: true, rim: "#ffb050" }], slug: "INT. GARAGE", action: "Across the bonnet, into the car.", shot: "Handheld, sparks falling" }
+  - { type: shot, set: garage, cam: 1, who: p7, light: flash, enter: rack, stone: true, x: .32, at: .9, min: 4, move: pull, hot: true, lines: ["Seat belt."], slug: "INT. GARAGE", action: "Headlights. Full beam.", shot: "Direct flash, straight into the face" }
+  - { type: seq, name: chase, from: 1, to: 96, min: 4, shake: .25, whip: true, zoom: .1, slug: "EXT. EXPRESSWAY", action: "Two cars, one gap.", shot: "Bumper height, wet road, motion blur" }
+  - { type: road, chase: true, min: 4, slug: "EXT. EXPRESSWAY", action: "The gap closes.", shot: "Pursuit point of view", lines: ["Faster would be good."] }
+  - { type: clock, min: 3, from: 7199, slug: "INSERT. THE COUNTDOWN", action: "Two hours.", shot: "Extreme close, red digits" }
+  - { type: shot, set: server, cam: 0, light: red, min: 4, move: hand, focus: 8, run: [{ from: [.25, 14, 0], to: [-.15, 3, 0], stone: true, rim: "#ff5040" }], slug: "INT. GRID CONTROL", action: "Every alarm in the building, at once.", shot: "Corridor sprint in red strobes", lines: ["Somebody has to open the railway."] }
+  - { type: shot, set: server, cam: 0, who: p8, light: red, enter: walk, stone: true, x: .3, at: .9, min: 5, move: push, slug: "INT. GRID CONTROL", action: "Calm, in the middle of the noise.", shot: "Red emergency light, pulsing" }
+  - { type: shot, set: server, cam: 1, light: red, min: 3, move: left, focus: 7, run: [{ from: [-.3, 3.2, 0], to: [.4, 15, 0], stone: true, rim: "#ff5040" }], slug: "INT. GRID CONTROL", action: "Gone, down the long aisle.", shot: "Running away from camera" }
+  - { type: shot, set: server, cam: 1, who: p9, light: fluorescent, enter: rack, facescan: true, stone: true, x: -.34, at: 1.4, min: 6, move: left, exit: whip, slug: "INT. GRID CONTROL, BACK ROW", action: "Vesper's cameras scan the face, point by point. Too late. The gates are open.", shot: "Dying fluorescent tube, scan overlay", lines: [[vesper, "I can see you."], "Good. Smile."] }
+  - { type: seq, name: train, from: 1, to: 96, min: 4, shake: .2, slug: "EXT. NIGHT TRAIN", action: "The last train out of the city does not stop.", shot: "Tracking alongside through bare trees" }
+  - { type: shot, set: carriage, cam: 0, who: p10, light: streaks, enter: walk, stone: true, x: -.32, at: 1, min: 5, move: hand, slug: "INT. NIGHT TRAIN", lines: ["Tickets, please."], action: "Lamp after lamp sweeps the carriage.", shot: "Moving light, each lamp crossing the face" }
+  - { type: shot, set: carriage, cam: 0, light: streaks, min: 3, move: push, focus: 8, run: [{ from: [0, 14, 0], to: [0, 7, 0], kind: walk, rim: "#ffb060" }], slug: "INT. NIGHT TRAIN, THE AISLE", action: "A hunter, in no hurry at all.", shot: "Slow push. The only walk in the chase", lines: [[vesper, "There is nowhere left to run."]] }
+  - { type: shot, set: carriage, cam: 1, who: p11, light: lowkey, enter: rack, stone: true, x: .34, at: .9, min: 5, move: pull, slug: "INT. NIGHT TRAIN, LAST CARRIAGE", action: "The end of the line, and nobody is slowing down.", shot: "Low key, one source", lines: ["It does not stop there. So jump."] }
+  - { type: blast, min: 4, slug: "EXT. THE BRIDGE", action: "The bridge behind them goes.", shot: "Long lens, locked. The blast shakes the camera" }
 
-  - { act: "ACT THREE: THE MERIDIAN", type: train, min: 11, slug: "EXT. THE MERIDIAN EXPRESS, NIGHT", action: "An armoured train, no lights, no stops. The switch is in the last carriage.", shot: "Skimming over the roof at full speed", lines: ["The switch was on a train that never stops.", "Eleven minutes to midnight. So they did not ask it to."] }
-  - { type: relay, crew: ROAD, slug: "THE RELAY: ROAD", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
-  - { type: blast, min: 3, slug: "EXT. THE LAST BRIDGE", action: "The track behind them disappears.", shot: "Same angle as before, closer" }
-  - { type: relay, crew: FORCE, slug: "THE RELAY: FORCE", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
-  - { type: sky, min: 3, slug: "EXT. ABOVE THE TRAIN", action: "The aircraft matches speed. A door opens.", shot: "Diving through cloud" }
-  - { type: relay, crew: SKY, slug: "THE RELAY: SKY", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
+  - { act: "ACT THREE: THE DARK", type: shot, set: forest, cam: 0, light: moonlight, leaves: true, min: 5, move: hand, focus: 9, ray: [4, 19, 7], rayk: .5, run: [{ from: [-4.6, 7.4, 0], to: [4.8, 6.4, 0], stone: true, dur: 4 }], slug: "EXT. FOREST", action: "No road. No signal. One small light between the trees.", shot: "Wide, moonlight through fractal branches", lines: ["Eleven minutes. No road. No lights."] }
+  - { type: shot, set: forest, cam: 0, who: p12, light: moonlight, leaves: true, enter: rack, stone: true, x: .32, at: .9, min: 5, move: push, slug: "EXT. FOREST", lines: ["Do not breathe."], action: "Breath in the cold. Listening.", shot: "Moonlight, volumetric haze", ray: [4, 19, 7], rayk: .35 }
+  - { type: shot, set: forest, cam: 1, light: moonlight, leaves: true, min: 3, move: right, focus: 8, run: [{ from: [4.5, 9.5, 0], to: [-2.5, 6.6, 0], stone: true }, { from: [7.6, 11, 0], to: [.6, 8.2, 0] }, { from: [9, 9.6, 0], to: [2, 7.2, 0] }], slug: "EXT. FOREST, FASTER", action: "One light. Two shadows behind it.", shot: "Tracking through the trunks" }
+  - { type: shot, set: forest, cam: 1, who: p13, light: torch, enter: left, stone: true, x: -.32, at: .9, min: 5, move: hand, exit: whip, slug: "EXT. FOREST, DEEPER", action: "A torch beam finds a face. Friend.", shot: "Flashlight from camera", lines: ["That one is ours."] }
+  - { type: shot, set: fort, cam: 0, light: fire, scan: true, min: 6, move: hold, focus: 8, slug: "EXT. THE OLD FORT", action: "A drone maps it from the dark: points, then a mesh, then thousand-year-old stone.", shot: "Point cloud resolving into the real place", lines: ["There. Under the old fort."] }
+  - { type: shot, set: fort, cam: 0, who: p14, light: fire, embers: true, enter: walk, stone: true, x: -.32, at: 1, min: 5, move: push, slug: "EXT. THE FORT GATE", action: "Torches. The gate is already open.", shot: "Firelight" }
+  - { type: shot, set: fort, cam: 1, light: fire, embers: true, min: 3, move: hand, focus: 7, run: [{ from: [-3.4, 4.2, 0], to: [.6, 7, 0], stone: true, rim: "#ff9a4a" }], slug: "EXT. THE FORT", action: "Through the rubble, toward the gate.", shot: "Low, stone in the foreground" }
+  - { type: shot, set: fort, cam: 1, who: p15, light: silhouette, embers: true, enter: rack, stone: true, x: .32, at: 1.2, min: 6, move: rise, slug: "EXT. THE FORT, RAMPARTS", action: "Only an outline. Then the fire catches the face.", shot: "Backlit silhouette, then the reveal", lines: ["Last one. Do not drop it now."] }
   - { type: clock, min: 3, from: 19, slug: "INSERT. THE COUNTDOWN", action: "Nineteen seconds.", shot: "Extreme close, shaking harder" }
-  - { type: relay, crew: GHOSTS, slug: "THE RELAY: GHOSTS", action: "One second each. One job each.", shot: "One-beat cuts, whip-ins" }
-  - { type: vault, min: 8, gap: 3.4, slug: "INT. LAST CARRIAGE, THE VAULT", action: "Bolts draw back. The door opens on pure white light.", shot: "Symmetrical, slow push into the opening", lines: ["Midnight. The door opened.", "And there was no switch."] }
+  - { type: shot, set: hall, cam: 0, light: candle, embers: true, min: 4, move: hand, focus: 8, ray: [0, 9.2, 6.2], rayk: .55, run: [{ from: [.3, 3.4, 0], to: [0, 12, 0], stone: true }], slug: "INT. THE OLD HALL", action: "The last run. Down the aisle, toward the broken heart.", shot: "Running away from camera into the light" }
+  - { type: shot, set: hall, cam: 1, light: candle, embers: true, min: 3, move: left, focus: 8, run: [{ from: [1.4, 12.5, 0], to: [-.2, 4, 0], stone: true, rim: "#ffa050" }], slug: "INT. THE OLD HALL", action: "Between the pillars. Eight seconds.", shot: "Side aisle, fire in the foreground" }
+  - { type: shot, set: hall, cam: 1, who: p16, light: under, embers: true, enter: walk, stone: true, x: .3, at: 1.3, min: 7, face: .42, move: push, fadeout: .3, slug: "INT. THE OLD HALL", action: "The sixteenth pair of hands. The one they all ran for.", shot: "Lit from below by the stone. The longest hold in the film" }
+  - { type: chosen, min: 6, slug: "BLACK", action: "Silence. Just the words.", shot: "Title cards", lines: ["Sixteen pairs of hands.", "Nobody let it fall."] }
 
-  - { act: "ACT FOUR: EIGHTEEN", type: phone, min: 7, slug: "INT. THE VAULT", action: "Just a phone, ringing.", shot: "Table-level, slow push", text: "VESPER", sub: "INCOMING", lines: [[vesper, "Sixteen strangers. Not one of you turned back."]] }
-  - { type: owner, who: 1, slug: "INT. THE VAULT", action: "The voice, no longer on a phone, is in the room. THE GHOST steps into the light.", shot: "Mirror of the Architect's entrance", lines: [[owner2, "I never wanted the city. I wanted the people who would save it."]] }
-  - { type: chosen, min: 6, slug: "BLACK", action: "Silence. Just the words.", shot: "Title cards", lines: ["You can buy talent.", "You cannot buy this."] }
-  - { type: lockers, min: 9, last: { name: "YOU", number: "?" }, slug: "INT. THE ARMOURY", action: "One shirt for each of them. At the end of the row, a locker with no owner.", shot: "Long lateral dolly along the shirts, stopping on the last", lines: ["Sixteen lockers were waiting.", "And one more. With no name on it. Yet."] }
-  - { type: skyline, mode: "on", min: 15, lead: 1.6, slug: "EXT. THE CITY, MIDNIGHT", action: "District by district the lights return, and the faces of all eighteen burn across the towers.", shot: "Rising crane, light racing toward camera", lines: ["And then, the lights came back.", "And the city learned their names."] }
+  - { act: "ACT FOUR: HOME", type: seq, name: seal, reverse: true, from: 1, to: 96, speed: 0.8, min: 6, hit: 4.55, shake: .6, rayk: .6, slug: "INT. THE OLD HALL", action: "The stone goes home. Time runs backwards. Every fragment lifts, turns, and remembers its place.", shot: "The opening shot, in reverse", lines: ["Midnight."] }
+  - { type: shot, set: hall, cam: 0, who: o2, light: rembrandt, embers: true, enter: walk, x: -.32, at: 1.6, min: 9, move: push, ray: [0, 9.2, 6.2], rayk: .4, slug: "INT. THE OLD HALL", action: "Slow footsteps. The voice from every screen has a face, and it is smiling.", shot: "Rembrandt light, long push", lines: [[owner2, "I never wanted the dark. I wanted to see who would carry the light."]] }
+  - { type: skyline, mode: "on", fireworks: true, min: 17, lead: 1.6, slug: "EXT. THE CITY, MIDNIGHT", action: "District by district the lights return. Fireworks. Eighteen faces burn across the towers.", shot: "Rising crane into fireworks", lines: ["And then, the lights came back.", "And the city learned their names."] }
+  - { type: montage, each: 1, move: push, enter: none, at: 0, slug: "THE MORNING AFTER", action: "Sunrise. One beat each.", shot: "Every face in new light", lines: [],
+      day: true, looks: [{ set: roof, cam: 0, light: golden, x: .3 }, { set: forest, cam: 1, light: dappled, x: -.3 }, { set: carriage, cam: 0, light: highkey, x: .28 }, { set: fort, cam: 1, light: golden, x: -.3 }, { set: hall, cam: 0, light: clamshell, x: .3 }, { set: office, cam: 1, light: golden, x: .3 }, { set: alley, cam: 0, light: overcast, x: .3 }, { set: roof, cam: 1, light: golden, x: -.3 },
+              { set: forest, cam: 0, light: dappled, x: .3 }, { set: fort, cam: 0, light: overcast, x: -.3 }, { set: carriage, cam: 1, light: golden, x: .28 }, { set: alley, cam: 1, light: overcast, x: -.3 }, { set: hall, cam: 1, light: dappled, x: .3 }, { set: office, cam: 1, light: clamshell, x: -.3 }, { set: forest, cam: 1, light: golden, x: .3 }, { set: roof, cam: 0, light: golden, x: .08, face: .46 }] }
+  - { type: lockers, min: 9, last: { name: "YOU", number: "?" }, slug: "INT. THE DRESSING ROOM", action: "One shirt for each of them. At the end of the row, one with no owner.", shot: "Long lateral dolly, stopping on the last", lines: ["Sixteen names on the wall.", "And one space left."] }
   - { type: title, min: 6, slug: "TITLE", action: "Team name. Tagline.", shot: "Smoke, embers, brass" }
-  - { type: stinger, min: 6, text: "INCOMING CALL", sub: "VESPER", punch: "ONE SEAT LEFT.", slug: "TAG. BLACK", action: "A phone buzzes. This time it is yours.", shot: "Text only" }
+  - { type: stinger, min: 6, text: "INCOMING CALL", sub: "VERA", punch: "YOUR TURN.", slug: "TAG. BLACK", action: "A phone buzzes. This time it is yours.", shot: "Text only" }

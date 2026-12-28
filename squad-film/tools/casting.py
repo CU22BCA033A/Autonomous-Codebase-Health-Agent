@@ -41,14 +41,39 @@ def placeholder(i, w=1000, h=1300):
     im.putalpha(s)
     return im, [360, 130, 280, 320]
 
+_depth = None
+def face_gain(cut, f):
+    """How much light this photo needs so every face lands at the same exposure."""
+    a = np.asarray(cut.convert("RGB").crop((f[0] + f[2] // 4, f[1] + f[3] // 5, f[0] + f[2] * 3 // 4, f[1] + f[3] * 4 // 5))).astype("f4") / 255
+    return round(float(np.clip(.27 / max(.02, ((a ** 2.2) @ [.3, .59, .11]).mean()), .4, 2.2)), 3)
+def scan(im, alpha, face):
+    """Depth-scan a photo into a surface map (R,G = normal x,y; B = height) so lights can wrap around it. The photo is not touched."""
+    global _depth
+    import onnxruntime as ort
+    _depth = _depth or ort.InferenceSession(str(ROOT / "models/midas.onnx"), providers=["CPUExecutionProvider"])
+    a = np.asarray(im.convert("RGB")).astype("f4") / 255; i = _depth.get_inputs()[0]; n = 384
+    x = ((cv2.resize(a, (n, n), interpolation=cv2.INTER_AREA) - [.485, .456, .406]) / [.229, .224, .225]).astype("f4").transpose(2, 0, 1)[None]
+    d = np.squeeze(_depth.run(None, {i.name: x})[0]); w = 1000; h = round(im.height * w / im.width); k = w / im.width; fw = face[2] * k
+    d = cv2.resize(d, (w, h), interpolation=cv2.INTER_CUBIC); m = cv2.resize(np.asarray(alpha).astype("f4") / 255, (w, h))
+    s = fw * .045; g = lambda q, s: cv2.GaussianBlur(q, (0, 0), s); d = g(d * m, s) / np.maximum(g(m, s), .02)   # smooth inside the person only
+    fx, fy, fh = [int(v * k) for v in (face[0], face[1], face[3])]; f = d[max(0, fy):fy + fh, max(0, fx):fx + int(fw)]; lo, hi = np.percentile(f, [4, 96])
+    z = (d - lo) / max(hi - lo, 1e-6) * fw * .42
+    z = z.astype("f4")   # a face is about 0.42 as deep as it is wide
+    yy, xx = np.mgrid[0:h, 0:w]; cx, cy = (face[0] + face[2] / 2) * k, (face[1] + face[3] * .47) * k
+    rr = ((xx - cx) / (fw * .56)) ** 2 + ((yy - cy) / (fw * .74)) ** 2; dome = np.sqrt(np.clip(1 - rr, 0, 1)); b = np.clip((1 - rr) * 2.5, 0, 1); b = b * b * (3 - 2 * b)
+    z = (z + g((dome * fw * .4 * b).astype("f4"), s)).astype("f4")   # round the head: scans flatten it
+    gx, gy = cv2.Sobel(z, cv2.CV_32F, 1, 0, ksize=3) / 8, cv2.Sobel(z, cv2.CV_32F, 0, 1, ksize=3) / 8; nz = 1 / np.sqrt(gx ** 2 + gy ** 2 + 1)
+    out = np.stack([-gx * nz * .5 + .5, gy * nz * .5 + .5, np.clip(.45 + z / (fw * 1.6), 0, 1)], -1)
+    return Image.fromarray((out.clip(0, 1) * 255 + .5).astype("u1")).resize(im.size, Image.BILINEAR)
+
 def prepare(person, i, key):
     OUT.mkdir(parents=True, exist_ok=True)
     ph = person.get("photo")
     if ph:
         p = ROOT / ph
         if not p.exists(): raise SystemExit(f"Photo not found for {person['name']}: {ph}")
-        tag = hashlib.md5(p.read_bytes()).hexdigest()[:10]
-    else: tag = "stand-in-v1"
+        tag = hashlib.md5(p.read_bytes()).hexdigest()[:10] + "-scan3"
+    else: tag = f"stand-in-v3-{i}"
     meta_p = OUT / f"{key}.json"
     if meta_p.exists() and (m := json.loads(meta_p.read_text()))["tag"] == tag: return m
     warn = []
@@ -62,11 +87,15 @@ def prepare(person, i, key):
             warn.append("no frontal face found, framing is a guess")
             bw = box[2] - box[0]; face = [box[0] + bw // 3, box[1] + bw // 12, bw // 3, bw // 3]
     else:
-        cut, face = placeholder(i); src = Image.new("RGB", cut.size, (52, 56, 62)); src.paste(cut, mask=cut.getchannel("A"))
+        sd = ROOT / f"build/standin/{i % 5}"
+        if sd.with_suffix(".json").exists(): cut, face, nrm = Image.open(f"{sd}_rgb.png").convert("RGBA"), json.loads(sd.with_suffix(".json").read_text()), Image.open(f"{sd}_nrm.png").convert("RGB")
+        else: (cut, face), nrm = placeholder(i), Image.new("RGB", (1000, 1300), (128, 128, 128))
+        src = Image.new("RGB", cut.size, (52, 56, 62)); src.paste(cut, mask=cut.getchannel("A"))
         box = cut.getbbox()
-    cut = cut.crop(box); face = [face[0] - box[0], face[1] - box[1], face[2], face[3]]
+    if ph: nrm = scan(src, cut.getchannel("A"), face)
+    cut = cut.crop(box); nrm = nrm.crop(box); face = [face[0] - box[0], face[1] - box[1], face[2], face[3]]
     k = min(1, 2048 / max(cut.size))
     if k < 1: cut = cut.resize([round(v * k) for v in cut.size], Image.LANCZOS); face = [round(v * k) for v in face]
-    cut.save(OUT / f"{key}_cut.png"); src.thumbnail((1400, 1400)); src.save(OUT / f"{key}_photo.jpg", quality=95)
-    m = dict(tag=tag, key=key, w=cut.width, h=cut.height, face=face, pw=src.width, ph=src.height, warn=warn, standin=not ph)
+    cut.save(OUT / f"{key}_cut.png"); nrm.resize(cut.size, Image.BILINEAR).save(OUT / f"{key}_nrm.png"); src.thumbnail((1400, 1400)); src.save(OUT / f"{key}_photo.jpg", quality=95)
+    m = dict(tag=tag, key=key, w=cut.width, h=cut.height, face=face, pw=src.width, ph=src.height, warn=warn, standin=not ph, gain=face_gain(cut, face))
     meta_p.write_text(json.dumps(m)); return m
