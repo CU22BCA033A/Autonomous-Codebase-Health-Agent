@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """film.yaml -> finished movie.   --draft fast 540p | --final 1080p | --stills one frame per shot"""
-import argparse, json, math, shutil, subprocess, sys
+import argparse, json, math, re, shutil, subprocess, sys
 from pathlib import Path
 import yaml
 ROOT = Path(__file__).resolve().parent; sys.path.insert(0, str(ROOT))
@@ -16,6 +16,12 @@ def footage(p, key, secs):
                     f"fps={FPS},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080", "-q:v", "2", str(d / "%04d.jpg")], check=True)
     p["clipFrames"] = len(list(d.glob("*.jpg")))
     if not p["clipFrames"]: raise SystemExit(f"No frames read from {src}; check clip_start")
+
+def numbers(x):
+    """YAML reads -.6 as text; treat it as the number it is."""
+    if isinstance(x, dict): return {k: numbers(v) for k, v in x.items()}
+    if isinstance(x, list): return [numbers(v) for v in x]
+    return float(x) if isinstance(x, str) and re.fullmatch(r"-?\.\d+", x) else x
 
 def words(n):
     a = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
@@ -37,7 +43,7 @@ def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group()
     g.add_argument("--draft", action="store_true"); g.add_argument("--final", action="store_true"); g.add_argument("--stills", action="store_true"); g.add_argument("--audio", action="store_true")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--config", default="film.yaml"); a = ap.parse_args()
-    cfg = yaml.safe_load((ROOT / a.config).read_text()); B = ROOT / "build"; B.mkdir(exist_ok=True); (ROOT / "out").mkdir(exist_ok=True)
+    cfg = numbers(yaml.safe_load((ROOT / a.config).read_text())); B = ROOT / "build"; B.mkdir(exist_ok=True); (ROOT / "out").mkdir(exist_ok=True)
     for k in ("logo", "jersey"):
         if cfg["team"].get(k) and not (ROOT / cfg["team"][k]).exists(): raise SystemExit(f"Team {k} not found: {cfg['team'][k]}")
     people = [("p", p) for p in cfg["players"]] + [("o", p) for p in cfg.get("owners", [])]
