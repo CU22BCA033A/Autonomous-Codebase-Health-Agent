@@ -150,4 +150,39 @@ def roof():
         x, y = r.uniform(-110, 110), r.uniform(38, 170); h = r.uniform(4, 26)*(1.5 if r.random() < .15 else 1); w = r.uniform(6, 12); box((x, y, h/2-16), (w, w, h+18), bd)
         for _ in range(16): box((x+r.uniform(-.45, .45)*w, y-w/2-.03, r.uniform(-8, h-8)), (.9, .05, .7), r.choice(wn), g="A")
     lamp("AREA", (-4, 11.5, 6), 260, (1, .6, .28), 1.2, (0, 7, 0), "A"); lamp("AREA", (9, 14, 7), 420, (.4, .6, 1), 3, (0, 6, 0), "A"); lamp("SUN", (0, 0, 9), 5.5, (.62, .76, 1), .01, (4, -5, 0), "B"); lamp("AREA", (-16, 32, 20), 60000, (.6, .75, 1), 5, (0, 5, 1), "B"); return [((.2, -1.7, 1.4), (0, 9, 2.0), 28, 2.4), ((-1.4, -1.2, 1.0), (1.8, 9, 2.6), 26, 2.4)]
-SETS = dict(office=office, garage=garage, alley=alley, server=server, carriage=carriage, forest=forest, fort=fort, hall=hall, roof=roof)
+def city():
+    """The city across the water. Modular towers, thousands of emissive windows, everything doubled in the river."""
+    hdri("night", 250, .3); r = W(); bd = mat("bld", (.05, .055, .07), (.028, .03, .04), .25, (.25, .6), .2, .1, dirt=False); st = mat("steel", (.2, .2, .22), rough=(.4, .7), metal=.7, dirt=False)
+    box((0, 100, -.5), (900, 700, 1), mat("water", (.003, .006, .01), rough=(.035, .1), bump=.5, scale=.55, dirt=False)); box((0, 210, .4), (900, 292, 1.4), mat("quay", (.09, .09, .095), scale=.5, dirt=False))
+    cols = [(1, .62, .28), (1, .74, .45), (.6, .8, 1)]; wins = [([], []) for _ in cols]
+    def tower(x, y, w, d, h, dens=.55, screens=False):
+        parts = [(w, d, 0, h)] if h < 16 or screens else [(w, d, 0, h*.62), (w*.8, d*.8, h*.62, h*.86), (w*.55, d*.55, h*.86, h)]
+        for a, b, z0, z1 in parts: box((x, y, (z0+z1)/2+1), (a, b, z1-z0), bd, bevel=.12)
+        if h > 24: cyl((x, y, h+3), .07, 5, st, n=6); box((x, y, h+5.6), (.35, .35, .35), D.materials["avi"], g="B")
+        if screens: return
+        k = r.randrange(3); per = r.random() < .3
+        for a, b, z0, z1 in parts:
+            for face in (0, -1, 1):
+                if face and face*x > 0: continue
+                L = a if face == 0 else b; n = int(L/.52)
+                for zi in range(int((z1-z0)/.74)):
+                    full = r.random() < .07
+                    for i in range(n):
+                        if not full and r.random() > dens*(.75 if per and i % 2 else 1): continue
+                        u = -L/2+(i+.5)*L/n; z = z0+1.5+zi*.74; V, F = wins[k if r.random() < .8 else r.randrange(3)]; j = len(V); e = L/n*.34; q = .21
+                        V += [(x+u-e, y-b/2-.13, z-q), (x+u+e, y-b/2-.13, z-q), (x+u+e, y-b/2-.13, z+q), (x+u-e, y-b/2-.13, z+q)] if face == 0 else [(x+face*(a/2+.13), y+u-e, z-q), (x+face*(a/2+.13), y+u+e, z-q), (x+face*(a/2+.13), y+u+e, z+q), (x+face*(a/2+.13), y+u-e, z+q)]; F.append((j, j+1, j+2, j+3))
+    glow("avi", (1, .03, .02), 40)
+    for i in range(6): tower((i-2.5)*7.4, 70+abs(i-2.5)*1.1, 6.6, 4, 34.5, screens=True)
+    for row in range(9):
+        y = 70+row*13; x = -150+r.uniform(0, 6)
+        while x < 150:
+            w = r.uniform(6, 11); near = math.exp(-(x/55)**2); h = r.uniform(6, 15)+r.random()**2*34*near+row*1.6
+            if row > 1 or abs(x) > 27: tower(x+w/2, y+r.uniform(-2, 2), w, r.uniform(6, 9), h if row > 1 or abs(x) > 40 else h*.6)
+            x += w+r.uniform(1, 3.4)
+    for (V, F), c, s in zip(wins, cols, (3.6, 3, 2.8)): mesh("windows", V, F, glow("w%.2f" % c[1], c, s), "B")
+    for i in range(46): x = -138+i*6.1; cyl((x, 64.8, 2.6), .05, 3, st, n=6); box((x, 64.7, 4.2), (.34, .34, .34), glow("ql", (1, .6, .24), 26) if i == 0 else D.materials["ql"], g="B")
+    for i in (0, 1, 2, 6, 7, 8): lamp("AREA", (-60+i*15, 68, 9), 5200, (1, .55, .22), 5, (-60+i*15, 90, 0), "B")
+    for x, y, z, w, h, c in ((-33, 63.5, 9, 6, 2.2, (1, .04, .25)), (35, 63.5, 11, 5, 3, (.03, .7, 1)), (-52, 64, 12, 3, 7, (1, .5, .1)), (56, 64, 9, 7, 2, (.9, .05, .7))): box((x, y, z), (w, .2, h), glow("sg%d" % x, c, 5), g="B"); lamp("AREA", (x, y-1, z), 1500, c, w, (x, 40, 0), "B", size_y=h)
+    lamp("SUN", (0, 0, 9), .5, (.5, .68, 1), .01, (6, 9, 0), "A"); lamp("AREA", (-90, 230, 70), 700000, (.45, .62, 1), 40, (0, 60, 5), "A"); fog((0, 150, 14), (420, 170, 30), .0016, .4, (.8, .88, 1))
+    return [((-3, -2, 3.4), (0, 72, 10.5), 27, 62), ((2, -2, 1.9), (0, 72, 10.5), 27, 62)]
+SETS = dict(city=city, office=office, garage=garage, alley=alley, server=server, carriage=carriage, forest=forest, fort=fort, hall=hall, roof=roof)

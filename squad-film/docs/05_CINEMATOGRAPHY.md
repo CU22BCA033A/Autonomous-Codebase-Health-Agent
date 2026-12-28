@@ -36,20 +36,21 @@ Rim light runs through every setup.
 ## Techniques, and where to see them
 | Technique | Where |
 |---|---|
-| Ray tracing, soft shadows, ambient occlusion | Every location, chase, train, Seal |
-| Fractal trees, alpha-masked leaves | Forest, fort, train |
-| Displacement, voxel remeshing, stone wear, weathering | Fort and hall stonework |
+| Ray tracing, soft shadows, ambient occlusion | Every location and every animated shot |
+| Fractal trees, alpha-masked leaves | The light gliding through the forest; fort, train |
+| Displacement, voxel remeshing, stone wear, weathering | Fort and hall stonework; the running figure is one voxel-remeshed body |
 | Procedural textures, noise, normal and roughness | Every surface |
 | Boolean cutting, modular modelling | Car wheel arches, Seal carving, buildings, carriages |
-| Planar reflection | Wet roof, alley, grid control |
+| Planar reflection | The skyline, giant screens and fireworks in the river; wet roof, alley, grid control |
 | Flow map | Drifting fog |
 | Volumetric lighting | Hall shaft, forest, headlights |
 | Emissive lights and bloom | Neon, server lights, the stone |
 | Depth of field, focus pulls | Every player's entrance |
-| Fracture, rigid-body physics | The Seal bursting |
+| Fracture, rigid-body physics | The Seal bursting; the bridge, broken into about 200 falling pieces |
+| Dust and fire simulation | The bridge: a fluid solver carrying thousands of particles |
 | Reverse physics | The Seal rebuilding |
-| Point cloud, meshing | The drone scan of the fort |
-| Rigging | The running figure |
-| Particles, dust, embers, fireworks | Garage, hall, finale |
-| Physical sky (in place of an HDRI photo) | The morning after |
+| Point cloud, meshing | The drone scan of the fort: half a million real surface points, then the real mesh, then stone |
+| Rigging | The running figure: 11 joints with smooth skinning |
+| Particles, embers, fireworks | Garage, hall, finale |
+| HDRI sky | The morning after, the bridge, the city at night |
 | Light animation, colour grading | Throughout |

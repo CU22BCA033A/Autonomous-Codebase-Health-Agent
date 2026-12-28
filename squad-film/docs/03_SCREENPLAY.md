@@ -102,31 +102,31 @@ Headlights. Full beam.
 
 Two cars, one gap.
 
-**19. EXT. EXPRESSWAY** (1:41, 6s)
+**19. EXT. EXPRESSWAY** (1:41, 3s)
 
 The gap closes.
 
 > **VERA:** Faster would be good.
 
-**20. INSERT. THE COUNTDOWN** (1:47, 3s)
+**20. INSERT. THE COUNTDOWN** (1:44, 3s)
 
 Two hours.
 
-**21. INT. GRID CONTROL** (1:50, 4s)
+**21. INT. GRID CONTROL** (1:47, 4s)
 
 Every alarm in the building, at once.
 
 > **VERA:** Somebody has to open the railway.
 
-**22. INT. GRID CONTROL** (1:54, 7s)
+**22. INT. GRID CONTROL** (1:51, 7s)
 
 Calm, in the middle of the noise.
 
-**23. INT. GRID CONTROL** (2:01, 3s)
+**23. INT. GRID CONTROL** (1:58, 3s)
 
 Gone, down the long aisle.
 
-**24. INT. GRID CONTROL, BACK ROW** (2:04, 8s)
+**24. INT. GRID CONTROL, BACK ROW** (2:01, 8s)
 
 Vesper's cameras scan the face, point by point. Too late. The gates are open.
 
@@ -134,94 +134,94 @@ Vesper's cameras scan the face, point by point. Too late. The gates are open.
 
 > **VERA:** Good. Smile.
 
-**25. EXT. NIGHT TRAIN** (2:12, 4s)
+**25. EXT. NIGHT TRAIN** (2:09, 4s)
 
 The last train out of the city does not stop.
 
-**26. INT. NIGHT TRAIN** (2:16, 7s)
+**26. INT. NIGHT TRAIN** (2:13, 7s)
 
 Lamp after lamp sweeps the carriage.
 
 > **VERA:** Tickets, please.
 
-**27. INT. NIGHT TRAIN, THE AISLE** (2:23, 4s)
+**27. INT. NIGHT TRAIN, THE AISLE** (2:20, 4s)
 
 A hunter, in no hurry at all.
 
 > **VESPER (on the phone):** There is nowhere left to run.
 
-**28. INT. NIGHT TRAIN, LAST CARRIAGE** (2:27, 7s)
+**28. INT. NIGHT TRAIN, LAST CARRIAGE** (2:24, 7s)
 
 The end of the line, and nobody is slowing down.
 
 > **VERA:** It does not stop there. So jump.
 
-**29. EXT. THE BRIDGE** (2:34, 4s)
+**29. EXT. THE BRIDGE** (2:31, 4s)
 
-The bridge behind them goes.
+The bridge behind them goes. Stone, fire, dust, and the river closing over all of it.
 
 
 ## ACT THREE: THE DARK
 
-**30. EXT. FOREST** (2:38, 7s)
+**30. EXT. FOREST** (2:35, 5s)
 
 No road. No signal. One small light between the trees.
 
 > **VERA:** Eleven minutes. No road. No lights.
 
-**31. EXT. FOREST** (2:45, 7s)
+**31. EXT. FOREST** (2:40, 7s)
 
 Breath in the cold. Listening.
 
 > **VERA:** Do not breathe.
 
-**32. EXT. FOREST, FASTER** (2:52, 3s)
+**32. EXT. FOREST, FASTER** (2:47, 3s)
 
 One light. Two shadows behind it.
 
-**33. EXT. FOREST, DEEPER** (2:55, 6s)
+**33. EXT. FOREST, DEEPER** (2:50, 7s)
 
 A torch beam finds a face. Friend.
 
 > **VERA:** That one is ours.
 
-**34. EXT. THE OLD FORT** (3:01, 7s)
+**34. EXT. THE OLD FORT** (2:57, 6s)
 
 A drone maps it from the dark: points, then a mesh, then thousand-year-old stone.
 
 > **VERA:** There. Under the old fort.
 
-**35. EXT. THE FORT GATE** (3:08, 6s)
+**35. EXT. THE FORT GATE** (3:03, 7s)
 
 Torches. The gate is already open.
 
-**36. EXT. THE FORT** (3:14, 3s)
+**36. EXT. THE FORT** (3:10, 3s)
 
 Through the rubble, toward the gate.
 
-**37. EXT. THE FORT, RAMPARTS** (3:17, 7s)
+**37. EXT. THE FORT, RAMPARTS** (3:13, 8s)
 
 Only an outline. Then the fire catches the face.
 
 > **VERA:** Last one. Do not drop it now.
 
-**38. INSERT. THE COUNTDOWN** (3:24, 3s)
+**38. INSERT. THE COUNTDOWN** (3:21, 3s)
 
 Nineteen seconds.
 
-**39. INT. THE OLD HALL** (3:27, 4s)
+**39. INT. THE OLD HALL** (3:24, 4s)
 
 The last run. Down the aisle, toward the broken heart.
 
-**40. INT. THE OLD HALL** (3:31, 3s)
+**40. INT. THE OLD HALL** (3:28, 3s)
 
 Between the pillars. Eight seconds.
 
-**41. INT. THE OLD HALL** (3:34, 8s)
+**41. INT. THE OLD HALL** (3:31, 9s)
 
 The sixteenth pair of hands. The one they all ran for.
 
-**42. BLACK** (3:42, 6s)
+**42. BLACK** (3:40, 6s)
 
 Silence. Just the words.
 
@@ -232,19 +232,19 @@ Silence. Just the words.
 
 ## ACT FOUR: HOME
 
-**43. INT. THE OLD HALL** (3:48, 6s)
+**43. INT. THE OLD HALL** (3:46, 6s)
 
 The stone goes home. Time runs backwards. Every fragment lifts, turns, and remembers its place.
 
 > **VERA:** Midnight.
 
-**44. INT. THE OLD HALL** (3:54, 10s)
+**44. INT. THE OLD HALL** (3:52, 11s)
 
 Slow footsteps. The voice from every screen has a face, and it is smiling.
 
 > **OWNER2:** I never wanted the dark. I wanted to see who would carry the light.
 
-**45. EXT. THE CITY, MIDNIGHT** (4:04, 18s)
+**45. EXT. THE CITY, MIDNIGHT** (4:03, 19s)
 
 District by district the lights return. Fireworks. Eighteen faces burn across the towers.
 

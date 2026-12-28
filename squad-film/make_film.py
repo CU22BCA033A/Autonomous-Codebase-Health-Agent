@@ -95,7 +95,7 @@ def main():
     scenes, vo, t = [], [], 0.0
     for q, dur, caps, takes in beats:
         vo += [(x, t + c[0]) for x, c in zip(takes, caps)]
-        base = {k: q[k] for k in ("act", "slug", "action", "shot", "move", "text", "place", "sub", "mode", "from", "chase", "last", "punch", "word", "fireworks", "set", "cam", "light", "x", "y", "face", "enter", "exit", "at", "credit", "stone", "rain", "leaves", "sparks", "embers", "run", "scan", "facescan", "strikes", "shake", "hit", "bright", "fog", "flip", "ray", "rayk", "hot", "fadein", "fadeout", "focus", "name", "to", "speed", "reverse", "zoom", "gain", "whip", "day") if k in q}
+        base = {k: q[k] for k in ("act", "slug", "action", "shot", "move", "text", "place", "sub", "mode", "from", "chase", "last", "punch", "word", "fireworks", "set", "cam", "light", "x", "y", "face", "enter", "exit", "at", "credit", "stone", "rain", "leaves", "sparks", "embers", "run", "scan", "facescan", "strikes", "shake", "hit", "bright", "fog", "flip", "ray", "rayk", "hot", "fadein", "fadeout", "focus", "name", "to", "speed", "reverse", "zoom", "gain", "whip", "day", "real") if k in q}
         if q["type"] == "squad_run":   # whole-second cuts, spread evenly
             marks = [round(i * dur / len(squad)) for i in range(len(squad) + 1)]
             for i, p in enumerate(squad): scenes.append(dict(base, type="squad", start=t + marks[i], dur=float(marks[i+1] - marks[i]), person=p, idx=i, caps=caps if i == 0 else []))

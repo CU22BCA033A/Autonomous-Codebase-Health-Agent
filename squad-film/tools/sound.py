@@ -79,7 +79,7 @@ def score(plan, vo, out):
         if ty == "empty": add(filt(noise(d+1), [200, 900], "band")*env(d+1, 2, 2), t0, .12); add(pad([73.4, 110, 146.8], d+1, 3, 2, 500), t0, .8); theme(t0+4, d-4, .22)
         if ty in ("shot", "seq"):
             st, p, q = s.get("set") or s.get("name"), s.get("person"), s.get("at", .9)
-            run = st in ("roof", "alley", "garage", "server", "carriage", "chase", "train"); dawn = p and s.get("credit") is False
+            run = st in ("roof", "alley", "garage", "server", "carriage", "chase", "chase2", "train"); dawn = p and s.get("credit") is False
             if dawn:   # the morning after: open major chords, one per four beats
                 dawns += 1
                 if dawns % 4 == 1: ch = ([73.4, 110, 146.8, 185], [98, 123.5, 146.8, 196], [82.4, 123.5, 164.8, 196], [98, 130.8, 164.8, 220])[(dawns // 4) % 4]; add(pad(ch, 4.6, .08, .6, 2600), t0, 1.8); add(boom(2), t0, .5)
@@ -104,9 +104,13 @@ def score(plan, vo, out):
             if st in ("carriage", "train") and not dawn:
                 add(filt(noise(d+.3), [70, 420], "band")*env(d+.3, .2, .2), t0, .5); [(add(step_(), t0+k, .5, -.3), add(step_(), t0+k+.13, .4, .3)) for k in np.arange(0, d, .75)]
             if st == "train": add(sum(np.sin(2*np.pi*f*T(1.8)) for f in (311, 370, 466, 554))*env(1.8, .1, .7)*.06, t0+.3, 1)
-            if st == "chase": tt = T(d); add(np.tanh(np.sin(2*np.pi*np.cumsum(70+45*((tt*.5) % 1))/SR)*3)*.13*env(d, .1, .3), t0, 1); add(whoosh(1.), t0+1, .6, -.7); add(whoosh(1.), t0+2.4, .6, .7)
+            if st in ("chase", "chase2"): tt = T(d); add(np.tanh(np.sin(2*np.pi*np.cumsum(70+45*((tt*.5) % 1))/SR)*3)*.13*env(d, .1, .3), t0, 1); add(whoosh(1.), t0+1, .6, -.7); add(whoosh(1.), t0+2.4, .6, .7)
             if s.get("enter") == "whip" or s.get("exit") == "whip": add(whoosh(.6), t0+d-.35, .7)
             if s.get("scan") or s.get("facescan"): [add(np.sin(2*np.pi*rng.choice([1175, 1760, 2349])*T(.05))*np.exp(-T(.05)*70), t0+k, .09, rng.uniform(-.8, .8)) for k in np.arange(.2, min(d, 4), .0625)]
+            if st == "bridge":
+                h_ = s.get("hit", .4); add(boom(4), t0+h_, 1.9); add(filt(noise(4), [60, 1800], "band")*np.exp(-T(4)*1.1), t0+h_, 1.2); add(braam(36.7, 3), t0+h_, .5)
+                for k in range(34): add(filt(noise(.4), rng.uniform(150, 800))*np.exp(-T(.4)*14), t0+h_+.5+rng.random()*2.4, rng.uniform(.4, 1), rng.uniform(-.8, .8))
+                for k in range(9): add(filt(noise(1.1), [300, 2600], "band")*env(1.1, .05, .9), t0+1.5+k*.22, .35, rng.uniform(-.7, .7))   # stone hitting water
             if st == "seal":
                 h_ = s.get("hit", .6); shards = [(rng.uniform(0, 2.4)**1.0, rng.uniform(.2, .8)) for _ in range(46)]
                 rock = lambda: filt(noise(.35), rng.uniform(300, 1400))*np.exp(-T(.35)*22)

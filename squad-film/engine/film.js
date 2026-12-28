@@ -346,7 +346,7 @@ c*=1.-.7*ring(d,.372,.005);float seg=smoothstep(.02,.0,abs(fract((a+r)/1.0472)-.
 float g=op*op*.95;float gap=smoothstep(g+.004,g-.004,d);float ray=.6+.4*n(vec2(a*9.,t*.5));vec3 wl=vec3(.88,.95,1.);c+=wl*op*.55*exp(-max(0.,d-g)*5.)*ray;c=mix(c,wl*1.25,gap*step(.001,op));c*=smoothstep(1.15,.35,d);gl_FragColor=vec4(c,1.);}`, { t: 0, r: 0, op: 0, bo: 0 })); const U = o.m.uniforms, st = Math.min(6, Math.max(0, (t - .3) / .25)), q = Math.floor(st) + ss(.3, 1, st % 1); U.t.value = t; U.r.value = q * .26 + ss(1.8, 3, t) * 2; U.bo.value = ss(1.9, 2.6, t); U.op.value = ss(3, s.dur - .3, t) * .92; return [o, ss(0, .2, t), ss(s.dur - 1.2, s.dur, t) * .75];
 }
 const glowTex = canvasTex(128, 128, (g, w) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, '#fff'); q.addColorStop(.18, 'rgba(255,255,255,.55)'); q.addColorStop(.5, 'rgba(255,255,255,.12)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, w); });
-const { shot: setShot, seq, burst } = makeShots({ R, W, H, plan, tex, img, NOISE, text, g, ss, out, mix, clamp, rnd, wob, dust, ACC, canvasTex, U: { glowTex, accent: team.colors.accent, post } });
+const { shot: setShot, seq, burst, city } = makeShots({ R, W, H, plan, tex, img, NOISE, text, g, ss, out, mix, clamp, rnd, wob, dust, ACC, canvasTex, U: { glowTex, accent: team.colors.accent, post } });
 async function shot(s, t) {   // a real clip, when supplied, plays in place of the photograph
   const p = s.person; if (!p?.clipFrames || s.credit === false) return setShot(s, t);
   const r = await footage(s, t, true), a = out((t - 1) / .45); text(p.name, 170 - (1 - a) * 40, 800, 88, { font: 'Anton', a, sp: 2 }); text(p.role, 170 - (1 - a) * 40, 850, 34, { a: ss(1.2, 1.5, t), sp: 7 }); return r;
@@ -357,7 +357,7 @@ function fireworks(o, t) {
   o.fw ??= SHELLS.map((f, i) => { const b = burst(420, i * 131, 34), u = b.material.uniforms; b.position.set(f.x, f.y, f.z); u.c.value.set(...f.c); u.sp.value = f.v; u.gr.value = 3.2; u.li.value = 2.3; o.sc.add(b); return b; });
   let k = 0; o.fw.forEach((b, i) => { const q = t - SHELLS[i].t; b.visible = q > 0 && q < 3; b.material.uniforms.q.value = q; if (q > 0) k += Math.exp(-q * 6); }); return k * .07;
 }
-const kinds = { shot, seq, skyline, clock, dossier, code, blast, sky, train, vault,  empty: stadium, phone, road, map, ticket, tunnel, lockers,  cold, board: boardScene, turn: boardScene, hero: solo, owner: solo, squad, chosen, stadium, title, stinger };
+const kinds = { shot, seq, skyline: (s, t) => s.real ? city(s, t, poster) : skyline(s, t), clock, dossier, code, blast, sky, train, vault,  empty: stadium, phone, road, map, ticket, tunnel, lockers,  cold, board: boardScene, turn: boardScene, hero: solo, owner: solo, squad, chosen, stadium, title, stinger };
 window.frame = async time => {
   const s = plan.scenes.findLast(s => time >= s.start - 1e-6), t = Math.max(0, time - s.start); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(W / 1920, 0, 0, W / 1920, 0, 0);
   post.uniforms.wb.value = 0; post.uniforms.gr.value.z = 0; const [o, fade = 1, flash = 0] = await kinds[s.type](s, t);

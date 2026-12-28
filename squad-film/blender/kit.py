@@ -164,3 +164,7 @@ def TY():
     return mat("tyre", (.02, .02, .02), rough=(.7, .9), dirt=False)
 def CH(): return mat("chrome", (.5, .5, .52), rough=(.15, .35), metal=1, bump=.05, dirt=False)
 def GL(): return mat("carglass", (.006, .008, .01), rough=(.02, .05), bump=0, coat=1, dirt=False)
+def hdri(name, rot=0, s=1.):
+    """High-dynamic-range photographed sky (CC0, Poly Haven, bundled with Blender): lights the scene and appears in every reflection."""
+    t = bpy.context.scene.world.node_tree; e = t.nodes.new("ShaderNodeTexEnvironment"); e.image = D.images.load(bpy.utils.system_resource("DATAFILES", path="studiolights/world")+f"/{name}.exr", check_existing=True); m = t.nodes.new("ShaderNodeMapping"); m.inputs["Rotation"].default_value = (0, 0, math.radians(rot)); c = t.nodes.new("ShaderNodeTexCoord")
+    b = next(n for n in t.nodes if n.type == "BACKGROUND"); t.links.new(c.outputs["Generated"], m.inputs[0]); t.links.new(m.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], b.inputs[0]); b.inputs[1].default_value = s

@@ -67,7 +67,8 @@ def move(o, a, b, n=97):
     for ad in [o.animation_data]:
         for fc in (ad.action.fcurves if hasattr(ad.action, "fcurves") else ad.action.layers[0].strips[0].channelbags[0].fcurves):
             for k in fc.keyframe_points: k.interpolation = "LINEAR"
-def chase():
+def chase2(): chase("chase2", True)
+def chase(name="chase", front=False):
     """The world streams past two cars on a wet expressway."""
     s = reset(); world((.012, .02, .045), .8); r = random.Random(3); road = mat("road", (.05, .05, .055), (.025, .025, .028), 5, (.06, .4), bump=.35, puddles=True); con = mat("conc", (.24, .23, .22), scale=.9, bump=.4); st = mat("steel", (.3, .3, .32), rough=(.3, .6), metal=.8, bump=.1); wh = mat("line", (.7, .7, .66), rough=(.4, .7), dirt=False)
     W = link(D.objects.new("W", None)); P = []; box((0, 0, -.05), (400, 13, .1), road)
@@ -80,7 +81,7 @@ def chase():
     wm = [glow("w1", (1, .7, .38), 3), glow("w2", (.55, .78, 1), 2.4)]
     for _ in range(90):
         x, sd = r.uniform(-20, 380), r.choice([-1, 1]); y = sd*r.uniform(24, 90); h = r.uniform(12, 46); P.append(box((x, y, h/2), (12, 12, h), con))
-        for _ in range(12): P.append(box((x-6.05, y+r.uniform(-5, 5), r.uniform(2, h-1)), (.05, 1.1, .8), r.choice(wm)))
+        for _ in range(12): P.append(box((x+(6.05 if front else -6.05), y+r.uniform(-5, 5), r.uniform(2, h-1)), (.05, 1.1, .8), r.choice(wm)))
     for p in P: p.parent = W
     move(W, (0, 0, 0), (-190, 0, 0))
     a = car((0, 0, 0), mat("red", (.32, .014, .01), (.2, .008, .006), 1, (.12, .2), .5, 0, coat=1, dirt=False), math.pi); b = car((0, 0, 0), mat("blk", (.015, .02, .028), rough=(.14, .24), metal=.6, bump=0, coat=1, dirt=False), math.pi)
@@ -92,7 +93,11 @@ def chase():
         for sd in (-1, 1): l = lamp("SPOT", (0, 0, 0), 900, (.85, .93, 1), .08, None, angle=48, blend=.5); l.parent = o; l.location = (-2.35, sd*.6, .74); l.rotation_euler = (math.pi/2-.08, 0, math.pi/2); q = lamp("POINT", (0, 0, 0), 14, (1, .04, .02), .12); q.parent = o; q.location = (2.4, sd*.6, .8)
     setup(s, 1024, 436, 10); s.cycles.max_bounces = 3; s.render.use_persistent_data = True; blur(s)
     c = cam((0, .2, .62), (14, -.2, 1.15), 28, 9, 4); c.keyframe_insert("location", frame=1); c.keyframe_insert("rotation_euler", frame=1); c.location = (2.5, -.9, .55); c.rotation_euler = (Vector((14, .1, 1.0))-Vector((2.5, -.9, .55))).to_track_quat("-Z", "Y").to_euler(); c.rotation_euler.y += .05; c.keyframe_insert("location", frame=97); c.keyframe_insert("rotation_euler", frame=97)
-    frames("chase", (12, 48, 84) if test else range(1, 97), s)
+    if front:   # the same chase from ahead, headlights filling the lens
+        c.animation_data_clear(); c.data.lens = 40
+        for f, l, a in ((1, (27, -.6, .5), (8, .3, .9)), (50, (24, -1.6, .6), (10, -.6, .85)), (97, (21, .9, .5), (11, 0, .8))): c.location = l; c.rotation_euler = (Vector(a)-Vector(l)).to_track_quat("-Z", "Y").to_euler(); c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_euler", frame=f)
+        c.data.dof.focus_distance = 15; world((.02, .034, .075), 1.5)
+    frames(name + ("_t" if test else ""), (12, 48, 84) if test else (range(1, 74) if front else range(1, 97)), s)
 def train():
     """The night train at full speed, tracked through moonlit fractal trees."""
     s = reset(); world((.012, .022, .05), .7); r = random.Random(8); bd = mat("body", (.05, .06, .075), (.03, .035, .045), 2, (.2, .45), .6, .12, wear=(.3, .28, .25), coat=.3); st = mat("steel", (.26, .26, .28), rough=(.3, .6), metal=.8, bump=.2); warm = glow("winw", (1, .66, .3), 6); soil = mat("soil", (.055, .05, .035), (.025, .028, .016), 1.5, (.7, 1), bump=1)
@@ -116,4 +121,4 @@ def train():
     setup(s, 1024, 436, 10); s.cycles.max_bounces = 3; s.render.use_persistent_data = True; blur(s); c = cam((-13, -8.5, .5), (-2, 0, 2.2), 26, 11, 5.6); c.keyframe_insert("location", frame=1); c.keyframe_insert("rotation_euler", frame=1); c.location = (-15, -7.2, 1.7); c.rotation_euler = (Vector((-4, 0, 1.9))-Vector((-15, -7.2, 1.7))).to_track_quat("-Z", "Y").to_euler(); c.keyframe_insert("location", frame=97); c.keyframe_insert("rotation_euler", frame=97)
     frames("train", (10, 50, 88) if test else range(1, 97), s)
 if __name__ == "__main__":
-    ALL = dict(relic=relic, seal=seal, chase=chase, train=train); [f() for n, f in ALL.items() if n in sys.argv or not set(ALL) & set(sys.argv)]
+    ALL = dict(relic=relic, seal=seal, chase=chase, chase2=chase2, train=train); [f() for n, f in ALL.items() if n in sys.argv or not set(ALL) & set(sys.argv)]
