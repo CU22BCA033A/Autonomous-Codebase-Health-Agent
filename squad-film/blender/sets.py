@@ -153,7 +153,7 @@ def roof():
 def city():
     """The city across the water. Modular towers, thousands of emissive windows, everything doubled in the river."""
     hdri("night", 250, .3); r = W(); bd = mat("bld", (.05, .055, .07), (.028, .03, .04), .25, (.25, .6), .2, .1, dirt=False); st = mat("steel", (.2, .2, .22), rough=(.4, .7), metal=.7, dirt=False)
-    box((0, 100, -.5), (900, 700, 1), mat("water", (.003, .006, .01), rough=(.035, .1), bump=.5, scale=.55, dirt=False)); box((0, 210, .4), (900, 292, 1.4), mat("quay", (.09, .09, .095), scale=.5, dirt=False))
+    box((0, 100, -.5), (900, 700, 1), mat("water", (.003, .006, .01), rough=(.035, .1), bump=.5, scale=.55, dirt=False)); box((0, 210, -.1), (900, 292, 1.4), mat("quay", (.09, .09, .095), scale=.5, dirt=False))
     cols = [(1, .62, .28), (1, .74, .45), (.6, .8, 1)]; wins = [([], []) for _ in cols]
     def tower(x, y, w, d, h, dens=.55, screens=False):
         parts = [(w, d, 0, h)] if h < 16 or screens else [(w, d, 0, h*.62), (w*.8, d*.8, h*.62, h*.86), (w*.55, d*.55, h*.86, h)]
@@ -184,5 +184,5 @@ def city():
     for i in (0, 1, 2, 6, 7, 8): lamp("AREA", (-60+i*15, 68, 9), 5200, (1, .55, .22), 5, (-60+i*15, 90, 0), "B")
     for x, y, z, w, h, c in ((-33, 63.5, 9, 6, 2.2, (1, .04, .25)), (35, 63.5, 11, 5, 3, (.03, .7, 1)), (-52, 64, 12, 3, 7, (1, .5, .1)), (56, 64, 9, 7, 2, (.9, .05, .7))): box((x, y, z), (w, .2, h), glow("sg%d" % x, c, 5), g="B"); lamp("AREA", (x, y-1, z), 1500, c, w, (x, 40, 0), "B", size_y=h)
     lamp("SUN", (0, 0, 9), .5, (.5, .68, 1), .01, (6, 9, 0), "A"); lamp("AREA", (-90, 230, 70), 700000, (.45, .62, 1), 40, (0, 60, 5), "A"); fog((0, 150, 14), (420, 170, 30), .0016, .4, (.8, .88, 1))
-    return [((-3, -2, 3.4), (0, 72, 10.5), 27, 62), ((2, -2, 1.9), (0, 72, 10.5), 27, 62)]
+    return [((-3, -2, 3.8), (0, 72, 8), 25, 62), ((2, -2, 2.6), (0, 72, 8), 25, 62)]
 SETS = dict(city=city, office=office, garage=garage, alley=alley, server=server, carriage=carriage, forest=forest, fort=fort, hall=hall, roof=roof)
