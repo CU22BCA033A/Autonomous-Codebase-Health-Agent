@@ -1,0 +1,34 @@
+# THE ONE FILE TO EDIT. Everything on screen and in the narration comes from here.
+team:
+  name: "TEAM NAME"
+  short: "TEAM"
+  tagline: "NOT TAKEN. CHOSEN."
+  season: "SEASON 2027"
+  logo: ""                 # e.g. cast/brand/logo.png (transparent PNG)
+  colors: { primary: "#c8102e", accent: "#f2b64a" }
+
+narrator: { voice: am_onyx, speed: 0.88 }   # or give any line a recording: {file: cast/voices/x.wav}
+
+script:
+  cold:   ["They started disappearing on a Tuesday."]
+  board1: ["No ransom. No witnesses.", "One phone call each. And they were gone."]
+  board2: ["Different cities. Different lives.", "I kept asking what connected them."]
+  turn:   ["Then I found it.", "Every call came from the same number."]
+  chosen: ["They were never taken.", "They were chosen."]
+  title:  []
+  stinger: []
+
+# tier: hero  = solo sequence (close-up, then reveal), 6 to 9 seconds
+# tier: squad = fast-cut reveal, 2 seconds
+# optional for heroes and owners: clip: cast/photos/x.mp4, clip_start: 2.5   (real footage for the close-up)
+players:
+  - { name: "PLAYER ONE",   role: "CAPTAIN",      number: 1,  city: "CITY A", photo: "", tier: hero, clue: "LEFT THE LIGHTS ON", line: "The first one left his door wide open." }
+  - { name: "PLAYER TWO",   role: "OPENER",       number: 7,  city: "CITY B", photo: "", tier: hero, clue: "SIGNAL LOST 02:14",  line: "The second never even hung up the phone." }
+  - { name: "PLAYER THREE", role: "FAST BOWLER",  number: 11, city: "CITY C", photo: "", tier: hero, clue: "NO FOOTPRINTS",      line: "The third was the one everybody feared." }
+  - { name: "PLAYER FOUR",  role: "ALL-ROUNDER",  number: 18, city: "CITY D", photo: "", tier: squad }
+  - { name: "PLAYER FIVE",  role: "KEEPER",       number: 23, city: "CITY E", photo: "", tier: squad }
+  - { name: "PLAYER SIX",   role: "SPINNER",      number: 45, city: "CITY F", photo: "", tier: squad }
+
+owners:
+  - { name: "OWNER ONE", role: "OWNER",    photo: "", line: "" }
+  - { name: "OWNER TWO", role: "CO-OWNER", photo: "", line: "" }

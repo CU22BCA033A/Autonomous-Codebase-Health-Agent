@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+models/
+build/
+out/
+# real people's photos and recordings stay off GitHub
+cast/photos/*
+cast/voices/*
+cast/brand/*
+!cast/*/.gitkeep

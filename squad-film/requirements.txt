@@ -1,0 +1,9 @@
+kokoro-onnx==0.7.0
+numpy==2.5.5
+onnxruntime==1.32.0
+opencv-python-headless>=4.13,<5
+pillow==13.0.0
+pyyaml==6.0.5
+rembg==2.0.98
+scipy==1.18.1
+soundfile==0.14.0

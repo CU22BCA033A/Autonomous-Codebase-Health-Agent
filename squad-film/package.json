@@ -1,0 +1,7 @@
+{
+  "name": "squad-film",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "three": "^0.188.0" }
+}
