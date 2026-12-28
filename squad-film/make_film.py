@@ -17,42 +17,72 @@ def footage(p, key, secs):
     p["clipFrames"] = len(list(d.glob("*.jpg")))
     if not p["clipFrames"]: raise SystemExit(f"No frames read from {src}; check clip_start")
 
+def words(n):
+    a = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
+    return a[n] if n < 20 else "twenty thirty forty".split()[n // 10 - 2] + ("-" + a[n % 10] if n % 10 else "")
+
+def write_script(cfg, beats):
+    """The shooting script and shot list, always in step with the edit."""
+    tc = lambda x: f"{int(x) // 60}:{int(x) % 60:02d}"; t = 0; n = 0
+    A, B = [f"# ONE NUMBER: shooting script\n\nGenerated from `film.yaml`. Running time {tc(sum(b[1] for b in beats))}.\n"], ["# Shot list\n\nGenerated from `film.yaml`, timed to the current edit.\n\n| # | In | Length | Scene | Camera and light |\n|---|---|---|---|---|"]
+    for q, d, caps, _ in beats:
+        n += 1
+        if q.get("act"): A.append(f"\n## {q['act']}\n")
+        A.append(f"**{n}. {q['slug']}** ({tc(t)}, {d}s)\n\n{q['action']}\n")
+        A += [f"> **{c[3].upper()}{' (on the phone)' if c[3] == 'caller' else ''}:** {c[2]}\n" for c in caps]
+        B.append(f"| {n} | {tc(t)} | {d}s | {q['slug']} | {q['shot']} |"); t += d
+    (ROOT / "docs/03_SCREENPLAY.md").write_text("\n".join(A)); (ROOT / "docs/04_SHOT_LIST.md").write_text("\n".join(B) + "\n")
+
 def main():
     ap = argparse.ArgumentParser(); g = ap.add_mutually_exclusive_group()
     g.add_argument("--draft", action="store_true"); g.add_argument("--final", action="store_true"); g.add_argument("--stills", action="store_true")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--config", default="film.yaml"); a = ap.parse_args()
-    cfg = yaml.safe_load((ROOT / a.config).read_text()); S = cfg["script"]; B = ROOT / "build"; B.mkdir(exist_ok=True); (ROOT / "out").mkdir(exist_ok=True)
+    cfg = yaml.safe_load((ROOT / a.config).read_text()); B = ROOT / "build"; B.mkdir(exist_ok=True); (ROOT / "out").mkdir(exist_ok=True)
     people = [("p", p) for p in cfg["players"]] + [("o", p) for p in cfg.get("owners", [])]
     for i, (k, p) in enumerate(people):
         p["img"] = casting.prepare(p, i, f"{k}{i:02d}")
         for w in p["img"]["warn"]: print(f"  ! {p['name']}: {w}")
-    scenes, vo, t = [], [], 0.0
-    def scene(ty, base, lines=(), lead=.6, **kw):
-        nonlocal t
-        at = lead; caps = []
-        for ln in lines:
+    V = cfg["voices"]; heroes = [p for p in cfg["players"] if p.get("tier") == "hero"]; squad = [p for p in cfg["players"] if p.get("tier") != "hero"]
+    beats = []   # one per script scene, before timing is fixed
+    for q in cfg["scenes"]:
+        at, caps, takes = q.get("lead", .8), [], []
+        for ln in q.get("lines", []):
             if not ln: continue
-            x = sound.speak(ln, cfg["narrator"]); vo.append((x, t + at)); d = len(x) / sound.SR
-            caps.append([at, at + d, ln if isinstance(ln, str) else ln.get("text", "")]); at += d + .45
-        dur = float(max(base, math.ceil(at + .3) if caps else base))   # whole seconds: cuts land on the 120 bpm beat
-        scenes.append(dict(type=ty, start=t, dur=dur, caps=caps, **kw)); t += dur; return scenes[-1]
-    heroes = [p for p in cfg["players"] if p.get("tier") == "hero"]; squad = [p for p in cfg["players"] if p.get("tier") != "hero"]
-    scene("cold", 6, S["cold"], lead=2.4)
-    scene("board", 6, S["board1"], move=0)
-    def hero(p, i):
-        s = scene("hero", 6, [p.get("line")], lead=.4, person=p, idx=i); s["cut"] = s["dur"] - 3.
-    half = math.ceil(len(heroes) / 2)
-    for i, p in enumerate(heroes[:half]): hero(p, i)
-    scene("board", 6, S["board2"], move=1)
-    for i, p in enumerate(heroes[half:]): hero(p, half + i)
-    for i, p in enumerate(squad): scene("squad", 2, person=p, idx=i)
-    scene("turn", 7, S["turn"])
-    for i, p in enumerate(cfg.get("owners", [])):
-        s = scene("owner", 6, [p.get("line")], lead=.4, person=p, idx=i); s["cut"] = s["dur"] - 4.
-    scene("chosen", 5, S["chosen"], lead=.5); scene("stadium", 10); scene("title", 6, S["title"]); scene("stinger", 6, S["stinger"], lead=3.4)
+            ln = dict(who="meera", say=ln) if isinstance(ln, str) else dict(who=ln[0], say=ln[1]) if isinstance(ln, list) else ln
+            if ln["who"] not in V: raise SystemExit(f"No voice defined for '{ln['who']}'")
+            ln["say"] = ln["say"].format(players=words(len(cfg["players"])), Players=words(len(cfg["players"])).capitalize(), Shirts=words(len(cfg["players"]) + 1).capitalize())
+            x = sound.speak(ln, V[ln["who"]]); d = len(x) / sound.SR
+            caps.append([round(at, 3), round(at + d, 3), ln["say"], ln["who"]]); takes.append(x); at += d + .55
+        ty = q["type"]; need = at + .3 if caps else 0
+        if ty == "hero" and q["who"] >= len(heroes): raise SystemExit(f"{q['slug']} needs hero #{q['who'] + 1}; film.yaml has {len(heroes)}")
+        if ty == "owner" and q["who"] >= len(cfg["owners"]): raise SystemExit(f"{q['slug']} needs owner #{q['who'] + 1}")
+        if ty == "hero": need += 2.5
+        if ty == "owner": need += 3
+        if ty == "squad_run": dur = max(q["each"] * len(squad), math.ceil(need))
+        else: dur = max(q.get("min", 8), math.ceil(need))
+        beats.append([q, dur, caps, takes])
+    # land on the target: quiet shots breathe first, one second at a time so cuts stay on the beat
+    want = cfg.get("target_seconds"); have = sum(b[1] for b in beats)
+    if want and have > want: print(f"  ! Script runs {have}s, over the {want}s target. Trim lines or lower the squad run's 'each'.")
+    room = [b for k in range(4) for b in beats if b[0]["type"] in ("hero", "owner", "stadium", "lockers", "ticket", "tunnel", "map", "road", "empty", "board")]
+    for b in room[:max(0, (want or 0) - have)]: b[1] += 1
+    scenes, vo, t = [], [], 0.0
+    for q, dur, caps, takes in beats:
+        vo += [(x, t + c[0]) for x, c in zip(takes, caps)]
+        base = {k: q[k] for k in ("act", "slug", "action", "shot", "move", "text", "place", "sub") if k in q}
+        if q["type"] == "squad_run":   # whole-second cuts, spread evenly
+            marks = [round(i * dur / len(squad)) for i in range(len(squad) + 1)]
+            for i, p in enumerate(squad): scenes.append(dict(base, type="squad", start=t + marks[i], dur=float(marks[i+1] - marks[i]), person=p, idx=i, caps=caps if i == 0 else []))
+        else:
+            s = dict(base, type=q["type"], start=t, dur=float(dur), caps=caps)
+            if q["type"] in ("hero", "owner"): s.update(person=(heroes if q["type"] == "hero" else cfg["owners"])[q["who"]], idx=q["who"], cut=dur - 4.)
+            scenes.append(s)
+        t += dur
+    if a.config == "film.yaml": write_script(cfg, beats)
     for s in scenes:
         if s.get("cut") and s["person"].get("clip"): footage(s["person"], s["person"]["img"]["key"], s["cut"])
-    plan = dict(fps=FPS, duration=t, team=cfg["team"], players=cfg["players"], owners=cfg.get("owners", []), scenes=scenes)
+    plan = dict(fps=FPS, duration=t, team=cfg["team"], players=cfg["players"], owners=cfg.get("owners", []), scenes=scenes,
+                caps=[[s["start"] + c[0], s["start"] + c[1], *c[2:]] for s in scenes if s["type"] != "chosen" for c in s["caps"]])
     (B / "plan.json").write_text(json.dumps(plan)); print(f"Film length {t:.0f}s, {len(scenes)} scenes")
     if a.stills: return subprocess.run(["node", "engine/render.mjs", "stills", "960"], cwd=ROOT, check=True)
     sound.score(plan, vo, B / "mix.wav")

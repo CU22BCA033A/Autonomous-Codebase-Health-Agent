@@ -8,3 +8,4 @@ cast/photos/*
 cast/voices/*
 cast/brand/*
 !cast/*/.gitkeep
+__pycache__/

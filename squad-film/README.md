@@ -9,7 +9,7 @@ Turns `film.yaml` plus real photos into a finished cinematic squad reveal: pictu
 .venv/bin/python make_film.py --final    # full film, 1080p
 ```
 
-Output goes to `out/`. Story, screenplay, shots, wardrobe and the photo brief are in `docs/PRODUCTION_BIBLE.md`.
+Output goes to `out/`. Each department has its own file in `docs/`, numbered in reading order. The screenplay and shot list are regenerated on every build.
 Photos, recordings and logos in `cast/` are git-ignored on purpose.
 
 | Department | File |

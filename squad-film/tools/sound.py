@@ -7,20 +7,23 @@ ROOT = Path(__file__).resolve().parent.parent
 SR = 48000
 _k = None
 
-def speak(line, narr):
-    """line is text, or {file: recording.wav, text: caption}. Returns mono 48k."""
-    if isinstance(line, dict):
-        x, sr = sf.read(ROOT / line["file"], always_2d=True); x = x.mean(1)
-        return resample_poly(x, SR, sr)
-    d = ROOT / "build/voice"; d.mkdir(parents=True, exist_ok=True)
-    f = d / (hashlib.md5(f"{line}{narr}".encode()).hexdigest() + ".wav")
-    if not f.exists():
-        global _k
-        from kokoro_onnx import Kokoro
-        _k = _k or Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
-        x, sr = _k.create(line, voice=narr["voice"], speed=narr["speed"], lang="en-us")
-        sf.write(f, resample_poly(x, SR, sr), SR)
-    return sf.read(f)[0]
+def speak(ln, v):
+    """ln: {who, say, file?}; v: that character's voice settings. Returns mono 48k, trimmed of silence."""
+    if ln.get("file"):
+        x, sr = sf.read(ROOT / ln["file"], always_2d=True); x = resample_poly(x.mean(1), SR, sr)
+    else:
+        d = ROOT / "build/voice"; d.mkdir(parents=True, exist_ok=True)
+        f = d / (hashlib.md5(f"{ln['say']}{sorted(v.items())}".encode()).hexdigest() + ".wav")
+        if not f.exists():
+            global _k
+            from kokoro_onnx import Kokoro
+            _k = _k or Kokoro(str(ROOT / "models/kokoro-v1.0.onnx"), str(ROOT / "models/voices-v1.0.bin"))
+            x, sr = _k.create(ln["say"], voice=v["voice"], speed=v["speed"], lang=v.get("lang", "en-us"))
+            sf.write(f, resample_poly(x, SR, sr), SR)
+        x = sf.read(f)[0]
+    on = np.flatnonzero(np.abs(x) > .012 * np.abs(x).max()); x = x[on[0]:on[-1] + SR // 10] if len(on) else x
+    if v.get("fx") == "phone": x = np.tanh(filt(x, [380, 3100], "band", 3) * 5) * .4
+    return x
 
 def filt(x, f, kind="low", n=2): return sosfilt(butter(n, f, kind, fs=SR, output="sos"), x)
 
@@ -47,6 +50,13 @@ def score(plan, vo, out):
         t = T(d); x = sum(np.sin(2*np.pi*f*c*t+p)/(h**1.2) for f in fs for c, p in ((.997, 0), (1.003, 2)) for h, f in ((h, f*h) for h in range(1, 7)))
         return filt(x, bright)*env(d, a, r)*.09
     def buzz(): t = T(.9); return np.sign(np.sin(2*np.pi*155*t))*filt(np.ones_like(t), 30)*.1*(np.sin(2*np.pi*22*t) > -.4)*env(.9, .02, .05)
+    def piano(f, d=3.2): t = T(d); return sum(np.sin(2*np.pi*f*h*t*(1+.0004*h*h))*np.exp(-t*(1.1+h*.7))/h**1.4 for h in range(1, 7))*np.clip(t/.006, 0, 1)*.3
+    def step_(): t = T(.22); return filt(noise(.22), 420)*np.exp(-t*34)*2.2 + np.sin(2*np.pi*70*t)*np.exp(-t*30)*.6
+    def theme(t0, d, g):   # father's theme: the melody the finale answers in full
+        for k, f in enumerate([293.7, 349.2, 440, 392, 349.2, 293.7, 261.6, 293.7] * 6):
+            if k + 1 > d: break
+            add(piano(f), t0+k, g, .25*(-1)**k)
+            if k % 2 == 0: add(piano([146.8, 116.5, 174.6, 130.8][k//2 % 4], 4), t0+k, g*.8)
     roots = [73.4, 73.4, 58.3, 65.4]   # D D Bb C
     for n, s in enumerate(plan["scenes"]):
         t0, d, ty = s["start"], s["dur"], s["type"]
@@ -54,6 +64,23 @@ def score(plan, vo, out):
             add(filt(noise(d+1), [700, 7000], "band")*env(d+1, 1, 1), t0, .09); add(filt(noise(d+1), 160)*env(d+1, 1, 1), t0, .5)
             add(filt(noise(3), 110)*np.exp(-T(3)*1.2), t0+1.5, 3)
             add(pad([36.7, 73.4], d+1), t0, .8)
+        if ty == "empty": add(filt(noise(d+1), [200, 900], "band")*env(d+1, 2, 2), t0, .12); add(pad([73.4, 110, 146.8], d+1, 3, 2, 500), t0, .8); theme(t0+4, d-4, .22)
+        if ty == "phone":
+            add(pad([36.7, 55], d+.5), t0, 1)
+            for k in (.6, 2.0, 3.4): add(buzz(), t0+k, .5 if k < 3 or not s["caps"] else .2)
+        if ty == "road":
+            add(filt(noise(d+1), 190)*env(d+1, .6, .8), t0, .8); add(filt(noise(d+1), [900, 5000], "band")*env(d+1, .6, .8), t0, .07); add(pad([36.7, 73.4, 87.3], d+.5), t0, 1)
+            for k in np.arange(0, d, .5): add(pluck(73.4*[1, 1.5, 1.189, 1.5][int(k*2) % 4]), t0+k, .22)
+        if ty == "map":
+            add(pad([36.7, 73.4, 87.3], d+.5), t0, 1.1)
+            for k in np.arange(0, d, .5): add(tick(), t0+k, .2, .4*(-1)**int(k*2))
+            for k in range(int(d)): add(np.sin(2*np.pi*880*T(.25))*np.exp(-T(.25)*18), t0+k, .06)
+        if ty == "ticket": theme(t0, d, .4); add(pad([73.4, 110], d+1, 2, 1.5, 350), t0, .6)
+        if ty == "tunnel":
+            add(pad([36.7, 73.4, 110], d+.5, 1, .5, 500), t0, 1); add(filt(noise(d+1), [300, 1400], "band")*np.linspace(0, 1, int((d+1)*SR))**2, t0, .12)
+            for k in np.arange(.3, d, .7): add(step_(), t0+k, .5, .2*(-1)**int(k/.7))
+            for k in np.arange(0, d, 1.): add(heart(), t0+k, .3)
+        if ty == "lockers": theme(t0, d, .36); add(pad([73.4, 110, 146.8, 174.6], d+1, 2, 1, 800), t0, .9)
         if ty in ("board", "turn"):
             add(pad([36.7, 73.4, 110, 116.5 if ty == "turn" else 110], d+.6), t0, 1.1)
             for k in np.arange(0, d, .5): add(tick(), t0+k, .16 if k % 1 else .28, .5 if k % 1 else -.5)
@@ -79,7 +106,7 @@ def score(plan, vo, out):
         if ty == "title": add(boom(4), t0, 1); add(braam(36.7, 4), t0, .7); add(pad([36.7, 73.4, 110, 146.8, 185], d+1, .1, 2.5, 1800), t0, 1.3)
         if ty == "stinger": add(buzz(), t0+.6, .5); add(buzz(), t0+2, .5); add(boom(), t0+3.2, .8)
     ir = noise(2.4)*np.exp(-T(2.4)*2.6); ir = filt(ir, 3800); ir /= np.sqrt((ir**2).sum())
-    wet = fftconvolve((L+R)/2, ir)[:N]; L += wet*.28; R += np.roll(wet, 700)*.28
+    wet = fftconvolve((L+R)/2, ir)[:N]; L += wet*.3; R += np.roll(wet, 700)*.3
     for x, at in vo:
         i = int(at*SR); y = filt(x, 75, "high"); y = y/max(1e-6, np.abs(y).max())*.75; y = y[:N-i]; V[i:i+len(y)] += y
     e = filt(np.abs(V), 3); e /= max(1e-6, e.max()); duck = 1-.62*np.clip(e*3, 0, 1)
