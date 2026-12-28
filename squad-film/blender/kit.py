@@ -1,12 +1,26 @@
 """Modelling and material kit: procedural PBR, fractal trees, booleans, voxel stone, fracture."""
-import bpy, bmesh, math, random
+import bpy, bmesh, math, random; from pathlib import Path
 import numpy as np
 from mathutils import Vector, Matrix
 R = random.Random(18)
 D = bpy.data
+SCANS = Path(__file__).resolve().parent.parent/"build/scans"; PH, SPACE, _tpl = {}, ["Position"], {}
+def scans(space="Position", **k):
+    """Name the photo-scanned surface behind each material: steel=("rusty_metal_02", metres[, strength of the photo's own colour])."""
+    PH.clear(); PH.update(k); SPACE[0] = space
+def prop(name, at, rot=0, scale=1., pick=None, tilt=(0, 0), size=None):
+    """A real photo-scanned object, standing on `at`. Repeats share one mesh."""
+    if name not in _tpl:
+        old = set(D.objects); bpy.ops.import_scene.gltf(filepath=str(SCANS/"models"/name/f"{name}.gltf")); bpy.context.view_layer.update(); new = [o for o in D.objects if o not in old]
+        _tpl[name] = [(o.data, o.matrix_world.copy()) for o in sorted(new, key=lambda o: o.name) if o.type == "MESH"]; [D.objects.remove(o) for o in new]
+    T = [_tpl[name][i] for i in pick] if pick is not None else _tpl[name]; P = []
+    for m, w in T: c = np.empty(len(m.vertices)*3, "f4"); m.vertices.foreach_get("co", c); c = c.reshape(-1, 3)[::max(1, len(m.vertices)//4000)]; P.append(c @ np.array(w)[:3, :3].T + np.array(w)[:3, 3])
+    P = np.concatenate(P); lo, hi = P.min(0), P.max(0); scale = size/float(max(hi-lo)) if size else scale; base = Matrix.Translation(Vector(at)) @ Matrix.Rotation(rot, 4, "Z") @ Matrix.Rotation(tilt[0], 4, "X") @ Matrix.Rotation(tilt[1], 4, "Y") @ Matrix.Scale(scale, 4) @ Matrix.Translation(Vector((-(lo[0]+hi[0])/2, -(lo[1]+hi[1])/2, -lo[2]))); out = []
+    for m, w in T: o = link(D.objects.new(name, m)); o.matrix_world = base @ w; out.append(o)
+    return out
 
 def reset():
-    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True); PH.clear(); _tpl.clear(); SPACE[0] = "Position"
     s = bpy.context.scene; s.world = D.worlds.new("W"); s.world.use_nodes = True; return s
 def link(o, g=None, col=None):
     (col or bpy.context.scene.collection).objects.link(o)
@@ -48,7 +62,14 @@ def mat(name, c1, c2=None, scale=4, rough=(.5, .8), metal=0, bump=.3, wear=None,
             if isinstance(q, tuple): s[k].default_value = (*q, 1)
             else: L.new(q, s[k])
         return next(o for o in x.outputs if o.identifier == "Result_Color")
-    n1 = noise(scale, dis=.4); col = ramp(n1, .32, .68, c2, c1); h = noise(scale*5)
+    n1 = noise(scale, dis=.4); col = ramp(n1, .32, .68, c2, c1); h = noise(scale*5); ph = PH.get(name); rtex = None
+    if ph and not (SCANS/"tex"/f"{ph[0]}_diff.jpg").exists(): ph = None
+    if ph:   # photographed colour, roughness and height, box-projected in real metres and matched to the brightness the lighting was built for
+        tx, size, keep = (*ph, 1.)[:3]; g = N.new("ShaderNodeNewGeometry"); vm = N.new("ShaderNodeVectorMath"); vm.operation = "SCALE"; vm.inputs["Scale"].default_value = 1/size; L.new(g.outputs["Position"] if SPACE[0] == "Position" else src, vm.inputs[0])
+        def pic(k, cs):
+            i = N.new("ShaderNodeTexImage"); i.image = D.images.load(str(SCANS/"tex"/f"{tx}_{k}.jpg"), check_existing=True); i.image.colorspace_settings.name = cs; i.projection = "BOX"; i.projection_blend = .2; L.new(vm.outputs[0], i.inputs[0]); return i.outputs[0]
+        from PIL import Image; q = np.asarray(Image.open(SCANS/"tex"/f"{tx}_diff.jpg").convert("RGB").resize((32, 32)))/255.; q = float((q**2.2).mean()); k = min(4, (sum(c1)+sum(c2))/6*1.25/q)
+        big = ramp(noise(.35, 3), .3, .7, (.72,)*3, (1.15,)*3); photo = mul(mul(pic("diff", "sRGB"), (k,)*3), big); col = mul(col, photo, "MIX", float(keep)); h = pic("disp", "Non-Color"); rtex = pic("rough", "Non-Color"); brick = None
     if brick:
         k = N.new("ShaderNodeTexBrick"); k.inputs["Scale"].default_value = brick; k.inputs["Mortar Size"].default_value = .018; k.inputs["Color1"].default_value = (1, 1, 1, 1); k.inputs["Color2"].default_value = (.55, .5, .5, 1); k.inputs["Mortar"].default_value = (.22, .2, .2, 1)
         mp = N.new("ShaderNodeMapping"); mp.inputs["Rotation"].default_value = (math.pi/2, 0, 0) if name.endswith("X") else (math.pi/2, 0, math.pi/2); L.new(src, mp.inputs[0]); L.new(mp.outputs[0], k.inputs["Vector"]); col = mul(col, k.outputs[0]); h = mul(k.outputs[0], h, "MULTIPLY", .5)
@@ -59,10 +80,12 @@ def mat(name, c1, c2=None, scale=4, rough=(.5, .8), metal=0, bump=.3, wear=None,
     L.new(col, b.inputs["Base Color"]); b.inputs["Metallic"].default_value = metal
     if puddles: rr = ramp(noise(.55, 3), .47, .56, (.025,)*3, (rough[1],)*3)
     else: rr = ramp(noise(scale*1.7), .3, .7, (rough[0],)*3, (rough[1],)*3)
+    if rtex and not puddles: rr = mul(rr, rtex, "MIX", .65)
+    elif rtex: wet = ramp(noise(.55, 3), .47, .56, (0, 0, 0), (1, 1, 1)); rr = mul((.025,)*3, mul(rtex, (rough[1]*1.4,)*3), "MIX", wet); col = mul(mul(col, (.5,)*3), col, "MIX", wet); L.new(col, b.inputs["Base Color"])
     L.new(rr, b.inputs["Roughness"])
     if coat: b.inputs["Coat Weight"].default_value = coat; b.inputs["Coat Roughness"].default_value = .04
     if bump:
-        bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = .02; L.new(h, bp.inputs["Height"])
+        bp = N.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = bump; bp.inputs["Distance"].default_value = .02*(ph[1] if ph else 1); L.new(h, bp.inputs["Height"])
         if puddles: L.new(ramp(noise(.55, 3), .47, .56, (.02,)*3, (bump,)*3), bp.inputs["Strength"])
         L.new(bp.outputs[0], b.inputs["Normal"])
     return m
@@ -135,25 +158,37 @@ def ground(size, mt, amp=.0, n=160, at=(0, 0, 0), freq=.35):
     f = [(j*(n+1)+i, j*(n+1)+i+1, (j+1)*(n+1)+i+1, (j+1)*(n+1)+i) for j in range(n) for i in range(n)]; o = mesh("ground", v, f, mt, smooth=True); o.location = at; return o
 def rubble(area, n, mt, smin=.06, smax=.3, seed=3):
     r = random.Random(seed); out = []
+    if (SCANS/"models/boulder_01").exists() and SPACE[0] == "Position":   # real scanned rocks
+        kinds = [("rock_moss_set_01", [i]) for i in range(6)]+[("rock_moss_set_02", [i]) for i in range(7)]+[("boulder_01", None)]*4+[("moon_rock_01", [i]) for i in range(4)]
+        for _ in range(n): k, pk = r.choice(kinds); q = r.uniform(smin, smax)*r.random()**.5*2.2; out += prop(k, (r.uniform(area[0], area[1]), r.uniform(area[2], area[3]), -q*.12), r.uniform(0, 6), pick=pk, size=q, tilt=(r.uniform(-.3, .3), r.uniform(-.3, .3)))
+        return out
     for _ in range(n):
         s = r.uniform(smin, smax)*r.random()**.5; m = D.meshes.new("rk"); bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=s)
         for v in bm.verts: v.co *= r.uniform(.72, 1.12); v.co.z *= .7
         bm.to_mesh(m); bm.free(); m.materials.append(mt); o = link(D.objects.new("rk", m)); o.location = (r.uniform(area[0], area[1]), r.uniform(area[2], area[3]), s*.3); o.rotation_euler = [r.uniform(0, 6) for _ in range(3)]; out.append(o)
     return out
 def car(at, paint, rot=0, g_lights="B", rear=True):
-    """Modular car: extruded profile, boolean wheel arches, bevels, glass, lamps."""
-    P = [(-2.2, .32), (-2.25, .72), (-2.05, .93), (-1.25, 1.0), (-.55, 1.38), (.55, 1.42), (1.35, 1.06), (2.0, .98), (2.22, .8), (2.2, .32)]; W = .88
-    v = [(x, s*W*(1-.2*max(0, z-.95)/.45), z) for s in (-1, 1) for x, z in P]; n = len(P); f = [tuple(range(n-1, -1, -1)), tuple(range(n, 2*n))] + [(i, (i+1) % n, n+(i+1) % n, n+i) for i in range(n)]
-    root = link(D.objects.new("car", None)); root.location = at; root.rotation_euler = (0, 0, rot); parts = []
-    b = mesh("body", v, f, paint, smooth=True); q = b.modifiers.new("b", "BEVEL"); q.width = .07; q.segments = 4; parts.append(b)
-    for x in (-1.38, 1.36):
-        for s in (-1, 1):
-            c = cyl((x, s*.9, .34), .41, .5, rot=(math.pi/2, 0, 0)); cut(b, c); parts.append(c)
-            parts.append(cyl((x, s*.78, .33), .33, .24, TY(), (math.pi/2, 0, 0), bevel=.03)); parts.append(cyl((x, s*.89, .33), .2, .05, CH(), (math.pi/2, 0, 0), n=10))
-    gl = GL()
-    parts.append(mesh("side", [(-1.05, s*(W-.035), 1.02) if k == 0 else (-.5, s*(W*.83), 1.33) if k == 1 else (.5, s*(W*.83), 1.36) if k == 2 else (1.15, s*(W-.035), 1.05) for s in (-1.03, 1.03) for k in range(4)], [(0, 1, 2, 3), (7, 6, 5, 4)], gl))
-    parts.append(mesh("wind", [(-1.2, -.72, 1.035), (-1.2, .72, 1.035), (-.58, .62, 1.385), (-.58, -.62, 1.385), (1.3, -.72, 1.1), (1.3, .72, 1.1), (.6, .62, 1.425), (.6, -.62, 1.425)], [(0, 1, 2, 3), (7, 6, 5, 4)], gl))
-    for s in (-1, 1): parts.append(box((-2.2, s*.6, .74), (.08, .36, .1), glow("head", (.85, .93, 1), 9), g=g_lights)); parts.append(box((2.2, s*.6, .84), (.08, .4, .07), glow("tail", (1, .03, .015), 14), g=g_lights))
+    """Modular car: lofted, subdivided body with flared wings, boolean wheel arches, a separate glasshouse, spoked wheels, grille, mirrors and lamps."""
+    root = link(D.objects.new("car", None)); root.location = at; root.rotation_euler = (0, 0, rot); parts = []; blk = mat("trim", (.012, .012, .014), rough=(.35, .6), bump=0, dirt=False); gl = GL()
+    def loft(st, sec, mt, lv=2):
+        n = len(sec(*st[0][1:])); v = [(x, y, z) for x, *q in st for y, z in sec(*q)]; f = [(i*n+j, i*n+(j+1) % n, (i+1)*n+(j+1) % n, (i+1)*n+j) for i in range(len(st)-1) for j in range(n)]+[tuple(range(n)), tuple(range((len(st)-1)*n, len(st)*n))[::-1]]
+        o = mesh("body", v, f, mt, smooth=True); q = o.modifiers.new("s", "SUBSURF"); q.levels = q.render_levels = lv; bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(o.data); bm.free(); return o
+    def low(w, h, b):   # half-width, bonnet height, sill height
+        half = [(0, h), (w*.55, h-.005), (w*.84, h-.03), (w*.95, h-.11), (w, h*.72), (w*.97, h*.55), (w*.98, b+.1), (w*.9, b)]; return half+[(-y, z) for y, z in half[::-1][:-1]]
+    b = loft([(-2.27, .66, .62, .34), (-2.22, .76, .74, .27), (-1.95, .87, .83, .22), (-1.4, .93, .9, .21), (-.9, .9, .95, .21), (0, .9, .97, .21), (.9, .91, .99, .21), (1.4, .945, 1.0, .22), (1.95, .89, .98, .26), (2.2, .8, .93, .34), (2.26, .7, .82, .42)], low, paint); parts.append(b)
+    cab = lambda w, h: (lambda q: q+[(-y, z) for y, z in q[::-1][:-1]])([(0, h), (w*.5, h-.005), (w*.76, h-.045), (w*.84, h-.12), (w*.93, .5*h+.48), (w, .9)])
+    g = loft([(-1.12, .74, .94), (-.95, .78, 1.03), (-.35, .8, 1.32), (.2, .8, 1.375), (.75, .79, 1.34), (1.35, .77, 1.1), (1.62, .74, .97)], cab, gl); parts.append(g)
+    rf = loft([(-.3, .8, 1.345), (-.1, .8, 1.37), (.2, .8, 1.388), (.6, .8, 1.37), (.78, .79, 1.345)], lambda w, h: (lambda q: q+[(-y, z) for y, z in q[::-1]])([(w*.45, h), (w*.72, h-.04), (w*.8, h-.1), (w*.72, h-.12)]), paint); parts.append(rf)
+    for s in (-1, 1):
+        for p0, p1, w in (((-1.0, .7, .94), (-.3, .605, 1.285), .05), ((.12, .725, .94), (.16, .625, 1.31), .07), ((1.42, .69, .97), (.72, .605, 1.285), .12)):
+            a0, a1 = Vector((p0[0], s*p0[1], p0[2])), Vector((p1[0], s*p1[1], p1[2])); o = box((a0+a1)/2, (w, .05, (a1-a0).length), paint if w > .05 else blk, bevel=.012); o.rotation_euler = (a1-a0).to_track_quat("Z", "Y").to_euler(); parts.append(o)
+        parts.append(box((-.78, s*.99, .98), (.13, .2, .12), paint, bevel=.045)); parts.append(box((-.05, s*.905, .27), (2.1, .06, .09), blk, bevel=.02)); parts.append(box((.42, s*.925, .8), (.17, .025, .025), blk, bevel=.008))
+        for x in (-1.38, 1.36):
+            c = cyl((x, s*.88, .34), .4, .5, rot=(math.pi/2, 0, 0), n=48); cut(b, c); parts.append(c); parts.append(cyl((x, s*.79, .335), .335, .22, TY(), (math.pi/2, 0, 0), n=48, bevel=.035)); parts.append(cyl((x, s*.872, .335), .235, .05, blk, (math.pi/2, 0, 0), n=40)); parts.append(cyl((x, s*.89, .335), .05, .06, CH(), (math.pi/2, 0, 0), n=16))
+            for k in range(5): a = k*math.tau/5+x; parts.append(box((x+math.cos(a)*.125, s*.9, .335+math.sin(a)*.125), (.2, .025, .05), CH(), (0, -a, 0), bevel=.008))
+            rim = mesh("rim", [(x+math.cos(t)*rr, s*yy, .335+math.sin(t)*rr) for rr, yy in ((.215, .885), (.215, .91), (.245, .91), (.245, .885)) for t in np.linspace(0, math.tau, 41)[:-1]], [(k*40+i, k*40+(i+1) % 40, ((k+1) % 4)*40+(i+1) % 40, ((k+1) % 4)*40+i) for k in range(4) for i in range(40)], CH(), smooth=False); parts.append(rim)
+        parts.append(box((-2.2, s*.56, .655), (.09, .34, .085), glow("head", (.85, .93, 1), 9), (0, 0, s*.2), g=g_lights, bevel=.03)); parts.append(box((2.225, s*.53, .82), (.08, .42, .055), glow("tail", (1, .03, .015), 14), (0, 0, -s*.13), g=g_lights, bevel=.02))
+    parts.append(box((-2.25, 0, .47), (.07, .95, .15), blk, bevel=.03)); parts.append(box((2.25, 0, .5), (.06, 1.0, .16), blk, bevel=.03)); parts.append(box((-2.24, 0, .3), (.12, 1.35, .05), blk, bevel=.02))
     for p in parts: p.parent = root
     return root
 _c = {}
@@ -166,5 +201,5 @@ def CH(): return mat("chrome", (.5, .5, .52), rough=(.15, .35), metal=1, bump=.0
 def GL(): return mat("carglass", (.006, .008, .01), rough=(.02, .05), bump=0, coat=1, dirt=False)
 def hdri(name, rot=0, s=1.):
     """High-dynamic-range photographed sky (CC0, Poly Haven, bundled with Blender): lights the scene and appears in every reflection."""
-    t = bpy.context.scene.world.node_tree; e = t.nodes.new("ShaderNodeTexEnvironment"); e.image = D.images.load(bpy.utils.system_resource("DATAFILES", path="studiolights/world")+f"/{name}.exr", check_existing=True); m = t.nodes.new("ShaderNodeMapping"); m.inputs["Rotation"].default_value = (0, 0, math.radians(rot)); c = t.nodes.new("ShaderNodeTexCoord")
+    t = bpy.context.scene.world.node_tree; e = t.nodes.new("ShaderNodeTexEnvironment"); p = SCANS/"sky"/f"{name}.hdr"; e.image = D.images.load(str(p) if p.exists() else bpy.utils.system_resource("DATAFILES", path="studiolights/world")+f"/{name}.exr", check_existing=True); m = t.nodes.new("ShaderNodeMapping"); m.inputs["Rotation"].default_value = (0, 0, math.radians(rot)); c = t.nodes.new("ShaderNodeTexCoord")
     b = next(n for n in t.nodes if n.type == "BACKGROUND"); t.links.new(c.outputs["Generated"], m.inputs[0]); t.links.new(m.outputs[0], e.inputs[0]); t.links.new(e.outputs[0], b.inputs[0]); b.inputs[1].default_value = s

@@ -38,7 +38,7 @@ def frames(name, rng, s):
         if p.exists() and not test: continue
         s.render.filepath = str(p); bpy.ops.render.render(write_still=True); print(name, f, flush=True)
 def seal():
-    s = reset(); world((.02, .035, .07), .5); sm, ms = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); lift = 1.95
+    s = reset(); scans("Object", stone=("rock_boulder_dry", 1.1), floor=("medieval_blocks_03", 2.4)); world((.02, .035, .07), .5); sm, ms = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); lift = 1.95
     for o in ps: o.location.z += lift
     key = ps[0]; D.objects.remove(key); ps = ps[1:]; fl = ground(16, mat("floor", (.16, .145, .125), (.07, .065, .06), 1.3, (.1, .6), bump=.5, puddles=True), .03, 120)
     bpy.context.view_layer.objects.active = fl; s.frame_start = 1; s.frame_end = 110; bpy.ops.rigidbody.world_add(); w = s.rigidbody_world; w.collection = D.collections.new("rb"); w.point_cache.frame_end = 110; w.substeps_per_frame = 20
@@ -57,7 +57,7 @@ def seal():
     for f in range(1, 98): s.frame_set(f)
     frames("seal", (1, 13, 20, 40, 90) if test else range(1, 97), s)
 def relic():
-    s = reset(); world((.03, .05, .1), .35); sm, _ = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); key = ps[0]; [D.objects.remove(o) for o in ps[1:]]; amp.default_value = 2.6; key.scale = (.6,)*3; key.location = (0, 0, .46); key.rotation_euler = (.35, .3, 0)
+    s = reset(); scans("Object", stone=("rock_boulder_dry", 1.1), top=("rock_wall_08", 1.6)); world((.03, .05, .1), .35); sm, _ = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); key = ps[0]; [D.objects.remove(o) for o in ps[1:]]; amp.default_value = 2.6; key.scale = (.6,)*3; key.location = (0, 0, .46); key.rotation_euler = (.35, .3, 0)
     ground(9, mat("top", (.07, .065, .06), (.03, .03, .03), 2, (.05, .35), bump=.25, puddles=True), .008, 90); L = lamp("POINT", (0, -.1, .3), 14, (1, .5, .15), .12); lamp("AREA", (1.6, 1.8, 2), 60, (.5, .7, 1), .8, (0, 0, .4)); lamp("AREA", (-2, -1, 1.5), 8, (.6, .75, 1), 1, (0, 0, .4)); fog((0, 0, 1), (5, 5, 2), .03, .3)
     for f in (1, 121): key.rotation_euler = (.35, .3, (f-1)/120*2.6); key.keyframe_insert("rotation_euler", frame=f)
     setup(s, 1024, 436, 12); s.cycles.max_bounces = 3; s.render.use_persistent_data = True; c = cam((.35, -2.5, .75), (0, 0, .48), 62, 2.35, 1.4); c.keyframe_insert("location", frame=1); c.location = (-.15, -2.05, .62); c.keyframe_insert("location", frame=121); frames("relic", (1, 40) if test else range(1, 122, 2), s)
@@ -70,8 +70,8 @@ def move(o, a, b, n=97):
 def chase2(): chase("chase2", True)
 def chase(name="chase", front=False):
     """The world streams past two cars on a wet expressway."""
-    s = reset(); world((.012, .02, .045), .8); r = random.Random(3); road = mat("road", (.05, .05, .055), (.025, .025, .028), 5, (.06, .4), bump=.35, puddles=True); con = mat("conc", (.24, .23, .22), scale=.9, bump=.4); st = mat("steel", (.3, .3, .32), rough=(.3, .6), metal=.8, bump=.1); wh = mat("line", (.7, .7, .66), rough=(.4, .7), dirt=False)
-    W = link(D.objects.new("W", None)); P = []; box((0, 0, -.05), (400, 13, .1), road)
+    s = reset(); scans("Object", road=("asphalt_02", 3.2), conc=("concrete_wall_006", 3), steel=("green_metal_rust", 1.5, .7)); world((.012, .02, .045), .8); r = random.Random(3); road = mat("road", (.05, .05, .055), (.025, .025, .028), 5, (.06, .4), bump=.35, puddles=True); con = mat("conc", (.24, .23, .22), scale=.9, bump=.4); st = mat("steel", (.3, .3, .32), rough=(.3, .6), metal=.8, bump=.1); wh = mat("line", (.7, .7, .66), rough=(.4, .7), dirt=False)
+    W = link(D.objects.new("W", None)); P = [box((190, 0, -.05), (860, 13, .1), road)]; [P.extend(prop("concrete_road_barrier", (i*3.2+r.uniform(-.1, .1), sd*6.05, 0), r.uniform(-.03, .03), .95)) for i in range(-6, 110) for sd in (-1, 1) if i % 9 < 5]
     for i in range(-3, 44): P.append(box((i*8, -1.9, .004), (3.2, .13, .006), wh)); P.append(box((i*8, 1.9, .004), (3.2, .13, .006), wh))
     for sd in (-1, 1): P.append(box((150, sd*5.7, .012), (420, .16, .012), wh)); P.append(box((150, sd*6.6, .45), (420, .3, .9), con)); [P.append(box((i*4, sd*6.42, .5), (.05, .05, 1), st)) for i in range(-6, 90)]
     for i in range(-1, 15):
@@ -100,14 +100,14 @@ def chase(name="chase", front=False):
     frames(name + ("_t" if test else ""), (12, 48, 84) if test else (range(1, 74) if front else range(1, 97)), s)
 def train():
     """The night train at full speed, tracked through moonlit fractal trees."""
-    s = reset(); world((.012, .022, .05), .7); r = random.Random(8); bd = mat("body", (.05, .06, .075), (.03, .035, .045), 2, (.2, .45), .6, .12, wear=(.3, .28, .25), coat=.3); st = mat("steel", (.26, .26, .28), rough=(.3, .6), metal=.8, bump=.2); warm = glow("winw", (1, .66, .3), 6); soil = mat("soil", (.055, .05, .035), (.025, .028, .016), 1.5, (.7, 1), bump=1)
+    s = reset(); scans("Object", body=("blue_metal_plate", 2.2, .8), steel=("rusty_metal_02", 1.5, .6), bark=("bark_brown_02", 1.3)); world((.012, .022, .05), .7); r = random.Random(8); bd = mat("body", (.05, .06, .075), (.03, .035, .045), 2, (.2, .45), .6, .12, coat=.3); st = mat("steel", (.26, .26, .28), rough=(.3, .6), metal=.8, bump=.2); warm = glow("winw", (1, .66, .3), 6); soil = mat("soil", (.055, .05, .035), (.025, .028, .016), 1.5, (.7, 1), bump=1)
     ground(150, soil, .5, 200, (0, 20, -1.0), .12); T_ = link(D.objects.new("T", None)); G = link(D.objects.new("G", None)); P, Q = [], []
     for i in range(6):
         x = i*17.2; P.append(box((x, 0, 2.0), (16.6, 2.8, 2.5), bd, bevel=.22)); P.append(box((x, 0, 3.36), (16.2, 2.2, .3), bd, bevel=.12)); P.append(box((x, 0, .62), (15.6, 2.4, .35), st, bevel=.05)); P.append(box((x, -1.42, 1.42), (16.5, .02, .09), glow("stripe%d" % i, (1, .1, .06), 1.6)))
         for k in range(9): P.append(box((x-7+k*1.75, -1.41, 2.3), (1.2, .03, .78), warm)); P.append(box((x-7+k*1.75, -1.4, 2.3), (1.32, .03, .9), st))
         for k in (-6, -4.6, 4.6, 6): P.append(cyl((x+k, -1.0, .34), .42, .16, st, (math.pi/2, 0, 0), bevel=.03))
         P.append(lamp("AREA", (x, -1.7, 2.3), 260, (1, .62, .28), .7, (x, -8, -.6), size_y=.7)); P[-1].data.size = 14
-    P.append(box((-8.7, 0, 1.9), (.7, 2.6, 2.3), bd, bevel=.3)); [P.append(box((-9.1, sd*.8, 1.3), (.06, .32, .2), glow("hl%d" % sd, (.9, .95, 1), 60))) for sd in (-1, 1)]; P.append(lamp("SPOT", (-9.3, 0, 1.4), 26000, (.85, .93, 1), .1, (-40, 0, .3), angle=36, blend=.5))
+    P.append(box((-8.7, 0, 1.9), (.7, 2.6, 2.3), bd, bevel=.3)); P.append(box((-9.02, 0, 2.45), (.1, 2.0, .72), GL(), bevel=.04)); P.append(box((-9.05, 0, 1.55), (.06, 2.2, .1), st, bevel=.02)); P.append(box((-9.0, 0, .62), (.3, 2.3, .4), st, bevel=.08)); [P.append(box((-9.1, sd*.8, 1.3), (.06, .32, .2), glow("hl%d" % sd, (.9, .95, 1), 60))) for sd in (-1, 1)]; P.append(lamp("SPOT", (-9.3, 0, 1.4), 26000, (.85, .93, 1), .1, (-40, 0, .3), angle=36, blend=.5))
     for p in P: p.parent = T_
     for sd in (-.75, .75): box((0, sd, -.02), (400, .08, .12), st)
     for i in range(130): Q.append(box((-150+i*1.7, 0, -.12), (.26, 2.6, .12), soil))

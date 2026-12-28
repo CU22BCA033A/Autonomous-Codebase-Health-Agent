@@ -28,7 +28,7 @@ def shatter(o, n, hot, seed=1, gap=.004):
     D.objects.remove(o); return out
 
 def bridge():
-    s = reset(); hdri("night", 200, .22); r = random.Random(6); sm, ms = sets.stone(); hot, amp = hotmat(); st = mat("steel", (.2, .2, .22), (.16, .07, .03), 3, (.35, .7), .7, .3); N = 72
+    s = reset(); scans("Object", stone=("medieval_blocks_03", 2.4), steel=("rusty_metal_02", 1.5, .6)); hdri("night", 200, .22); r = random.Random(6); sm, ms = sets.stone(); hot, amp = hotmat(); st = mat("steel", (.2, .2, .22), (.16, .07, .03), 3, (.35, .7), .7, .3); N = 72
     water = mat("water", (.004, .008, .012), rough=(.03, .09), bump=.55, scale=.9, dirt=False); fl = box((0, 0, -.5), (400, 400, 1), water)
     for sd in (-1, 1): g = ground(70, ms, 7, 120, (sd*58, 10, -1.5), .06)
     H = 8.2; act, still = [], []

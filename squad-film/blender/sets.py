@@ -6,6 +6,8 @@ W = lambda: random.Random(5)
 def flame(o, size): o["flame"] = size; o.hide_viewport = False; return o
 
 def office():
+    scans(wall=("plastered_wall", 3), wood=("dark_wood", 1.1), floor=("dark_wooden_planks", 1.8))
+    [prop("book_encyclopedia_set_01", (-4.32, 1.9+i*.6, z+.015), math.pi/2) for z in (.8, 1.3, 1.8, 2.3) for i in range(8)]; prop("ArmChair_01", (-1.9, 5.3, 0), .5); prop("GreenChair_01", (3.6, 4.6, 0), -.9); prop("desk_lamp_arm_01", (2.0, 5.2, .82), 2.6); prop("Television_01", (-3.6, 6.2, .62), .5); prop("wooden_crate_02", (-3.6, 6.2, 0), 1.7, 1.3)
     world((.02, .035, .07), .5); dark = mat("wall", (.09, .085, .08), rough=(.4, .7)); wood = mat("wood", (.16, .07, .03), (.06, .025, .012), 2.2, (.2, .42), bump=.12, coat=.4); br = mat("brass", (.7, .42, .14), rough=(.18, .4), metal=1, bump=.05)
     box((0, 3, -.05), (12, 14, .1), mat("floor", (.05, .045, .04), rough=(.06, .22), bump=.04)); box((0, 3, 3.3), (12, 14, .1), dark); box((-4.6, 3, 1.6), (.1, 14, 3.4), dark); box((4.6, 3, 1.6), (.1, 14, 3.4), dark)
     for x in np.arange(-4.4, 4.5, 1.1): box((x, 7.0, 1.6), (.09, .16, 3.4), dark)
@@ -14,25 +16,27 @@ def office():
     for _ in range(420): box((r.uniform(-26, 26), r.uniform(24, 46), r.uniform(-7, 13)), (.35, .05, .24), r.choice([wm, wm, cm]), g="A")
     box((1.6, 5.0, .4), (2.6, 1.1, .75), wood, bevel=.02); box((1.6, 5.0, .8), (2.8, 1.25, .05), wood, bevel=.01)
     for x, s in ((.7, 1), (2.5, .8)): cyl((x, 5, .95), .05*s, .28, br); cyl((x, 5, 1.2), .2*s, .24, glow("shade%s" % x, (1, .55, .2), 5), r2=.12*s, g="B"); lamp("POINT", (x, 4.9, 1.1), 26, (1, .56, .25), .12, g="B")
-    for i in range(26): box((-4.35, 2+i*.17, 1.0+(i % 4)*.5), (.3, .12, r.uniform(.25, .36)), mat("bk%d" % i, (r.uniform(.05, .3), r.uniform(.04, .1), .05), rough=(.5, .8), dirt=False), (r.uniform(-.1, .1), 0, 0))
     for z in (.8, 1.3, 1.8, 2.3): box((-4.35, 4, z), (.4, 5, .03), wood)
-    lamp("AREA", (1.5, 12, 6), 1500, (.55, .72, 1), 1.2, (-.6, 1, .6)); fog((0, 3, 1.6), (9, 9, 3.3), .035)
+    lamp("AREA", (1.5, 12, 6), 1500, (.55, .72, 1), 1.2, (-.6, 1, .6)); lamp("AREA", (-3.6, 1.2, 3.0), 60, (.6, .74, 1), 1.4, (0, 6, .5)); lamp("AREA", (2.4, 2.6, 3.1), 45, (1, .74, .48), 1.2, (1.6, 6, .4)); fog((0, 3, 1.6), (9, 9, 3.3), .035)
     return [((-.4, -1.5, 1.5), (.1, 5, 1.5), 34, 2.3), ((1.8, -.6, 1.35), (-2.4, 5, 1.6), 38, 2.3)]
 
 def garage():
+    scans(conc=("concrete_wall_008", 3), steel=("green_metal_rust", 1.6), floor=("concrete_floor_02", 2.6), brickX=("red_brick_03", 1.5))
+    prop("covered_car", (-3.4, 6.0, 0), .5); prop("metal_tool_chest", (-1.3, 7.4, .9), 0, 1.3); prop("wooden_crate_01", (-1.3, 7.4, 0), 0, 1.5); prop("wooden_crate_01", (-1.3, 7.4, .5), 0, 1.3); [prop(n, p, a) for n, p, a in (("Barrel_01", (3.5, 7.3, 0), .4), ("barrel_03", (4.2, 7.0, 0), 2), ("Barrel_02", (3.8, 6.5, 0), 1), ("utility_box_02", (5.6, 4.6, 0), -1.57), ("cardboard_box_01", (2.6, 7.6, 0), .3), ("cardboard_box_01", (2.65, 7.6, .34), .8))]; [prop("old_tyre", (4.9, 5.6-.04*i, .17*i+.09), .5*i, 1.1, tilt=(math.pi/2, 0)) for i in range(5)]; prop("old_tyre", (5.6, 3.4, 0), 1.4, 1.1, tilt=(-.2, 0)); prop("security_camera_01", (5.7, 6.2, 3.6), -1.2)
     world((.03, .035, .05), .25); co = mat("conc", (.3, .29, .27), (.16, .155, .15), 1.4, (.5, .85), bump=.35); st = mat("steel", (.33, .34, .36), (.2, .12, .07), 3, (.3, .65), .9, .15, wear=(.6, .6, .6))
     ground(22, mat("floor", (.13, .125, .12), (.06, .055, .05), 1.1, (.16, .5), bump=.18, puddles=True)); box((0, 8.2, 2.5), (18, .2, 5), mat("brickX", (.32, .13, .085), brick=2.4, bump=.6)); box((-6, 3, 2.5), (.2, 16, 5), co); box((6, 3, 2.5), (.2, 16, 5), co); box((0, 3, 5), (18, 16, .2), co)
     for y in (1.5, 4.5, 7.5): box((0, y, 4.6), (14, .16, .35), st, bevel=.01)
-    car((1.1, 4.6, 0), mat("paint", (.32, .015, .012), (.2, .008, .008), 1, (.16, .22), .55, .0, coat=1, dirt=False), rot=.55); car((-3.6, 6.2, 0), mat("paint2", (.012, .02, .03), rough=(.2, .3), metal=.6, bump=0, coat=1, dirt=False), rot=-1.2)
+    car((1.1, 4.6, 0), mat("paint", (.32, .015, .012), (.2, .008, .008), 1, (.16, .22), .55, .0, coat=1, dirt=False), rot=.55)
     r = W()
     for i in range(5): box((-5.7, 1+i*1.3, 1.2), (.5, 1.1, 2.2), st, bevel=.015); [box((-5.35, .7+i*1.3+k*.25, .5+j*.55), (.3, .18, .3), mat("tool", (r.random()*.4, .06, .03), rough=(.3, .6), metal=.4)) for k in range(3) for j in range(3)]
-    for i in range(4): cyl((4.9, 6.5-i*.1, .13+i*.25), .36, .22, TY(), bevel=.04)
     for i in range(9): box((-1.5+i*.32, 8.05, 2.0+.15*(i % 3)), (.05, .05, .5+.2*(i % 2)), st, (0, .1*(i % 3-1), 0))
     for x, y in ((-2.6, 5.2), (1.4, 3.8), (3.8, 7)): cyl((x, y, 3.55), .34, .22, st, r2=.09); cyl((x, y, 3.45), .1, .06, glow("bulb%s" % x, (1, .5, .13), 60), g="B"); cyl((x, y, 4.3), .012, 1.4, st, n=8); lamp("SPOT", (x, y, 3.42), 620, (1, .5, .14), .1, (x, y, 0), "B", 115, .5)
     for x in (-3.5, 2.5): box((x, 6.4, 4.35), (1.7, .1, .07), glow("tube%s" % x, (.75, 1, .92), 22), g="A"); lamp("AREA", (x, 6.4, 4.3), 90, (.75, 1, .92), 1.6, (x, 6.4, 0), "A", size_y=.15)
     fog((0, 3.5, 2.4), (11.6, 9, 4.7), .011); return [((-.7, -1.6, 1.35), (.7, 4.5, 1.25), 32, 2.4), ((2.6, -.9, 1.1), (-2.2, 5.4, 1.4), 35, 2.4)]
 
 def alley():
+    scans(brick=("castle_brick_02_red", 2.2), plaster=("painted_plaster_wall", 3), asph=("asphalt_02", 3), iron=("green_metal_rust", 1.5, .8))
+    [prop(n, p, a, k) for n, p, a, k in (("metal_trash_can", (-1.75, 5.4, 0), 1.3, 1), ("cardboard_box_01", (-1.8, 4.2, 0), .4, 1.2), ("cardboard_box_01", (-1.9, 4.25, .4), 1.1, 1), ("utility_box_02", (2.05, 5.4, 0), -1.57, 1), ("wooden_crate_01", (1.9, 7.6, 0), 1.3, 1.4), ("wooden_crate_01", (1.95, 7.6, .5), 1.7, 1.2), ("Barrel_02", (-1.9, 8.6, 0), 0, 1), ("barrel_03", (2.0, 10.4, 0), 0, 1), ("metal_trash_can", (1.8, 12.5, 0), -1.4, 1), ("security_camera_01", (2.45, 3.6, 3.0), -1.4, 1.4))]; prop("fire_hydrant", (1.75, 4.2, 0), -1.2, 1, pick=range(0, 5))
     world((.012, .02, .045), .6); r = W(); bk = mat("brick", (.2, .1, .075), brick=2.6, bump=.7, scale=1.5); st = mat("iron", (.1, .1, .11), (.12, .05, .02), 5, (.35, .7), .8, .2, wear=(.35, .3, .28)); pl = mat("plaster", (.17, .16, .15), scale=1.2, bump=.4)
     ground(40, mat("asph", (.045, .046, .05), (.02, .02, .022), 6, (.05, .5), bump=.5, puddles=True), .012)
     for s in (-1, 1):
@@ -58,10 +62,11 @@ def alley():
         for k in range(13): f = k/12; p = a.lerp(b, f); sp.points[k].co = (p.x, p.y, p.z-.9*4*f*(1-f)*.5, 1)
         link(D.objects.new("w", cu))
     for x, y in ((-2.0, 6.4), (-2.05, 7.2), (2.0, 9.4)): cyl((x, y, .55), .3, 1.05, st, n=20, bevel=.02)
-    lamp("AREA", (0, 24, 9), 1300, (.4, .62, 1), 3, (0, 6, 0)); fog((0, 10, 5), (7, 27, 10), .016, .5)
+    lamp("SPOT", (-1.0, 4.6, 4.6), 420, (1, .62, .3), .15, (-1.9, 5.2, 0), "A", 80, .8); lamp("SPOT", (1.0, 6.4, 4.8), 420, (1, .6, .28), .15, (1.9, 6.2, 0), "A", 80, .8); lamp("AREA", (0, 24, 9), 1300, (.4, .62, 1), 3, (0, 6, 0)); fog((0, 10, 5), (7, 27, 10), .016, .5)
     return [((.35, -1.9, 1.3), (-.15, 8, 1.75), 32, 2.4), ((-1.1, -1, .8), (1.5, 7, 2.1), 28, 2.4)]
 
 def server():
+    scans(floor=("concrete_floor_worn_001", 2.4), panel=("concrete_wall_008", 3))
     world((.01, .015, .02), .3); r = W(); bl = mat("rack", (.035, .037, .042), rough=(.25, .5), metal=.7, bump=.08); fl = mat("floor", (.1, .105, .11), rough=(.05, .18), bump=.03); wt = mat("panel", (.35, .36, .37), rough=(.4, .6))
     box((0, 7, -.05), (12, 24, .1), fl); box((0, 7, 3.2), (12, 24, .1), wt); box((0, 17, 1.6), (12, .1, 3.3), wt)
     led = [glow("lg", (.05, 1, .35), 22), glow("lb", (.1, .45, 1), 26), glow("la", (1, .4, .03), 20)]
@@ -78,6 +83,7 @@ def server():
     fog((0, 7.5, 1.6), (4.2, 15, 3.1), .03); return [((.25, -1.7, 1.45), (0, 8, 1.45), 32, 2.3), ((-.7, -1, 1.1), (1.1, 6, 1.5), 32, 2.3)]
 
 def carriage():
+    scans(floor=("metal_plate", .9), wall=("painted_plaster_wall", 2.5, .7)); [prop("wooden_crate_02", (s*1.3, y, 2.14), a, .42) for s, y, a in ((1, 3.2, 0), (-1, 5.4, .1), (1, 8.6, 0), (-1, 10.8, 0))]
     world((.012, .018, .035), .5); r = W(); wl = mat("wall", (.3, .28, .25), rough=(.3, .5), bump=.06); fl = mat("floor", (.09, .085, .085), rough=(.12, .35), bump=.1); se = mat("seat", (.24, .025, .02), (.12, .012, .012), 9, (.55, .8), bump=.35); ch = CH()
     box((0, 8, -.05), (3.2, 22, .1), fl); box((0, 8, 2.65), (3.2, 22, .1), wl)
     for s in (-1, 1):
@@ -94,6 +100,10 @@ def GLS():
     m = glass("glassw"); return m
 
 def forest():
+    scans(bark=("bark_brown_02", 1.3), soil=("brown_mud_leaves_01", 2.4), rock=("mossy_rock", 1.4)); q = random.Random(11)
+    [prop("fern_02", (x, y, z), q.uniform(0, 6), q.uniform(.7, 1.3), pick=[i % 4]) for i, (x, y, z) in enumerate([(q.uniform(-7, 7), q.uniform(3, 13), -.06) for _ in range(46)])]; [prop("grass_medium_01", (q.uniform(-6, 6), q.uniform(2.6, 9), -.05), q.uniform(0, 6), 1, pick=[i % 17]) for i in range(150)]
+    prop("boulder_01", (-2.2, 4.4, -.2), .8, .8); prop("namaqualand_boulder_04", (3.6, 7.2, -.35), 2); prop("tree_stump_01", (1.5, 5.2, -.08), .4); prop("dead_tree_trunk_02", (-3.3, 7.2, -.1), .5); prop("dead_tree_trunk", (2.4, 4.2, 0), -.5); prop("root_cluster_01", (.2, 9.3, -.3), 1); prop("rock_moss_set_01", (-4, 10.5, -.2), .3); prop("rock_moss_set_02", (5, 11, -.2), -.4)
+    [prop("fir_tree_01", p, a, k, pick=[0]) for p, a, k in (((-6.2, 13, -.2), 1, .8), ((6.6, 16, -.2), 2, .9), ((-2.6, 19, -.2), 3, .95), ((3, 23, -.2), 4, 1), ((-9, 17, -.2), 5, .9), ((11, 19, -.2), 0, 1))]; prop("tree_small_02", (4.6, 7.6, -.2), 1, 1.1)
     world((.01, .02, .045), .5); bark = mat("bark", (.11, .075, .05), (.035, .025, .018), 7, (.7, .95), bump=1); lf = leafmat(); gm = mat("soil", (.06, .05, .03), (.02, .025, .012), 2.2, (.7, 1), bump=1); ground(60, gm, .35, 220)
     r = W()
     for i, (x, y, h) in enumerate([(-2.7, 4.6, 8), (3.1, 5.4, 9), (-4.6, 8, 10), (1.2, 10, 10), (5.4, 9.5, 11), (-1.6, 13, 11), (-7.5, 12, 11), (7.8, 14, 12), (3.4, 16, 12), (-4.4, 18, 12), (.3, 21, 13), (9, 21, 13), (-10, 21, 13)]): tree((x, y, -.15), h, 20+i, bark, lf if i % 3 else None, 7 if i < 8 else 6, r.uniform(-.15, .15))
@@ -119,6 +129,8 @@ def blocks(x0, x1, z0, z1, y, d, mt, skip=lambda x, z: False, seed=1, s=(.95, .4
 def torch(x, y, z, k=1.): 
     cyl((x, y, z-.3), .035, .6, mat("tw", (.1, .06, .03), dirt=False)); o = cyl((x, y, z+.1), .075, .3, glow("fl%s%s" % (x, y), (1, .34, .05), 34), g="B", r2=.012, n=12); flame(o, .42); lamp("POINT", (x, y, z+.2), 130*k, (1, .38, .09), .12, g="B")
 def fort():
+    scans(stone=("medieval_blocks_03", 2.4), moss=("forest_ground_04", 2.4), gate=("weathered_brown_planks", 1.4), bark=("bark_willow_02", 1.3)); q = random.Random(4)
+    [prop("fern_02", (s*q.uniform(2.6, 7), q.uniform(3.2, 6.6), -.04), q.uniform(0, 6), q.uniform(.6, 1.1), pick=[i % 4]) for i in range(16) for s in (-1, 1)]; prop("rock_moss_set_02", (-5.2, 5.4, -.1), .4, .7); prop("rock_moss_set_01", (6, 5, -.15), 1.2, .6); prop("namaqualand_boulder_04", (3.4, 4.6, -.2), 1, .7); prop("boulder_01", (-2.6, 5.7, -.1), 2, .6); prop("stone_fire_pit", (-3.1, 3.4, 0), 0, .8); prop("dead_tree_trunk", (2.5, 3.6, .02), .6); prop("Lantern_01", (1.75, 5.2, 0), .4, 1.4)
     world((.012, .02, .042), .6); sm, ms = stone(); ground(60, ms, .16, 200); arch = lambda x, z: abs(x) < 1.75 and z < 2.6 or (x*x+(z-2.4)**2 < 1.75**2)
     blocks(-9, 9, 0, 6.2, 8, 1.2, sm, arch); [blocks(s*6-1.5, s*6+1.5, 0, 8.6, 7.3, 2.6, sm, seed=4+s) for s in (-1, 1)]
     for i in range(12): box((-8.6+i*1.55, 8, 6.55), (.85, 1.2, .75), sm)
@@ -128,6 +140,7 @@ def fort():
     rubble((-6, 6, 3.2, 7), 70, sm, .08, .5); [torch(s*2.65, 7.1, 2.35, 2.2) for s in (-1, 1)]; [torch(s*4.4, 5.8, 1.1) for s in (-1, 1)]
     lamp("SUN", (0, 0, 9), 1.6, (.5, .67, 1), .02, (5, 7, 0), "A"); lamp("AREA", (-6, 16, 11), 3200, (.5, .68, 1), 3, (0, 5, 1), "A"); fog((0, 7, 4), (20, 17, 9), .02, .55); return [((.3, -1.8, 1.4), (0, 8, 2.3), 28, 2.4), ((-1.6, -1, .8), (1.0, 8, 2.9), 26, 2.4)]
 def hall():
+    scans(stone=("medieval_blocks_03", 2.4), moss=("forest_ground_04", 2.4)); [prop("boulder_01", (x, y, -.1), a, k) for x, y, a, k in ((-1.6, 8.4, 1, .45), (1.7, 11, 3, .6), (3.6, 4.4, 2, .5))]; prop("namaqualand_boulder_02", (3.1, 6.7, 0), 1.2, .8); [prop("brass_candleholders", (s*1.75, 5.3, 0), .3*s, 1.5) for s in (-1, 1)]
     world((.006, .009, .014), .3); sm, ms = stone(); ground(40, sm, .05, 200); r = W()
     for s in (-1, 1):
         blocks(-1, 1, 0, .1, 100, 1, sm); w = blocks(-2, 20, 0, 6.5, 0, .8, sm, seed=7+s); w.location = (s*4.6, 0, 0); w.rotation_euler = (0, 0, math.pi/2)
@@ -140,6 +153,7 @@ def hall():
     for i in range(34): x, y = r.choice([-1, 1])*r.uniform(1.1, 1.75), r.uniform(3, 6.5); h = r.uniform(.08, .26); cyl((x, y, h/2+.03), .03, h, mat("wax", (.75, .68, .52), rough=(.3, .5), bump=0, dirt=False) if i == 0 else D.materials["wax"], n=12); cyl((x, y, h+.07), .013, .055, glow("cn", (1, .55, .16), 60) if i == 0 else D.materials["cn"], n=8, r2=.002, g="B")
     lamp("SPOT", (0, 8.6, 13), 9000, (.72, .84, 1), .12, (.0, 9.2, 0), "A", 26, .25); lamp("AREA", (0, 21, 2), 260, (.6, .78, 1), 1.6, (0, 8, 1), "A"); fog((0, 9, 3.3), (8.4, 18, 6.8), .045, .3); return [((.2, -1.7, 1.4), (0, 9, 2.0), 28, 2.4), ((-.9, -1.1, .9), (1.4, 8, 2.4), 27, 2.4)]
 def roof():
+    scans(conc=("concrete_wall_006", 2.6), deck=("concrete_floor_02", 2.6), steel=("green_metal_rust", 1.6, .8), **{"tank-4.2": ("weathered_brown_planks", 1.6), "tank4.8": ("weathered_brown_planks", 1.6)}); prop("utility_box_01", (3.0, 9.4, 0), -.3, 1.1); prop("utility_box_02", (-1.0, 12.1, 0), 0, 1); prop("Barrel_02", (-2.6, 8.4, 0), 0); prop("wooden_crate_01", (.7, 11.9, 0), .2, 1.3); prop("cardboard_box_01", (6.2, 9, 0), .3, 1.2)
     world((.03, .05, .105), .9); r = W(); co = mat("conc", (.3, .28, .26), scale=1.2, bump=.5); st = mat("steel", (.35, .35, .37), (.22, .12, .07), 3, (.35, .7), .8, .2, wear=(.6, .58, .55)); ground(16, mat("deck", (.12, .115, .11), scale=1.5, rough=(.08, .6), bump=.4, puddles=True), .008, at=(0, 5, 0))
     box((0, 12.6, .5), (16, .35, 1), co, bevel=.03); [box((s*7.8, 5, .5), (.35, 16, 1), co, bevel=.03) for s in (-1, 1)]
     for x, y, s in ((-4.2, 9.5, 1), (4.8, 7.2, .8)): cyl((x, y, 2.3*s+.7), 1.15*s, 2.4*s, mat("tank%s" % x, (.12, .085, .06), (.06, .045, .035), 9, bump=.4)); cyl((x, y, 3.8*s+.75), 1.28*s, .7*s, st, r2=.05); [box((x+a*.75*s, y+b*.75*s, (1.1*s+.7)/2), (.09, .09, 1.1*s+.75), st) for a in (-1, 1) for b in (-1, 1)]
@@ -152,7 +166,7 @@ def roof():
     lamp("AREA", (-4, 11.5, 6), 260, (1, .6, .28), 1.2, (0, 7, 0), "A"); lamp("AREA", (9, 14, 7), 420, (.4, .6, 1), 3, (0, 6, 0), "A"); lamp("SUN", (0, 0, 9), 5.5, (.62, .76, 1), .01, (4, -5, 0), "B"); lamp("AREA", (-16, 32, 20), 60000, (.6, .75, 1), 5, (0, 5, 1), "B"); return [((.2, -1.7, 1.4), (0, 9, 2.0), 28, 2.4), ((-1.4, -1.2, 1.0), (1.8, 9, 2.6), 26, 2.4)]
 def city():
     """The city across the water. Modular towers, thousands of emissive windows, everything doubled in the river."""
-    hdri("night", 250, .3); r = W(); bd = mat("bld", (.05, .055, .07), (.028, .03, .04), .25, (.25, .6), .2, .1, dirt=False); st = mat("steel", (.2, .2, .22), rough=(.4, .7), metal=.7, dirt=False)
+    scans(bld=("concrete_wall_008", 9), quay=("concrete_wall_006", 6)); hdri("night", 250, .3); r = W(); bd = mat("bld", (.05, .055, .07), (.028, .03, .04), .25, (.25, .6), .2, .1, dirt=False); st = mat("steel", (.2, .2, .22), rough=(.4, .7), metal=.7, dirt=False)
     box((0, 100, -.5), (900, 700, 1), mat("water", (.003, .006, .01), rough=(.035, .1), bump=.5, scale=.55, dirt=False)); box((0, 210, -.1), (900, 292, 1.4), mat("quay", (.09, .09, .095), scale=.5, dirt=False))
     cols = [(1, .62, .28), (1, .74, .45), (.6, .8, 1)]; wins = [([], []) for _ in cols]
     def tower(x, y, w, d, h, dens=.55, screens=False):
