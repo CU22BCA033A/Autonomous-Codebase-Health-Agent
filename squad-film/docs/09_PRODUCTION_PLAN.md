@@ -11,6 +11,7 @@
 
 ## Checklist
 - [ ] Team name, logo (transparent PNG), two colours, tagline, season
+- [ ] Team jersey: back view, no name or number, laid flat, plain background (plus a front view for reference)
 - [ ] Every player: name, role, shirt number, city, photo
 - [ ] Six heroes chosen, one true "they said no" fact each
 - [ ] Owners: name, title, photo, recorded lines

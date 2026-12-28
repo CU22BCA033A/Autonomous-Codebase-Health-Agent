@@ -5,6 +5,8 @@ team:
   tagline: "NOT TAKEN. CHOSEN."
   season: "SEASON 2027"
   logo: ""                 # cast/brand/logo.png (transparent PNG)
+  jersey: ""               # cast/brand/jersey_back.png: BACK of the shirt, blank, transparent PNG. Name and number are added
+  jersey_text: "#ffffff"   # colour of the name and number
   colors: { primary: "#c8102e", accent: "#f2b64a" }
 
 # TEMP voices, all synthetic. Replace any line with a real recording:

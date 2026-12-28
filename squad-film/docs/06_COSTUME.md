@@ -18,4 +18,5 @@ Clothes are worn on the photo day. They are never painted onto a player afterwar
 - No thin stripes (they shimmer), no pure white in the dark scenes, no unofficial logos.
 - Hair and beard as on match day. Matte powder on forehead and nose.
 - **Only one photo per player?** Use the reveal look. The lighting does the rest.
+- **The official jersey** appears on the hangers in the dressing-room scene, with each player's real name and number. To see it *on the players*, they must be wearing it in their photos.
 - **Shirt 12:** black with gold. If the franchise can stitch a real one, film it.

@@ -38,6 +38,8 @@ def main():
     g.add_argument("--draft", action="store_true"); g.add_argument("--final", action="store_true"); g.add_argument("--stills", action="store_true")
     ap.add_argument("--workers", type=int, default=4); ap.add_argument("--config", default="film.yaml"); a = ap.parse_args()
     cfg = yaml.safe_load((ROOT / a.config).read_text()); B = ROOT / "build"; B.mkdir(exist_ok=True); (ROOT / "out").mkdir(exist_ok=True)
+    for k in ("logo", "jersey"):
+        if cfg["team"].get(k) and not (ROOT / cfg["team"][k]).exists(): raise SystemExit(f"Team {k} not found: {cfg['team'][k]}")
     people = [("p", p) for p in cfg["players"]] + [("o", p) for p in cfg.get("owners", [])]
     for i, (k, p) in enumerate(people):
         p["img"] = casting.prepare(p, i, f"{k}{i:02d}")
