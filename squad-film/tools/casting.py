@@ -80,7 +80,7 @@ def prepare(person, i, key):
         p = ROOT / ph
         if not p.exists(): raise SystemExit(f"Photo not found for {person['name']}: {ph}")
         tag = hashlib.md5(p.read_bytes()).hexdigest()[:10] + "-scan3"
-    else: tag = f"stand-in-v4-{i}"
+    else: tag = f"stand-in-v5-{i}"
     meta_p = OUT / f"{key}.json"
     if meta_p.exists() and (m := json.loads(meta_p.read_text()))["tag"] == tag: return m
     warn = []
