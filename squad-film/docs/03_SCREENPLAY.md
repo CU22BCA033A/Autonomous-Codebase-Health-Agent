@@ -1,209 +1,299 @@
-# ONE NUMBER: shooting script
+# EIGHTEEN: shooting script
 
 Generated from `film.yaml`. Running time 5:00.
 
 
-## ACT ONE: THE CALLS
+## ACT ONE: LIGHTS OUT
 
-**1. EXT. STADIUM, NIGHT. LAST SEASON** (0:00, 14s)
+**1. EXT. THE CITY, NIGHT** (0:00, 13s)
 
-The lights are out. Forty thousand empty seats.
+Ten million lights. Then a voice on every screen, and the districts die one by one.
 
-> **RADIO:** And that is that. The season is over, and the stadium goes dark.
+> **VESPER (on the phone):** Good evening. At midnight, I turn off your city. Forever.
 
-> **MEERA:** My father used to say, a stadium is never empty. It is only waiting.
+> **VERA:** Nobody knew the face. Everybody knew the voice. Vesper.
 
-**2. INT. MEERA'S APARTMENT, NIGHT** (0:14, 7s)
+**2. INSERT. THE COUNTDOWN** (0:13, 5s)
 
-Rain on the window. INSPECTOR MEERA is awake again.
+Five hours. Every clock in the city shows the same number.
 
-> **MEERA:** At eleven forty-seven, a phone rang.
+> **VERA:** Five hours. No army could reach the switch in time.
 
-**3. INT. SOMEWHERE ELSE, SAME TIME** (0:21, 6s)
+**3. INT. TOP FLOOR, NO LIGHTS** (0:18, 11s)
 
-A phone crawls across a table. No name. Just a number.
+Blinds. A match-flame of gold. THE ARCHITECT turns from the window.
 
-> **MEERA:** And a man who never misses anything... went missing.
+> **OWNER1:** Then don't send an army. Send me sixteen people.
 
-**4. CASE FILE 001. THE CAPTAIN** (0:27, 15s)
+**4. INT. WAR ROOM** (0:29, 10s)
 
-He listens. He says nothing. He reaches for his coat.
+Sixteen files hit the table like playing cards.
 
-> **MEERA:** The captain. They told him his best years were behind him.
+> **VERA:** Sixteen names. They had never met.
 
-> **MEERA:** He left the door open. As if he wanted to be followed.
+> **VERA:** And every one of them had already said no to money.
 
-**5. INT. INVESTIGATION ROOM** (0:42, 13s)
 
-CONSTABLE KABIR pins up a second photograph.
+## ACT TWO: THE SIXTEEN
 
-> **KABIR:** Ma'am. Second one tonight. Same story.
+**5. EXT. EXPRESSWAY, NIGHT** (0:39, 8s)
 
-> **MEERA:** No ransom?
+Three cars, one gap, two hundred and ten kilometres an hour.
 
-> **KABIR:** No ransom. No witnesses. Just one phone call.
+> **VERA:** First, the road.
 
-**6. CASE FILE 002. THE FAST BOWLER** (0:55, 15s)
+**6. THE ROAD CREW: THE DRIVER** (0:47, 8s)
 
-Darkness. Breath. Then a tube light fails and he is there.
+Engine heat, amber light. Each looks up as the call comes in.
 
-> **MEERA:** The fast bowler. Three surgeries. Four doctors said never again.
+> **VERA:** The Driver. Never asks where. Only how fast.
 
-> **MEERA:** Nobody heard him leave. They only felt the wind.
+**7. THE ROAD CREW: THE RIDER** (0:55, 8s)
 
+Engine heat, amber light. Each looks up as the call comes in.
 
-## ACT TWO: THE PATTERN
+> **VERA:** The Rider. Eleven broken bones. Zero brakes.
 
-**7. EXT. HIGHWAY, NIGHT** (1:10, 13s)
+**8. THE ROAD CREW: THE MECHANIC** (1:03, 8s)
 
-Meera drives. Rain. Another city, another empty house.
+Engine heat, amber light. Each looks up as the call comes in.
 
-> **MEERA:** I drove through the night. Every city had the same silence.
+> **VERA:** The Mechanic. Machines confess everything to those hands.
 
-> **KABIR:** Ma'am, two more. They are vanishing faster than we can file them.
+**9. THE ROAD CREW: THE COMPASS** (1:11, 8s)
 
-**8. CASE FILE 003. THE OPENER** (1:23, 12s)
+Engine heat, amber light. Each looks up as the call comes in.
 
-A sweep of light crosses his face like a passing train.
+> **VERA:** The Compass. Knows every road in the city. Even the ones that aren't there.
 
-> **MEERA:** The opener. He walked out first, all his life, so nobody else had to.
+**10. INT. A SERVER ROOM THAT DOES NOT EXIST** (1:19, 6s)
 
-**9. CASE FILE 004. THE SPINNER** (1:35, 12s)
+A wall of falling code. Something is already inside it.
 
-Half a smile. The other half stays in shadow.
+> **VERA:** Then, the ones who leave no trace.
 
-> **MEERA:** The spinner. He looked the witness in the eye, and the witness forgot everything.
+**11. THE GHOSTS: THE CIPHER** (1:25, 9s)
 
-**10. INT. INVESTIGATION ROOM, 4 AM** (1:47, 13s)
+Cold green light. Faces that prefer not to be seen.
 
-Lines crawl across a map. City after city lights up.
+> **VERA:** The Cipher. Stole a satellite at fifteen. Gave it back, with a thank you note.
 
-> **MEERA:** Different cities. Different languages. Different lives.
+**12. THE GHOSTS: THE LOCKSMITH** (1:34, 7s)
 
-> **KABIR:** So what connects them?
+Cold green light. Faces that prefer not to be seen.
 
-> **MEERA:** Somebody once told every one of them... no.
+> **VERA:** The Locksmith. Nineteen vaults. Not one alarm.
 
-**11. CASE FILE 005. THE FINISHER** (2:00, 11s)
+**13. THE GHOSTS: THE CHAMELEON** (1:41, 8s)
 
-He does not blink. The clock does.
+Cold green light. Faces that prefer not to be seen.
 
-> **MEERA:** The finisher. When everyone else is praying, he is counting.
+> **VERA:** The Chameleon. Nine passports. One smile. You would believe all of them.
 
-**12. CASE FILE 006. THE ROOKIE** (2:11, 13s)
+**14. THE GHOSTS: THE SHADOW** (1:49, 7s)
 
-The youngest. The phone is still warm in his hand.
+Cold green light. Faces that prefer not to be seen.
 
-> **MEERA:** And the boy. He still had posters on his wall. Two of the men on them were already missing.
+> **VERA:** The Shadow. You have already walked past this one. Twice.
 
-**13. MONTAGE. THE PHONES WILL NOT STOP** (2:24, 27s)
+**15. EXT. A BRIDGE, NIGHT** (1:56, 6s)
 
-The rest of the squad, one after another, on the beat.
+Silence. A spark. Then no bridge.
 
-> **MEERA:** Then the phones would not stop.
+> **VERA:** Then, the ones who do.
 
-> **MEERA:** The safest hands in the country. Gone. The man who bats like the house is on fire. Gone.
+**16. THE FORCE: THE HAMMER** (2:02, 7s)
 
-> **MEERA:** The quiet ones. The loud ones. The ones you never saw coming.
+Embers falling. Nobody flinches.
 
-> **MEERA:** Whoever was doing this was not collecting players.
+> **VERA:** The Hammer. Thinks of a locked door as a suggestion.
 
-> **MEERA:** They were building something.
+**17. THE FORCE: THE FUSE** (2:09, 8s)
 
+Embers falling. Nobody flinches.
 
-## ACT THREE: THE EMPTY SEAT
+> **VERA:** The Fuse. Always calm. That is the part that should worry you.
 
-**14. INT. INVESTIGATION ROOM, DAWN** (2:51, 11s)
+**18. THE FORCE: THE SHIELD** (2:17, 7s)
 
-The CHIEF switches off the lamp.
+Embers falling. Nobody flinches.
 
-> **CHIEF:** The file is closed, Meera. Go home.
+> **VERA:** The Shield. Has never once taken a step back.
 
-> **MEERA:** Nobody closes a file with fifteen names in it.
+**19. THE FORCE: THE MEDIC** (2:24, 8s)
 
-**15. INSERT. A TICKET** (3:02, 13s)
+Embers falling. Nobody flinches.
 
-From her coat: an old match ticket. Stand C, seat 12.
+> **VERA:** The Medic. Lost one patient, years ago. Still carries the name.
 
-> **MEERA:** Seat twelve. My father's seat. Every match, for thirty years.
+**20. EXT. ABOVE THE STORM** (2:32, 6s)
 
-> **MEERA:** I have not been back since we lost him.
+An unregistered aircraft drops through lightning.
 
-**16. INT. INVESTIGATION ROOM** (3:15, 10s)
+> **VERA:** And the ones who fell from the sky.
 
-On the back of the ticket, a phone number. The same one.
+**21. THE SKY TEAM: THE PILOT** (2:38, 7s)
 
-> **MEERA:** Then I turned it over.
+Wind and lightning. The last to arrive is the one they were all waiting for.
 
-> **MEERA:** Every call. Every name. One number.
+> **VERA:** The Pilot. Grounded for life. Flies anyway.
 
-> **MEERA:** And it had been in my pocket the whole time.
+**22. THE SKY TEAM: THE CLIMBER** (2:45, 7s)
 
-**17. INT. INVESTIGATION ROOM** (3:25, 9s)
+Wind and lightning. The last to arrive is the one they were all waiting for.
 
-She dials. It rings, once.
+> **VERA:** The Climber. Afraid of only one thing. The ground.
 
-> **CALLER (on the phone):** You took your time, Inspector.
+**23. THE SKY TEAM: THE ROOKIE** (2:52, 7s)
 
-> **MEERA:** Where are they?
+Wind and lightning. The last to arrive is the one they were all waiting for.
 
-> **CALLER (on the phone):** Come home, and see.
+> **VERA:** The Rookie. Nobody called. Came anyway.
 
-**18. INT. STADIUM TUNNEL** (3:34, 11s)
+**24. THE SKY TEAM: THE COMMANDER** (2:59, 9s)
 
-Her footsteps. A line of white light at the far end.
+Wind and lightning. The last to arrive is the one they were all waiting for.
 
-> **MEERA:** I knew that tunnel. I had held his hand in it.
+> **VERA:** And the one they would all follow. The Commander. Five years ago, swore never to come back.
 
 
-## ACT FOUR: THE CHOSEN
+## ACT THREE: THE MERIDIAN
 
-**19. INT. OWNERS' BOX** (3:45, 10s)
+**25. EXT. THE MERIDIAN EXPRESS, NIGHT** (3:08, 12s)
 
-Blinds. A silhouette turns. The caller.
+An armoured train, no lights, no stops. The switch is in the last carriage.
 
-> **OWNER:** They told you these men were taken.
+> **VERA:** The switch was on a train that never stops.
 
-**20. INT. OWNERS' BOX** (3:55, 12s)
+> **VERA:** Eleven minutes to midnight. So they did not ask it to.
 
-A second figure steps out of the dark.
+**26. THE RELAY: ROAD: THE DRIVER** (3:20, 1s)
 
-> **MEERA:** Then why them?
+One second each. One job each.
 
-> **OWNER:** Because the world said no. And they kept going.
+**27. THE RELAY: ROAD: THE RIDER** (3:21, 1s)
 
-**21. BLACK** (4:07, 6s)
+One second each. One job each.
+
+**28. THE RELAY: ROAD: THE MECHANIC** (3:22, 1s)
+
+One second each. One job each.
+
+**29. THE RELAY: ROAD: THE COMPASS** (3:23, 1s)
+
+One second each. One job each.
+
+**30. EXT. THE LAST BRIDGE** (3:24, 3s)
+
+The track behind them disappears.
+
+**31. THE RELAY: FORCE: THE HAMMER** (3:27, 1s)
+
+One second each. One job each.
+
+**32. THE RELAY: FORCE: THE FUSE** (3:28, 1s)
+
+One second each. One job each.
+
+**33. THE RELAY: FORCE: THE SHIELD** (3:29, 1s)
+
+One second each. One job each.
+
+**34. THE RELAY: FORCE: THE MEDIC** (3:30, 1s)
+
+One second each. One job each.
+
+**35. EXT. ABOVE THE TRAIN** (3:31, 3s)
+
+The aircraft matches speed. A door opens.
+
+**36. THE RELAY: SKY: THE PILOT** (3:34, 1s)
+
+One second each. One job each.
+
+**37. THE RELAY: SKY: THE CLIMBER** (3:35, 1s)
+
+One second each. One job each.
+
+**38. THE RELAY: SKY: THE ROOKIE** (3:36, 1s)
+
+One second each. One job each.
+
+**39. THE RELAY: SKY: THE COMMANDER** (3:37, 1s)
+
+One second each. One job each.
+
+**40. INSERT. THE COUNTDOWN** (3:38, 3s)
+
+Nineteen seconds.
+
+**41. THE RELAY: GHOSTS: THE CIPHER** (3:41, 1s)
+
+One second each. One job each.
+
+**42. THE RELAY: GHOSTS: THE LOCKSMITH** (3:42, 1s)
+
+One second each. One job each.
+
+**43. THE RELAY: GHOSTS: THE CHAMELEON** (3:43, 1s)
+
+One second each. One job each.
+
+**44. THE RELAY: GHOSTS: THE SHADOW** (3:44, 1s)
+
+One second each. One job each.
+
+**45. INT. LAST CARRIAGE, THE VAULT** (3:45, 13s)
+
+Bolts draw back. The door opens on pure white light.
+
+> **VERA:** Midnight. The door opened.
+
+> **VERA:** And there was no switch.
+
+
+## ACT FOUR: EIGHTEEN
+
+**46. INT. THE VAULT** (3:58, 8s)
+
+Just a phone, ringing.
+
+> **VESPER (on the phone):** Sixteen strangers. Not one of you turned back.
+
+**47. INT. THE VAULT** (4:06, 10s)
+
+The voice, no longer on a phone, is in the room. THE GHOST steps into the light.
+
+> **OWNER2:** I never wanted the city. I wanted the people who would save it.
+
+**48. BLACK** (4:16, 6s)
 
 Silence. Just the words.
 
-> **MEERA:** They were never taken.
+> **VERA:** You can buy talent.
 
-> **MEERA:** They were chosen.
+> **VERA:** You cannot buy this.
 
-**22. INT. DRESSING ROOM** (4:13, 16s)
+**49. INT. THE ARMOURY** (4:22, 10s)
 
-A shirt for every missing man. At the end of the row, one more. Number 12.
+One shirt for each of them. At the end of the row, a locker with no owner.
 
-> **MEERA:** Fifteen names. Sixteen shirts.
+> **VERA:** Sixteen lockers were waiting.
 
-> **MEERA:** Whose is the last one?
+> **VERA:** And one more. With no name on it. Yet.
 
-> **OWNER:** Your father wrote to us, every season. He only ever asked for one thing.
+**50. EXT. THE CITY, MIDNIGHT** (4:32, 16s)
 
-> **OWNER:** Keep my seat.
+District by district the lights return, and the faces of all eighteen burn across the towers.
 
-**23. EXT. STADIUM, NIGHT** (4:29, 18s)
+> **VERA:** And then, the lights came back.
 
-One floodlight. Then another. Then all of them. The whole squad.
+> **VERA:** And the city learned their names.
 
-> **MEERA:** He was right.
-
-> **MEERA:** It was never empty. It was only waiting.
-
-**24. TITLE** (4:47, 7s)
+**51. TITLE** (4:48, 6s)
 
 Team name. Tagline.
 
-**25. TAG. BLACK** (4:54, 6s)
+**52. TAG. BLACK** (4:54, 6s)
 
 A phone buzzes. This time it is yours.

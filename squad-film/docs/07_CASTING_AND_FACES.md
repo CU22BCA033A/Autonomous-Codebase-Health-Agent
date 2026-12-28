@@ -8,15 +8,20 @@ What this film does not do: generate a face, move a mouth, invent an expression,
 ## So emotion comes from the photo day
 Direct with a thought, not an expression.
 
-| Role | Say this to them | Look for |
+| Character | Say this to them | Look for |
 |---|---|---|
-| Captain | "Everyone in this room has written you off." | Stillness |
-| Fast bowler | "He just hit you for six and smiled." | Jaw, cold eyes |
-| Opener | "The first ball is yours." | Breath held |
-| Spinner | "You know what he will do. He doesn't." | Half smile |
-| Finisher | "Twelve needed from three." | Nothing at all |
-| Rookie | "Your mother is watching this one." | Eyes shining |
-| Owners | "You knew before anyone else did." | Warmth, patience |
+| Driver, Rider | "They are right behind you. Good." | Hint of a smile |
+| Mechanic, Medic | "This one is not dying today." | Focus |
+| Compass, Locksmith | "You already know the answer." | Certainty |
+| Cipher, Chameleon | "They still have no idea it was you." | Mischief |
+| Shadow | "Nobody in this room has noticed you." | Stillness |
+| Hammer, Shield | "Let them try." | Chin down, eyes up |
+| Fuse | "Three. Two." | Total calm |
+| Pilot, Climber | "It is a very long way down." | Joy |
+| Rookie | "You were not supposed to be here." | Fear, then nerve |
+| Commander | "They came back because you did." | Weight |
+| The Architect | "You planned this ten years ago." | Patience |
+| The Ghost | "They finally found you. You wanted them to." | Warmth |
 
 Take 20 frames of each and send the best 2.
 
@@ -28,4 +33,4 @@ Take 20 frames of each and send the best 2.
 - [ ] No filters, no beauty mode
 - [ ] The person has agreed to appear, and the franchise may use the photo
 
-File names: `captain_rohan.jpg`, `owner_anita.jpg`, into `cast/photos/`.
+File names: `driver_rohan.jpg`, `architect_anita.jpg`, into `cast/photos/`.

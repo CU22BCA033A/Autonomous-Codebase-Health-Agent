@@ -20,7 +20,7 @@ async function open() {
 if (mode === 'stills') {
   const dir = path.join(root, 'out/stills'); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
   const { b, shot } = await open(); let n = 0, t0 = Date.now();
-  for (const s of plan.scenes) for (const k of s.cut ? [s.cut * .4, s.cut * .8, s.cut + 1.5] : s.type === 'stadium' ? [1.2, s.dur - 1] : [s.dur * .65])
+  for (const s of plan.scenes) for (const k of s.cut ? [s.cut * .4, s.cut * .8, s.cut + 1.5] : s.dur <= 1 ? [.6] : s.type === 'skyline' || s.type === 'train' || s.type === 'blast' ? [s.dur * .3, s.dur * .85] : s.type === 'stadium' ? [1.2, s.dur - 1] : [s.dur * .65])
     fs.writeFileSync(path.join(dir, `${String(n++).padStart(2, '0')}_${s.type}.jpg`), await shot(s.start + k));
   console.log(`${n} stills, ${((Date.now() - t0) / n / 1000).toFixed(2)}s each`); await b.close();
 } else {

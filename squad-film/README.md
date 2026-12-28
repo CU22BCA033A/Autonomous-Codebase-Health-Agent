@@ -1,4 +1,4 @@
-# Squad reveal film
+# Squad reveal film: EIGHTEEN
 
 Turns `film.yaml` plus real photos into a finished cinematic squad reveal: picture, narration, score, titles. Free tools only, nothing leaves the machine.
 
@@ -11,6 +11,8 @@ Turns `film.yaml` plus real photos into a finished cinematic squad reveal: pictu
 
 Output goes to `out/`. Each department has its own file in `docs/`, numbered in reading order. The screenplay and shot list are regenerated on every build.
 Photos, recordings and logos in `cast/` are git-ignored on purpose.
+
+The earlier detective story is kept in `stories/one_number.yaml`.
 
 | Department | File |
 |---|---|

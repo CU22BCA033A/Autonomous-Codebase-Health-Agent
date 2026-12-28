@@ -1,0 +1,76 @@
+# ONE NUMBER: the earlier detective story, kept as an alternative.
+# Build it with: .venv/bin/python make_film.py --draft --config stories/one_number.yaml
+title: "ONE NUMBER"
+target_seconds: 300        # the edit stretches quiet shots to land exactly here
+team:
+  name: "TEAM NAME"
+  tagline: "NOT TAKEN. CHOSEN."
+  season: "SEASON 2027"
+  logo: ""                 # cast/brand/logo.png (transparent PNG)
+  jersey: ""               # cast/brand/jersey_back.png: BACK of the shirt, blank, transparent PNG. Name and number are added
+  jersey_text: "#ffffff"   # colour of the name and number
+  colors: { primary: "#c8102e", accent: "#f2b64a" }
+
+# TEMP voices, all synthetic. Replace any line with a real recording:
+#   { who: owner, say: "caption", file: cast/voices/owner1_take3.wav }
+voices:
+  meera:   { voice: bf_emma,    speed: 0.88, lang: en-gb }
+  kabir:   { voice: am_michael, speed: 1.0,  lang: en-us }
+  chief:   { voice: bm_lewis,   speed: 0.95, lang: en-gb }
+  radio:   { voice: am_fenrir,  speed: 1.02, lang: en-us, fx: phone }
+  owner:   { voice: bm_george,  speed: 0.86, lang: en-gb }
+  caller:  { voice: bm_george,  speed: 0.86, lang: en-gb, fx: phone }
+
+# tier hero = own chapter. tier squad = the fast run. Optional real footage: clip: cast/photos/x.mp4, clip_start: 2.5
+players:
+  - { name: "PLAYER ONE",      role: "CAPTAIN",      number: 1,  city: "CITY A", photo: "", tier: hero, clue: "DOOR LEFT OPEN" }
+  - { name: "PLAYER TWO",      role: "FAST BOWLER",  number: 11, city: "CITY B", photo: "", tier: hero, clue: "NO FOOTPRINTS" }
+  - { name: "PLAYER THREE",    role: "OPENER",       number: 7,  city: "CITY C", photo: "", tier: hero, clue: "SIGNAL LOST 02:14" }
+  - { name: "PLAYER FOUR",     role: "SPINNER",      number: 45, city: "CITY D", photo: "", tier: hero, clue: "NOBODY SAW IT TURN" }
+  - { name: "PLAYER FIVE",     role: "FINISHER",     number: 18, city: "CITY E", photo: "", tier: hero, clue: "SIX CANDLES" }
+  - { name: "PLAYER SIX",      role: "THE ROOKIE",   number: 99, city: "CITY F", photo: "", tier: hero, clue: "AGE: TOO YOUNG" }
+  - { name: "PLAYER SEVEN",    role: "KEEPER",       number: 23, city: "CITY G", photo: "", tier: squad }
+  - { name: "PLAYER EIGHT",    role: "ALL-ROUNDER",  number: 8,  city: "CITY H", photo: "", tier: squad }
+  - { name: "PLAYER NINE",     role: "BATTER",       number: 9,  city: "CITY I", photo: "", tier: squad }
+  - { name: "PLAYER TEN",      role: "FAST BOWLER",  number: 10, city: "CITY J", photo: "", tier: squad }
+  - { name: "PLAYER ELEVEN",   role: "ALL-ROUNDER",  number: 77, city: "CITY K", photo: "", tier: squad }
+  - { name: "PLAYER TWELVE",   role: "BATTER",       number: 33, city: "CITY L", photo: "", tier: squad }
+  - { name: "PLAYER THIRTEEN", role: "SPINNER",      number: 13, city: "CITY M", photo: "", tier: squad }
+  - { name: "PLAYER FOURTEEN", role: "SWING BOWLER", number: 14, city: "CITY N", photo: "", tier: squad }
+  - { name: "PLAYER FIFTEEN",  role: "BATTER",       number: 55, city: "CITY O", photo: "", tier: squad }
+owners:
+  - { name: "OWNER ONE", role: "OWNER",    photo: "" }
+  - { name: "OWNER TWO", role: "CO-OWNER", photo: "" }
+
+# {players} {Players} {Shirts} become the real squad count in words.
+# lines: plain text = Meera. Others: [who, "words"].
+scenes:
+  - { act: "ACT ONE: THE CALLS", type: empty, min: 8, slug: "EXT. STADIUM, NIGHT. LAST SEASON", action: "The lights are out. Forty thousand empty seats.", shot: "Wide, slow crane. Almost no light",
+      lines: [[radio, "And that is that. The season is over, and the stadium goes dark."], "My father used to say, a stadium is never empty. It is only waiting."] }
+  - { type: cold, min: 7, slug: "INT. MEERA'S APARTMENT, NIGHT", action: "Rain on the window. INSPECTOR MEERA is awake again.", shot: "Locked-off through wet glass, city out of focus", place: "11:47 PM", sub: "THE NIGHT IT BEGAN", lines: ["At eleven forty-seven, a phone rang."] }
+  - { type: phone, min: 6, slug: "INT. SOMEWHERE ELSE, SAME TIME", action: "A phone crawls across a table. No name. Just a number.", shot: "Table-level macro, slow push", text: "UNKNOWN NUMBER", lines: ["And a man who never misses anything... went missing."] }
+  - { type: hero, who: 0, slug: "CASE FILE 001. THE CAPTAIN", action: "He listens. He says nothing. He reaches for his coat.", shot: "Close-up under a swinging lamp. Snap out to the reveal", lines: ["The captain. They told him his best years were behind him.", "He left the door open. As if he wanted to be followed."] }
+  - { type: board, move: 0, min: 8, slug: "INT. INVESTIGATION ROOM", action: "CONSTABLE KABIR pins up a second photograph.", shot: "Handheld drift, photo to photo", lines: [[kabir, "Ma'am. Second one tonight. Same story."], "No ransom?", [kabir, "No ransom. No witnesses. Just one phone call."]] }
+  - { type: hero, who: 1, slug: "CASE FILE 002. THE FAST BOWLER", action: "Darkness. Breath. Then a tube light fails and he is there.", shot: "Failing-tube flicker, Dutch tilt", lines: ["The fast bowler. Three surgeries. Four doctors said never again.", "Nobody heard him leave. They only felt the wind."] }
+
+  - { act: "ACT TWO: THE PATTERN", type: road, min: 8, slug: "EXT. HIGHWAY, NIGHT", action: "Meera drives. Rain. Another city, another empty house.", shot: "Driver's point of view, streetlights strobing past", lines: ["I drove through the night. Every city had the same silence.", [kabir, "Ma'am, two more. They are vanishing faster than we can file them."]] }
+  - { type: hero, who: 2, slug: "CASE FILE 003. THE OPENER", action: "A sweep of light crosses his face like a passing train.", shot: "Moving key light, eye-level", lines: ["The opener. He walked out first, all his life, so nobody else had to."] }
+  - { type: hero, who: 3, slug: "CASE FILE 004. THE SPINNER", action: "Half a smile. The other half stays in shadow.", shot: "Side light, tilted frame", lines: ["The spinner. He looked the witness in the eye, and the witness forgot everything."] }
+  - { type: map, min: 9, slug: "INT. INVESTIGATION ROOM, 4 AM", action: "Lines crawl across a map. City after city lights up.", shot: "Overhead map, slow push toward the empty centre", lines: ["Different cities. Different languages. Different lives.", [kabir, "So what connects them?"], "Somebody once told every one of them... no."] }
+  - { type: hero, who: 4, slug: "CASE FILE 005. THE FINISHER", action: "He does not blink. The clock does.", shot: "Slash of light, slow creep into the eyes", lines: ["The finisher. When everyone else is praying, he is counting."] }
+  - { type: hero, who: 5, slug: "CASE FILE 006. THE ROOKIE", action: "The youngest. The phone is still warm in his hand.", shot: "Swinging lamp returns: a rhyme with the captain", lines: ["And the boy. He still had posters on his wall. Two of the men on them were already missing."] }
+  - { type: squad_run, each: 3, slug: "MONTAGE. THE PHONES WILL NOT STOP", action: "The rest of the squad, one after another, on the beat.", shot: "Whip-in reveals, alternating sides", lines: ["Then the phones would not stop.", "The safest hands in the country. Gone. The man who bats like the house is on fire. Gone.", "The quiet ones. The loud ones. The ones you never saw coming.", "Whoever was doing this was not collecting players.", "They were building something."] }
+
+  - { act: "ACT THREE: THE EMPTY SEAT", type: board, move: 1, min: 7, slug: "INT. INVESTIGATION ROOM, DAWN", action: "The CHIEF switches off the lamp.", shot: "The light pool shrinks", lines: [[chief, "The file is closed, Meera. Go home."], "Nobody closes a file with {players} names in it."] }
+  - { type: ticket, min: 10, slug: "INSERT. A TICKET", action: "From her coat: an old match ticket. Stand C, seat 12.", shot: "Macro, one candle-warm source, no music but a piano", lines: ["Seat twelve. My father's seat. Every match, for thirty years.", "I have not been back since we lost him."] }
+  - { type: turn, min: 9, slug: "INT. INVESTIGATION ROOM", action: "On the back of the ticket, a phone number. The same one.", shot: "Fast pull-back to the entire wall, strings racing in", lines: ["Then I turned it over.", "Every call. Every name. One number.", "And it had been in my pocket the whole time."] }
+  - { type: phone, min: 7, slug: "INT. INVESTIGATION ROOM", action: "She dials. It rings, once.", shot: "Same table-level macro as the first call. Now it is hers", text: "CALLING...", lines: [[caller, "You took your time, Inspector."], "Where are they?", [caller, "Come home, and see."]] }
+  - { type: tunnel, min: 9, slug: "INT. STADIUM TUNNEL", action: "Her footsteps. A line of white light at the far end.", shot: "Walking point of view, breathing, toward the light", lines: ["I knew that tunnel. I had held his hand in it."] }
+
+  - { act: "ACT FOUR: THE CHOSEN", type: owner, who: 0, slug: "INT. OWNERS' BOX", action: "Blinds. A silhouette turns. The caller.", shot: "Venetian shadow, then gold", lines: [["owner", "They told you these men were taken."]] }
+  - { type: owner, who: 1, slug: "INT. OWNERS' BOX", action: "A second figure steps out of the dark.", shot: "Mirror of the previous shot", lines: ["Then why them?", ["owner", "Because the world said no. And they kept going."]] }
+  - { type: chosen, min: 6, slug: "BLACK", action: "Silence. Just the words.", shot: "Title cards", lines: ["They were never taken.", "They were chosen."] }
+  - { type: lockers, min: 14, slug: "INT. DRESSING ROOM", action: "A shirt for every missing man. At the end of the row, one more. Number 12.", shot: "Long lateral dolly along the shirts, stopping on the last", lines: ["{Players} names. {Shirts} shirts.", "Whose is the last one?", ["owner", "Your father wrote to us, every season. He only ever asked for one thing."], ["owner", "Keep my seat."]] }
+  - { type: stadium, min: 16, slug: "EXT. STADIUM, NIGHT", action: "One floodlight. Then another. Then all of them. The whole squad.", shot: "Crane up from the grass as the lights strike", lines: [null, "He was right.", "It was never empty. It was only waiting."], lead: 7 }
+  - { type: title, min: 7, slug: "TITLE", action: "Team name. Tagline.", shot: "Smoke, embers, brass" }
+  - { type: stinger, min: 6, slug: "TAG. BLACK", action: "A phone buzzes. This time it is yours.", shot: "Text only" }

@@ -1,27 +1,25 @@
-# Cinematography and lighting
+# Cinematography
 
-Frame 2.35:1 inside 16:9, 24 fps, fine grain, soft bloom, slight lens fringe at the edges.
+Frame 2.35:1 inside 16:9, 24 fps, fine grain, soft bloom, every cut on a 120 bpm beat.
 
-| World | Lens and move | Light | Meaning |
-|---|---|---|---|
-| Empty stadium | Wide, slow crane | One dying floodlight, moon blue | Loss |
-| Meera's window | Long lens, locked | Bokeh through rain | Sleepless |
-| Phone | Macro, table level, creeping | The screen is the only source | Threat |
-| Evidence board | Handheld drift | One warm pool | Obsession |
-| Highway | Wide, driver's view | Streetlights strobing | Pursuit |
-| Map | Overhead, slow push | Self-lit | Pattern |
-| Ticket | Macro, slow arc | Candle warm | Memory |
-| Tunnel | Walking point of view | White light ahead | Return |
-| Shirts | Lateral dolly, stops on 12 | One spot per shirt | Belonging |
-| Finale | Crane up from the grass | Floodlights strike in sequence | Release |
+| Set piece | Camera | Light |
+|---|---|---|
+| City blackout | Aerial between towers, darkness chasing the lens | Warm and cold windows dying block by block, red beacons left |
+| Countdown | Extreme close, shaking harder each time | Red digits only |
+| War room | Overhead glide as files land | One cold pool |
+| Expressway chase | Bumper height, weaving, banked turns | Streetlights strobing, tail lights |
+| Server room | Push into the screen | Green code; red DENIED turns green |
+| Bridge | Long lens, locked, then blast shake | Black, then fire on water |
+| Storm flight | Behind the aircraft, horizon rolling | Moon and lightning |
+| The Meridian | From the wheels, up and over the roof, at full speed | Red windows, amber lamps whipping past |
+| Vault | Perfect symmetry, slow push | Steel, then pure white |
+| Armoury | Lateral dolly, stops on the empty locker | One spot per shirt |
+| Midnight | Rising crane | The whole city, and eighteen lit portraits |
 
-## Player close-ups: five setups
-1. **Swinging lamp** (captain, rookie) 2. **Failing tube, tilted frame** (fast bowler) 3. **Sweeping light** (opener) 4. **Side light, half a face** (spinner) 5. **Slash across the eyes** (finisher)
+## Character coverage
+1. **Close-up**, half lit, five setups in rotation: swinging lamp, failing tube, sweep, side light, slash.
+2. **Snap reveal**, low angle, crew-colour edge light, codename the size of the frame, the crew's world moving behind: speed, code, fire or storm.
+3. **Relay**, one second: whip in, one verb.
 
-Each runs in two sizes: a creeping close-up, then a cut to the eyes. Then the snap-out reveal: low angle, team-colour edge light, surname behind the player.
-
-## Shooting your own clips (phone is enough)
-- 4K, 24 or 25 fps, exposure locked, main lens at 2x, tripod.
-- Black cloth behind. One lamp at 45 degrees, just above eye level. Everything else off.
-- Haze helps: an incense stick well out of frame.
-- Per hero, 10 seconds each: (a) eyes down, slowly look up into the lens; (b) a phone rings, they look at it, then answer; (c) turn and walk out of the light.
+## Phone clips (the biggest free upgrade)
+Dark room, one lamp at 45 degrees, 4K, 24 or 25 fps, 10 seconds each: (a) eyes down, slowly up into the lens; (b) glance at a ringing phone, then answer; (c) turn and leave the light. The film drops the clip into the close-up.

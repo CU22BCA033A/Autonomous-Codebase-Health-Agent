@@ -1,22 +1,28 @@
 # Costume design
 
-Clothes are worn on the photo day. They are never painted onto a player afterwards.
+Worn on the photo day, never painted on afterwards. Dark base layers, one accent in the crew colour, one object that tells the story.
 
-**Idea:** Acts 1 to 3 are civilians in the dark. Act 4 is the shirt. Nobody becomes "the team" until the shirt appears.
+| Character | Wardrobe | Object |
+|---|---|---|
+| Driver | Black leather jacket, driving gloves | Car key on a cord |
+| Rider | Armoured biker jacket, scuffed shoulder | Helmet under one arm |
+| Mechanic | Dark work shirt, sleeves rolled, oil marks | Spanner |
+| Compass | Long field coat | Old brass compass |
+| Cipher | Black hoodie, thin glasses | Folded laptop |
+| Locksmith | Waistcoat, open collar | Stethoscope |
+| Chameleon | Sharp suit, no tie | Two passports |
+| Shadow | Black high-neck, hood | Nothing. That is the point |
+| Hammer | Fitted dark tee, wrist wraps | Sledgehammer handle |
+| Fuse | Dark utility jacket, perfectly neat | Unlit match |
+| Shield | Heavy dark coat | Bare hands, crossed arms |
+| Medic | Charcoal field jacket, white armband | Dog tag with one name |
+| Pilot | Worn flight jacket, scarf | Aviator glasses in hand |
+| Climber | Technical shell, chalked hands | Carabiner |
+| Rookie | Bomber jacket, a size too big | Backpack strap |
+| Commander | Long black overcoat | Old wristwatch |
+| The Architect | Charcoal three-piece | Gold pen |
+| The Ghost | All black, one gold pin | Vintage telephone receiver |
 
-| Who | "The night they vanished" (close-up photo or clip) | Reveal photo | Prop |
-|---|---|---|---|
-| Captain | Long charcoal overcoat, collar up | Match shirt, coat on shoulders | House keys |
-| Fast bowler | Black hoodie, hood down, taped fingers | Match shirt, sleeves pushed up | Worn red ball |
-| Opener | Pressed white shirt, no tie | Match shirt, pads, helmet under arm | Bat, old grip |
-| Spinner | Dark kurta or open-collar shirt | Match shirt, cap | Ball spun in fingers |
-| Finisher | Plain black tee, watch | Match shirt, gloves | Stopped watch |
-| Rookie | School or academy tracksuit | Match shirt, one size too big | Phone, poster tube |
-| Rest of squad | (not needed) | Match shirt, clean and pressed | One personal item |
-| Owners | Black or charcoal tailoring | Same, one gold accent | Old telephone or letter |
-
-- No thin stripes (they shimmer), no pure white in the dark scenes, no unofficial logos.
-- Hair and beard as on match day. Matte powder on forehead and nose.
-- **Only one photo per player?** Use the reveal look. The lighting does the rest.
-- **The official jersey** appears on the hangers in the dressing-room scene, with each player's real name and number. To see it *on the players*, they must be wearing it in their photos.
-- **Shirt 12:** black with gold. If the franchise can stitch a real one, film it.
+- Plain, unbranded, no thin stripes, no pure white.
+- **The team jersey** hangs in the armoury scene with each real name and number.
+- No costume? A plain black shirt works for everyone; the light and world carry the rest.

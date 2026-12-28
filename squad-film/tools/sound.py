@@ -58,6 +58,17 @@ def score(plan, vo, out):
             add(piano(f), t0+k, g, .25*(-1)**k)
             if k % 2 == 0: add(piano([146.8, 116.5, 174.6, 130.8][k//2 % 4], 4), t0+k, g*.8)
     roots = [73.4, 73.4, 58.3, 65.4]   # D D Bb C
+    def snare(): t = T(.22); return filt(noise(.22), [900, 6500], "band")*np.exp(-t*22)*.9 + np.sin(2*np.pi*185*t)*np.exp(-t*30)*.5
+    def hat(): t = T(.05); return filt(noise(.05), 6500, "high")*np.exp(-t*90)*.5
+    def drums(t0, d, g=.5):   # the action engine: 120 bpm, driving sixteenths
+        for k in np.arange(0, d-.01, .25):
+            q = round(k*4) % 8
+            if q in (0, 3, 4): add(kick(), t0+k, g)
+            if q in (2, 6): add(snare(), t0+k, g*.55, .1)
+            add(hat(), t0+k, g*.3, .35*(-1)**q)
+    def pulse(t0, d, r, g=.34):
+        for i, k in enumerate(np.arange(0, d-.01, .125 if g > .3 else .25)): add(pluck(r*[1, 1, 2, 1, 1.5, 1, 1.189, 2][i % 8])*(.6+.4*(i % 4 == 0)), t0+k, g, .4*(-1)**i)
+    whoosh = lambda d=.7: filt(noise(d), [400, 3500], "band")*np.sin(np.pi*T(d)/d)**3
     for n, s in enumerate(plan["scenes"]):
         t0, d, ty = s["start"], s["dur"], s["type"]
         if ty == "cold":
@@ -65,10 +76,40 @@ def score(plan, vo, out):
             add(filt(noise(3), 110)*np.exp(-T(3)*1.2), t0+1.5, 3)
             add(pad([36.7, 73.4], d+1), t0, .8)
         if ty == "empty": add(filt(noise(d+1), [200, 900], "band")*env(d+1, 2, 2), t0, .12); add(pad([73.4, 110, 146.8], d+1, 3, 2, 500), t0, .8); theme(t0+4, d-4, .22)
+        if ty == "skyline" and s["mode"] == "off":
+            add(pad([36.7, 73.4, 77.8], d+.5, 1, .8, 500), t0, 1.2)
+            for k in np.arange(4, d-.5, 1): add(boom(1.6), t0+k, .5, .3*(-1)**int(k)); add(buzz()[:SR//3], t0+k, .12)
+        if ty == "clock":
+            for k in np.arange(0, d, .5): add(tick(), t0+k, .5); add(kick(), t0+k, .35)
+            add(pad([36.7, 38.9], d+.3, .1, .3, 700), t0, 1); add(riser(d), t0, .35)
+        if ty == "dossier":
+            add(pad([36.7, 73.4, 110], d+.4), t0, 1)
+            for k in range(16): add(filt(noise(.12), 1500)*np.exp(-T(.12)*45), t0+.4+k*.22, .9, .5*(-1)**k)
+            pulse(t0, d, 73.4, .22)
+        if ty in ("code", "train") or (ty == "road" and s.get("chase")): pulse(t0, d, 73.4, .36); add(pad([36.7, 73.4, 110], d+.4, .2, .4, 900), t0, 1)
+        if ty == "code":
+            for k in np.arange(0, d, .125): add(np.sin(2*np.pi*rng.choice([880, 1175, 1760, 2349])*T(.05))*np.exp(-T(.05)*70), t0+k, .07, rng.uniform(-.8, .8))
+        if ty == "road" and s.get("chase"):
+            drums(t0, d, .55)
+            tt = T(d); add(np.tanh(np.sin(2*np.pi*np.cumsum(62+30*((tt*.55) % 1))/SR)*3)*.12*env(d, .2, .3), t0, 1)
+            for k in np.arange(.5, d, 1.5): add(whoosh(), t0+k, .35, .8*(-1)**int(k))
+        if ty == "train":
+            drums(t0, d, .6); add(filt(noise(d+.5), [120, 900], "band")*env(d+.5, .4, .4), t0, .3)
+            for k in np.arange(0, d, .5): add(step_(), t0+k, .5, -.3); add(step_(), t0+k+.12, .4, .3)
+            add(sum(np.sin(2*np.pi*f*T(1.8)) for f in (311, 370, 466, 554))*env(1.8, .1, .7)*.06, t0+.6, 1)
+        if ty == "blast":
+            b = min(1.5, d*.33); add(riser(b), t0, .5); add(boom(4), t0+b, 1.8); add(filt(noise(4), [60, 1800], "band")*np.exp(-T(4)*1.3), t0+b, 1.1); add(braam(36.7, 3), t0+b, .5)
+        if ty == "sky":
+            add(filt(noise(d+.4), [250, 2200], "band")*env(d+.4, .3, .4), t0, .2); add(pad([73.4, 110, 146.8, 174.6], d+.4, .4, .4, 1300), t0, 1.2); drums(t0, d, .4)
+            add(filt(noise(3), 140)*np.exp(-T(3)*1.4), t0+min(1.4, d*.4), 2.6)
+        if ty == "vault":
+            add(pad([36.7, 55, 73.4], d+.4, .5, .4, 500), t0, 1.1)
+            for k in range(6): add(boom(.7), t0+.3+k*.25, .3); add(np.sin(2*np.pi*620*T(.3))*np.exp(-T(.3)*22), t0+.3+k*.25, .12)
+            add(riser(2), t0+1, .4); add(boom(3), t0+3, .9)
         if ty == "phone":
             add(pad([36.7, 55], d+.5), t0, 1)
             for k in (.6, 2.0, 3.4): add(buzz(), t0+k, .5 if k < 3 or not s["caps"] else .2)
-        if ty == "road":
+        if ty == "road" and not s.get("chase"):
             add(filt(noise(d+1), 190)*env(d+1, .6, .8), t0, .8); add(filt(noise(d+1), [900, 5000], "band")*env(d+1, .6, .8), t0, .07); add(pad([36.7, 73.4, 87.3], d+.5), t0, 1)
             for k in np.arange(0, d, .5): add(pluck(73.4*[1, 1.5, 1.189, 1.5][int(k*2) % 4]), t0+k, .22)
         if ty == "map":
@@ -86,6 +127,8 @@ def score(plan, vo, out):
             for k in np.arange(0, d, .5): add(tick(), t0+k, .16 if k % 1 else .28, .5 if k % 1 else -.5)
             for k in np.arange(0, d, 1.): add(heart(), t0+k, .32)
             if ty == "turn": add(riser(min(d, 4)), t0+d-min(d, 4), .5)
+        if ty == "hero" and s["person"].get("crew"): drums(t0+s["cut"], d-s["cut"], .5)
+        if ty == "squad" and s.get("word"): drums(t0, d, .6); add(whoosh(.4), t0-.2, .5)
         if ty in ("hero", "squad", "owner"):
             r = roots[n % 4]; add(pad([r/2, r, r*1.189, r*1.5], d+.4, .1, .4, 1100), t0, 1.)
             step = 0
@@ -97,7 +140,7 @@ def score(plan, vo, out):
             add(boom(), t0+c, .75 if ty != "squad" else .4)
             if ty != "squad": add(braam(r/2), t0+c, .5)
         if ty == "chosen": add(pad([36.7, 55], d, .3, .2, 300), t0, 1.1); add(riser(min(2.5, d)), t0+d-min(2.5, d), .8)
-        if ty == "stadium":
+        if ty == "stadium" or (ty == "skyline" and s["mode"] == "on"):
             for q, ch in enumerate(([73.4, 146.8, 174.6, 220], [58.3, 116.5, 146.8, 233], [87.3, 130.8, 174.6, 261.6], [65.4, 130.8, 164.8, 261.6]) * 4):
                 if q*2 < d: add(pad(ch, 2.5, .15, .5, 2600), t0+q*2, 1.7); add(boom(2), t0+q*2, .5)
             for k in np.arange(0, d, .5): add(kick(), t0+k, .5)
