@@ -52,5 +52,6 @@ Rim light runs through every setup.
 | Point cloud, meshing | The drone scan of the fort: half a million real surface points, then the real mesh, then stone |
 | Rigging | The running figure: 11 joints with smooth skinning |
 | Particles, embers, fireworks | Garage, hall, finale |
+| Real photographs as the source | Stone, brick, bark, asphalt, concrete, wood and metal are photographed surfaces (colour, roughness and height), and rocks, ferns, furniture, tyres, barrels, tools and the covered car are photo-scanned objects. All CC0 from Poly Haven, fetched by `tools/photoscans.py` |
 | HDRI sky | The morning after, the bridge, the city at night |
 | Light animation, colour grading | Throughout |
