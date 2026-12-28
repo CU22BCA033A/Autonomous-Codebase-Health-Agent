@@ -16,4 +16,4 @@ Waist up, 2000 pixels or taller, even soft light, plain background, arms inside 
 2. `python make_film.py --stills` for one frame of every shot.
 3. `--draft`, then `--final` for 1080p.
 
-Locations only need rendering once (`bash blender/render_all.sh`, about two hours).
+Locations only need rendering once (`bash blender/render_all.sh`, about five hours on four CPU cores, including a 1.1 GB download of photographed surfaces).

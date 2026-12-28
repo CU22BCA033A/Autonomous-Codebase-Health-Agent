@@ -27,9 +27,18 @@ def pieces(sm, hot, n=44):
         if len(bm.verts) < 4: bm.free(); continue
         bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4]); m = D.meshes.new("pc"); bm.to_mesh(m); bm.free(); m.materials.append(sm); m.materials.append(hot); o = link(D.objects.new("piece%02d" % i, m)); c = sum((v.co for v in m.vertices), Vector())/len(m.vertices); m.transform(Matrix.Translation(-c)); o.location = c; out.append(o)
     return out
-def hotmat():
-    m = mat("hot", (.25, .16, .08), scale=6, rough=(.5, .8), bump=.4, dirt=False); t = m.node_tree; b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED"); n = t.nodes.new("ShaderNodeTexNoise"); n.inputs["Scale"].default_value = 5; n.inputs["Detail"].default_value = 6; r = t.nodes.new("ShaderNodeValToRGB"); r.color_ramp.elements[0].position = .42; r.color_ramp.elements[1].position = .72; r.color_ramp.elements[0].color = (.05, .006, .0, 1); r.color_ramp.elements[1].color = (1, .27, .03, 1)
-    t.links.new(n.outputs[0], r.inputs[0]); t.links.new(r.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 5; return m, b.inputs["Emission Strength"]
+def hotmat(scale=5.5):
+    """Freshly broken rock, molten along a web of thin cracks. scale: cracks per metre."""
+    m = mat("hot", (.16, .12, .09), scale=6, rough=(.5, .9), bump=.6, dirt=False); t = m.node_tree; b = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED"); N = t.nodes.new; k = t.links.new
+    co = N("ShaderNodeTexCoord").outputs["Object"]; w = N("ShaderNodeTexNoise"); w.inputs["Scale"].default_value = scale*1.6; w.inputs["Detail"].default_value = 5; k(co, w.inputs["Vector"])
+    ad = N("ShaderNodeVectorMath"); ad.operation = "MULTIPLY_ADD"; ad.inputs[1].default_value = (.55/scale,)*3; k(w.outputs["Color"], ad.inputs[0]); k(co, ad.inputs[2])
+    def web(sc, wide):
+        v = N("ShaderNodeTexVoronoi"); v.feature = "DISTANCE_TO_EDGE"; v.inputs["Scale"].default_value = sc; k(ad.outputs[0], v.inputs["Vector"]); q = N("ShaderNodeMapRange"); q.interpolation_type = "SMOOTHSTEP"; q.inputs["From Max"].default_value = wide; q.inputs["To Min"].default_value = 1; q.inputs["To Max"].default_value = 0; k(v.outputs[0], q.inputs[0]); return q.outputs[0]
+    def op(kind, x, y):
+        o = N("ShaderNodeMath"); o.operation = kind; k(x, o.inputs[0]); k(y, o.inputs[1]) if hasattr(y, "links") else setattr(o.inputs[1], "default_value", y); return o.outputs[0]
+    patchy = N("ShaderNodeTexNoise"); patchy.inputs["Scale"].default_value = scale*.6; k(co, patchy.inputs["Vector"]); pm = N("ShaderNodeMapRange"); pm.inputs["From Min"].default_value = .35; pm.inputs["From Max"].default_value = .62; pm.inputs["To Min"].default_value = .12; k(patchy.outputs[0], pm.inputs[0])
+    heat = op("MULTIPLY", op("ADD", op("ADD", web(scale, .055), op("MULTIPLY", web(scale*2.7, .05), .3)), op("MULTIPLY", web(scale, .3), .16)), pm.outputs[0])
+    r = N("ShaderNodeValToRGB"); e = r.color_ramp.elements; e[0].color = (0, 0, 0, 1); e[1].color = (1, .42, .08, 1); x = r.color_ramp.elements.new(.3); x.color = (.32, .035, .002, 1); k(heat, r.inputs[0]); k(r.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 5; return m, b.inputs["Emission Strength"]
 def cam(loc, at, lens, f, fs=2.2): c = D.cameras.new("c"); c.lens = lens; c.dof.use_dof = True; c.dof.focus_distance = f; c.dof.aperture_fstop = fs; o = link(D.objects.new("c", c)); o.location = loc; o.rotation_euler = (Vector(at)-Vector(loc)).to_track_quat("-Z", "Y").to_euler(); bpy.context.scene.camera = o; return o
 def frames(name, rng, s):
     d = ROOT/"build/seq"/name; d.mkdir(parents=True, exist_ok=True); s.render.image_settings.media_type = "IMAGE"; s.render.image_settings.file_format = "JPEG"; s.render.image_settings.quality = 94; s.view_settings.view_transform = "AgX"; s.view_settings.look = "AgX - High Contrast"
@@ -38,7 +47,7 @@ def frames(name, rng, s):
         if p.exists() and not test: continue
         s.render.filepath = str(p); bpy.ops.render.render(write_still=True); print(name, f, flush=True)
 def seal():
-    s = reset(); scans("Object", stone=("rock_boulder_dry", 1.1), floor=("medieval_blocks_03", 2.4)); world((.02, .035, .07), .5); sm, ms = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); lift = 1.95
+    s = reset(); scans("Object", stone=("rock_boulder_dry", 1.1), hot=("rock_boulder_dry", .8), floor=("medieval_blocks_03", 2.4)); world((.02, .035, .07), .5); sm, ms = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); lift = 1.95
     for o in ps: o.location.z += lift
     key = ps[0]; D.objects.remove(key); ps = ps[1:]; fl = ground(16, mat("floor", (.16, .145, .125), (.07, .065, .06), 1.3, (.1, .6), bump=.5, puddles=True), .03, 120)
     bpy.context.view_layer.objects.active = fl; s.frame_start = 1; s.frame_end = 110; bpy.ops.rigidbody.world_add(); w = s.rigidbody_world; w.collection = D.collections.new("rb"); w.point_cache.frame_end = 110; w.substeps_per_frame = 20
@@ -57,10 +66,13 @@ def seal():
     for f in range(1, 98): s.frame_set(f)
     frames("seal", (1, 13, 20, 40, 90) if test else range(1, 97), s)
 def relic():
-    s = reset(); scans("Object", stone=("rock_boulder_dry", 1.1), top=("rock_wall_08", 1.6)); world((.03, .05, .1), .35); sm, _ = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); key = ps[0]; [D.objects.remove(o) for o in ps[1:]]; amp.default_value = 2.6; key.scale = (.6,)*3; key.location = (0, 0, .46); key.rotation_euler = (.35, .3, 0)
+    s = reset(); scans("Object", stone=("rock_boulder_dry", 1.1), hot=("rock_boulder_dry", .8), top=("rock_wall_08", 1.6)); world((.03, .05, .1), .35); sm, _ = sets.stone(); hot, amp = hotmat(); ps = pieces(sm, hot); key = ps[0]; [D.objects.remove(o) for o in ps[1:]]; amp.default_value = 2.6; key.scale = (.6,)*3; key.location = (0, 0, .46); key.rotation_euler = (.35, .3, 0)
     ground(9, mat("top", (.07, .065, .06), (.03, .03, .03), 2, (.05, .35), bump=.25, puddles=True), .008, 90); L = lamp("POINT", (0, -.1, .3), 14, (1, .5, .15), .12); lamp("AREA", (1.6, 1.8, 2), 60, (.5, .7, 1), .8, (0, 0, .4)); lamp("AREA", (-2, -1, 1.5), 8, (.6, .75, 1), 1, (0, 0, .4)); fog((0, 0, 1), (5, 5, 2), .03, .3)
     for f in (1, 121): key.rotation_euler = (.35, .3, (f-1)/120*2.6); key.keyframe_insert("rotation_euler", frame=f)
-    setup(s, 1024, 436, 12); s.cycles.max_bounces = 3; s.render.use_persistent_data = True; c = cam((.35, -2.5, .75), (0, 0, .48), 62, 2.35, 1.4); c.keyframe_insert("location", frame=1); c.location = (-.15, -2.05, .62); c.keyframe_insert("location", frame=121); frames("relic", (1, 40) if test else range(1, 122, 2), s)
+    setup(s, 1024, 436, 12); s.cycles.max_bounces = 3; s.render.use_persistent_data = True; c = cam((.35, -2.5, .75), (0, 0, .48), 62, 2.35, 1.4)
+    for f in range(1, 122):   # slow push and drift, always looking at the shard
+        u = (f-1)/120; u = u*u*(3-2*u); c.location = (.35-.5*u, -2.5+.45*u, .75-.13*u); v = Vector((0, 0, .47))-c.location; c.rotation_euler = v.to_track_quat("-Z", "Y").to_euler(); c.data.dof.focus_distance = v.length-.12; c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_euler", frame=f); c.data.dof.keyframe_insert("focus_distance", frame=f)
+    frames("relic", (1, 61, 121) if test else range(1, 122, 2), s)
 def blur(s, sh=.5): s.render.use_motion_blur = True; s.render.motion_blur_shutter = sh
 def move(o, a, b, n=97):
     for f, p in ((1, a), (n, b)): o.location = p; o.keyframe_insert("location", frame=f)
