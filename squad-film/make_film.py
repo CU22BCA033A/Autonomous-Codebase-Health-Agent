@@ -118,7 +118,7 @@ def main():
     mode = "final" if a.final else "draft"; w = "1920" if a.final else "960"
     subprocess.run(["node", "engine/render.mjs", mode, w, str(a.workers)], cwd=ROOT, check=True)
     out = ROOT / f"out/squad_film_{mode}.mp4"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(B / f"{mode}.mp4"), "-i", str(B / "mix.wav"), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-1.5:LRA=11",
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(B / f"{mode}.mp4"), "-i", str(B / "mix.wav"), "-c:v", "copy", "-af", "loudnorm=I=-14:TP=-2:LRA=11,alimiter=limit=0.7:level=false,aresample=48000",
                     "-ar", "48000", "-c:a", "aac", "-b:a", "256k", "-shortest", "-movflags", "+faststart", str(out)], check=True)
     print("Done:", out)
 if __name__ == "__main__": main()
