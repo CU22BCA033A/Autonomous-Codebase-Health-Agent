@@ -46,7 +46,7 @@ const LIGHT = {
 };
 const TONE = `vec3 tone(vec3 x){x=max(x,0.)*.8;x=clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);return pow(x,vec3(1./2.2));}`;
 
-export function makeShots({ R, W, H, plan, tex, img, NOISE, text, g, ss, out, mix, clamp, rnd, wob, dust, ACC, U: P, canvasTex }) {
+export function makeShots({ R, W, H, plan, tex, img, NOISE, text, g, ss, out, mix, clamp, rnd, wob, dust, ACC, U: P, canvasTex, board2 }) {
   const cache = new Map(), VS2 = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
   const mat = (vs, fs, un, o = {}) => new T.ShaderMaterial({ vertexShader: vs, fragmentShader: 'varying vec2 u;' + NOISE + TONE + fs, uniforms: Object.fromEntries(Object.entries(un).map(([k, v]) => [k, { value: v }])), transparent: true, depthWrite: false, ...o });
   const OV = 1.09, VIS = .764;
@@ -120,7 +120,7 @@ vec3 q=al*c*(.12+d*1.5)*k+c*k*f*.95;float e=length(pp-vec3(0.,1.24,.2));q+=vec3(
   async function shot(s, t, extra) {
     if (s.run && !FIG) await figure(); const day = !!s.day, S = await location(s.set, s.cam || 0, day), X = SET[s.set], D = 2.4, p = s.person, id = 'shot' + s.start;
     if (!cache.has(id)) {
-      const sc = new T.Scene(), c = new T.PerspectiveCamera(2 * Math.atan(S.hx / OV * 9 / 16) * 180 / Math.PI, 16 / 9, .05, 400), o = { sc, c, runs: [], fires: [] };
+      const sc = new T.Scene(), c = new T.PerspectiveCamera(2 * Math.atan(S.hx / OV * .84 * 9 / 16) * 180 / Math.PI, 16 / 9, .05, 400), o = { sc, c, runs: [], fires: [] };
       o.plate = new T.Mesh(S.geo, mat('varying vec2 u;varying float z;void main(){u=uv;z=-position.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', `
 uniform sampler2D A,B;uniform vec3 fogc,tint;uniform float ka,kb,foc,ap,t,wf,fog;varying float z;
 vec3 sm(vec2 q,float l){vec3 a=textureLod(A,q,l).rgb,b=textureLod(B,q,l).rgb;return a*a*4.*ka+b*b*4.*kb;}
@@ -169,19 +169,49 @@ gl_FragColor=vec4(c,1.);}`, { A: S.A, B: S.B, fogc: new T.Vector3(...X.fog), tin
   }
 
   // ---- ray-traced animation (rigid bodies, chase, train), forwards or in reverse
-  const SQ = (() => { const sc = new T.Scene(), c = new T.PerspectiveCamera(30, 16 / 9, .1, 10), m = mat(VS2, 'uniform sampler2D a;uniform float z,k;uniform vec2 o;void main(){vec2 q=(u-.5)*vec2(1.,' + (9 / 16 / (436 / 1024)).toFixed(5) + ')/z+.5+o;vec3 c=texture2D(a,q).rgb;float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.4);c=pow(max(c,0.),vec3(1.1));gl_FragColor=vec4(c*k,1.);}', { a: null, z: 1, k: 1, o: new T.Vector2() }, { transparent: false, depthTest: false }), q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; sc.add(q); return { sc, c, m }; })();
-  let cur;
+  const ASP = (9 / 16 / (436 / 1024)).toFixed(5), blank = new T.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blank.needsUpdate = true;
+  const SQ = (() => { const sc = new T.Scene(), c = new T.PerspectiveCamera(30, 16 / 9, .1, 10), m = mat(VS2, `uniform sampler2D a,p0,p1,m0,m1;uniform float z,k,t;uniform vec2 o;uniform mat3 h0,h1;uniform vec4 s0,s1;
+// a display inside the shot: the picture is laid onto the tracked surface, behind whatever passes in front of it. s = brightness, LED rows, style, focus
+vec3 disp(vec3 c,vec2 q,mat3 H,sampler2D p,sampler2D m,vec4 s){vec3 w=H*vec3(q,1.);if(w.z<=0.||s.x<=0.)return c;vec2 v=w.xy/w.z;if(v.x<0.||v.y<0.||v.x>1.||v.y>1.)return c;float e=smoothstep(0.,.006,min(min(v.x,1.-v.x),min(v.y,1.-v.y)));float a=smoothstep(.25,.75,texture2D(m,v).r)*e;vec3 g=vec3(0.);for(int i=0;i<5;i++){vec2 d=vec2(float(i-2))*s.w*.004;g+=texture2D(p,v+d).rgb;}g/=5.;
+if(s.z>1.5){vec2 f=fract(v*vec2(84.,84.*s.y))-.5;float l=dot(g,vec3(.3,.59,.11));g=mix(vec3(.25,.75,1.),g*1.6,.55)*(.15+l*2.2)*smoothstep(.42,.12,length(f));return c+g*a*s.x*1.5;}
+if(s.z>.5){return mix(c,g*(.16+dot(c,vec3(.33))*3.2)*s.x+c*.25,a);}
+float r=.86+.14*step(.35,fract(v.y*s.y));return mix(c,c*.5+g*r*s.x,a);}
+void main(){vec2 q=(u-.5)*vec2(1.,${ASP})/z+.5+o;vec3 c=texture2D(a,q).rgb;vec2 y=vec2(q.x,1.-q.y);c=disp(c,y,h0,p0,m0,s0);c=disp(c,y,h1,p1,m1,s1);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.28);c=pow(max(c,0.),vec3(1.1));gl_FragColor=vec4(c*k,1.);}`, { a: null, z: 1, k: 1, t: 0, o: new T.Vector2(), h0: new T.Matrix3(), h1: new T.Matrix3(), p0: blank, p1: blank, m0: blank, m1: blank, s0: new T.Vector4(), s1: new T.Vector4() }, { transparent: false, depthTest: false }), q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; sc.add(q); return { sc, c, m }; })();
+  // Four tracked corners (TL, BL, BR, TR; y down) -> the matrix that takes a point of the picture to a point of the display (v up)
+  function homography(p) {
+    const [x0, y0] = p[1], [x1, y1] = p[2], [x2, y2] = p[3], [x3, y3] = p[0], dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3, d = dx1 * dy2 - dx2 * dy1, g_ = (dx3 * dy2 - dx2 * dy3) / d, h_ = (dx1 * dy3 - dx3 * dy1) / d;
+    const M = new T.Matrix3().set(x1 - x0 + g_ * x1, x3 - x0 + h_ * x3, x0, y1 - y0 + g_ * y1, y3 - y0 + h_ * y3, y0, g_, h_, 1); M.invert(); return M;
+  }
+  const tracks = {}, masks = new Map(); let cur;
+  const mask = async u => { if (!masks.has(u)) { if (masks.size > 24) { const [k, v] = masks.entries().next().value; v.dispose(); masks.delete(k); } masks.set(u, await img(u).catch(() => blank)); } return masks.get(u); };
   async function seq(s, t) {
-    const n = s.to - s.from, q = clamp(t * 24 * (s.speed || 1) / n), f = Math.round(s.reverse ? s.to - q * n : s.from + q * n), url = `/build/seq/${s.name}/${String(f).padStart(4, '0')}.jpg`;
-    if (cur?.url !== url) { cur?.t.dispose(); cur = { url, t: await img(url) }; } const sk = (s.shake || 0) * (t >= (s.hit || 0) ? Math.exp(-(t - (s.hit || 0)) * 2.2) : 0), U = SQ.m.uniforms; U.a.value = cur.t; U.z.value = 1.06 + (s.zoom || .06) * t / s.dur; U.o.value.set((Math.sin(t * 71) * .012 + Math.sin(t * 43) * .008) * sk, Math.sin(t * 59) * .014 * sk); U.k.value = s.gain || 1;
-    if (s.rayk) P.post.uniforms.gr.value.set(.5, .52, s.rayk); if (s.whip) P.post.uniforms.wb.value = Math.exp(-t * 8) * .08;
-    return [SQ, (s.fadein ? ss(0, s.fadein, t) : 1) * (s.fadeout ? 1 - ss(s.dur - s.fadeout, s.dur, t) : 1), s.hit && t >= s.hit ? .55 * Math.exp(-(t - s.hit) * 6) : 0];
+    const n = s.to - s.from, sm = s.smooth || 1, q = clamp(t * 24 * (s.speed || 1) / n), fx = s.reverse ? s.to - q * n : s.from + q * n, f = Math.round(fx), url = sm > 1 ? `/build/seq/${s.name}/x${sm}/${String(Math.round((fx - 1) * sm) + 1).padStart(4, '0')}.jpg` : `/build/seq/${s.name}/${String(f).padStart(4, '0')}.jpg`;
+    if (cur?.url !== url) { cur?.t.dispose(); cur = { url, t: await img(url) }; } const sk = (s.shake || 0) * (t >= (s.hit || 0) ? Math.exp(-(t - (s.hit || 0)) * 2.2) : 0), U = SQ.m.uniforms; U.a.value = cur.t; U.z.value = 1.03 + (s.zoom ?? .06) * t / s.dur; U.o.value.set((Math.sin(t * 71) * .012 + Math.sin(t * 43) * .008) * sk, Math.sin(t * 59) * .014 * sk); U.k.value = s.gain || 1; U.t.value = t;
+    U.s0.value.x = U.s1.value.x = 0; const p = s.person, z = U.z.value;
+    if (p || s.faces) {
+      const T_ = tracks[s.name] ??= await (await fetch(`/build/seq/${s.name}/track.json`)).json(), at = (A, x) => { const i = clamp(Math.floor(x) - 1, 0, A.length - 1), j = Math.min(i + 1, A.length - 1), k = x - Math.floor(x); return [A[i], A[j], k]; };
+      for (const [i, [who, asp, style = 0, on = .15]] of (s.faces || []).entries()) { // the photograph, switched on where the scene has a display
+        const S_ = T_.screens[s.slot ?? i]; if (!S_ || !S_.length) continue; const [A, B, k] = at(S_, fx); if (!A[4] || A.slice(0, 4).some(c => c[2] < .1) || B.slice(0, 4).some(c => c[2] < .1)) continue;
+        const P4 = A.slice(0, 4).map((c, j) => [c[0] + (B[j][0] - c[0]) * k, c[1] + (B[j][1] - c[1]) * k]), e = t - on, pw = e < 0 ? 0 : style === 1 ? 1 : e < .3 ? (rnd(Math.floor(e * 24) + i * 7) > .5 ? 1.2 : .12) : 1;
+        const who_ = who[0] === 'o' ? plan.owners[+who.slice(1) - 1] : plan.players[+who.slice(1) - 1]; U['h' + i].value.copy(homography(P4)); U['p' + i].value = board2(who_, asp); U['s' + i].value.set((style === 1 ? 1 : .92) * pw * (s.lum || 1), style === 2 ? 1 / asp : 150, style, 0);
+        U['m' + i].value = s.nomask ? blank : await mask(`/build/seq/${s.name}/m${s.slot ?? i}_${String(f).padStart(4, '0')}.png`);
+      }
+      if (p) { // the name rides with the action, then lets it go
+        const W_ = T_.who, g_ = s.tag || {}, t0 = g_.at ?? s.dur * .24, len = g_.len ?? Math.min(2.5, s.dur * .52), c = t - t0;
+        if (c > 0 && c < len) { let sx = 0, sy = 0, sw = 0; for (let j = -7; j <= 7; j++) { const w = 1 - Math.abs(j) / 8, v = W_[clamp(Math.round(fx + j) - 1, 0, W_.length - 1)]; sx += v[0] * w; sy += v[1] * w; sw += w; } sx = (sx / sw - .5) * z + .5; sy = (sy / sw - .5) * z / ASP + .5;
+          const m = W_[clamp(Math.round(s.from + (t0 + len / 2) * 24 * (s.speed || 1)) - 1, 0, W_.length - 1)], side = g_.side || (m[0] > .5 ? -1 : 1), al = side > 0 ? 'left' : 'right', i = out(c / .3), o = clamp((len - c) / .22), slide = (1 - i) * -130 * side + (1 - o) * 190 * side, x = clamp(sx * 1920 + side * (g_.dx ?? 330), side > 0 ? 130 : 760, side > 0 ? 1160 : 1790) + slide, y = clamp(sy * 1080 + (g_.dy ?? 90), 330, 800), A = clamp(c / .12) * o;
+          g.save(); g.shadowColor = 'rgba(0,0,0,.75)'; g.shadowBlur = 22; for (let b = 3; b >= 0; b--) { const v = Math.max(1 - i, 1 - o); if (b && v < .02) continue; const a = A * (b ? .22 * v : 1), X = x - b * side * 26 * v; text(p.name, X, y, 96, { font: 'Anton', al, a, sp: 1, max: 900 }); text(p.role, X, y + 52, 36, { col: P.accent, al, a, sp: 5, max: 900 }); } g.fillStyle = P.accent; g.globalAlpha = A; g.fillRect(side > 0 ? x : x - 120 * i, y - 104, 120 * i, 6); g.restore(); }
+      }
+    }
+    if (s.label) { const c = t - (s.label_at ?? .8), a = ss(0, .35, c) * (1 - ss(2.4, 2.8, c)); if (a > 0) { text(s.label, 960, 700, 128, { font: 'Anton', al: 'center', a, max: 1500 }); if (s.sublabel) text(s.sublabel, 960, 768, 42, { col: P.accent, al: 'center', a, sp: 6 }); } }
+    if (s.rayk) P.post.uniforms.gr.value.set(.5, .52, s.rayk); if (s.whip) P.post.uniforms.wb.value = Math.exp(-t * 8) * .08; const eo = s.exit === 'whip' ? ss(s.dur - .2, s.dur, t) : 0; if (eo) P.post.uniforms.wb.value = eo * .09;
+    return [SQ, (s.fadein ? ss(0, s.fadein, t) : 1) * (s.fadeout ? 1 - ss(s.dur - s.fadeout, s.dur, t) : 1), s.hit && t >= s.hit ? (s.flash ?? .55) * Math.exp(-(t - s.hit) * 6) : 0];
   }
   // ---- the city across the river: districts switch off or on, screens carry a voice or eighteen faces, fireworks burst twice, once in the water
   async function city(s, t, poster) {
     const fin = s.mode === 'on', id = 'city' + s.mode, S = await location('city', fin ? 1 : 0, false);
     if (!cache.has(id)) {
-      const sc = new T.Scene(), c = new T.PerspectiveCamera(2 * Math.atan(S.hx / OV * 9 / 16) * 180 / Math.PI, 16 / 9, .5, 900), o = { sc, c };
+      const sc = new T.Scene(), c = new T.PerspectiveCamera(2 * Math.atan(S.hx / OV * .84 * 9 / 16) * 180 / Math.PI, 16 / 9, .5, 900), o = { sc, c };
       o.plate = new T.Mesh(S.geo, mat('varying vec2 u;varying float z;void main(){u=uv;z=-position.z;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', `uniform sampler2D A,B;uniform float t,w,ka,kb,fin,wl;uniform vec3 fl;varying float z;
 void main(){float wat=smoothstep(wl,wl-.012,u.y);vec2 q=u;q.x+=wat*(n(vec2(u.x*30.,u.y*340.+t*2.6))-.5)*.0035;q.y+=wat*(n(vec2(u.x*22.+9.,u.y*260.-t*2.2))-.5)*.004;
 float b=floor(q.x*34.+floor(h(vec2(floor(q.x*9.),3.))*3.)*.33),d=(fin>.5?abs(q.x-.5)*1.5:(.5-abs(q.x-.5))*1.5)+h(vec2(b,7.))*.35;float P=smoothstep(d-.01,d+.01,w),e=P*(1.-smoothstep(d+.05,d+.09,w));P=mix(P,step(.5,h(vec2(floor(t*21.),b))),e);if(fin<.5)P=1.-P;

@@ -2,7 +2,7 @@ import * as T from 'three';
 import { makeShots } from './shots.js';
 const W = +new URLSearchParams(location.search).get('w') || 960, H = W * 9 / 16;
 const plan = await (await fetch('/build/plan.json')).json(), team = plan.team;
-await Promise.all(['100px Anton', '600 100px Cinzel', '100px Barlow'].map(f => document.fonts.load(f)));
+await Promise.all(['100px Anton', '600 100px Cinzel', '100px Barlow', '800 100px KnCond', '500 100px KnCond'].map(f => document.fonts.load(f, 'Aಕನ್ನಡ')));
 T.ColorManagement.enabled = false;
 const PRI = new T.Color(team.colors.primary), ACC = new T.Color(team.colors.accent), COLD = new T.Color('#5f86a8');
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, k) => a + (b - a) * k;
@@ -15,6 +15,7 @@ const loader = new T.TextureLoader(), img = u => loader.loadAsync(u).then(t => (
 const people = [...plan.players, ...plan.owners], tex = {};
 await Promise.all(people.map(async p => { tex[p.img.key] = { cut: await img(`/build/cast/${p.img.key}_cut.png`), nrm: await img(`/build/cast/${p.img.key}_nrm.png`), photo: await img(`/build/cast/${p.img.key}_photo.jpg`) }; }));
 const jersey = team.jersey ? (await img('/' + team.jersey)).image : null;
+const shirt = team.jersey_front ? await img('/build/cast/shirt.png').then(t => t.image).catch(() => null) : null;
 const logo = team.logo ? await img('/' + team.logo) : null;
 
 const NOISE = `float h(vec2 p){p=fract(p*vec2(123.34,345.45));p+=dot(p,p+34.345);return fract(p.x*p.y);}
@@ -43,6 +44,10 @@ float y=abs(q.y);c*=1.-smoothstep(.3815,.3825,y);vec4 o=texture2D(x,u);c=c*(1.-o
 const pass = (m, to) => { quad.material = m; R.setRenderTarget(to); R.render(qs, qc); };
 
 // ---- titles (coordinates in a 1920x1080 space)
+const KN = /[\u0C80-\u0CFF]/, proto = CanvasRenderingContext2D.prototype, _fill = proto.fillText, _meas = proto.measureText;
+const knFont = (c, s) => { if (!KN.test(s)) return null; const m = c.font.match(/([\d.]+)px\s+"?(\w+)/), big = m[2] !== 'Barlow', o = [c.font, c.letterSpacing]; c.font = `${big ? 800 : 500} ${(m[1] * (big ? .86 : .98)).toFixed(1)}px KnCond`; c.fontStretch = big ? 'semi-condensed' : 'normal'; c.letterSpacing = '0px'; return o; };
+proto.fillText = function (s, ...a) { const o = knFont(this, String(s)); _fill.call(this, s, ...a); if (o) [this.font, this.letterSpacing] = o; };
+proto.measureText = function (s) { const o = knFont(this, String(s)), r = _meas.call(this, s); if (o) [this.font, this.letterSpacing] = o; return r; };
 function text(s, x, y, size, { font = 'Barlow', col = '#fff', a = 1, sp = 0, al = 'left', max = 1700, w = '' } = {}) {
   if (a <= 0 || !s) return; g.save(); g.globalAlpha = clamp(a); g.letterSpacing = sp + 'px'; g.textAlign = al; g.fillStyle = col; fit(g, s, `${w} $px ${font}`, size, max); g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 14; g.fillText(s, x, y); g.restore();
 }
@@ -175,7 +180,7 @@ function squad(s, t) {
 }
 function chosen(s, t) {
   const o = once('black', () => ({ sc: new T.Scene(), c: newCam() }));
-  s.caps.forEach((c, i) => text(c[2].toUpperCase(), 960, 560, i ? 104 : 74, { font: 'Cinzel', w: 600, al: 'center', sp: 8, a: ss(c[0], c[0] + .3, t) * (i < s.caps.length - 1 ? 1 - ss(c[1] + .15, c[1] + .4, t) : 1), col: i ? team.colors.accent : '#fff' })); return [o, 1];
+  s.caps.forEach((c, i) => text(c[2].toUpperCase(), 960, 580, i ? 104 : 74, { font: 'Cinzel', w: 600, al: 'center', sp: 8, a: ss(c[0], c[0] + .3, t) * (i < s.caps.length - 1 ? 1 - ss(c[1] + .15, c[1] + .4, t) : 1), col: i ? team.colors.accent : '#fff' })); return [o, 1];
 }
 // ---- STADIUM: an imagined arena; the squad hangs as photographic banners
 function stadium(s, t) {
@@ -201,12 +206,12 @@ function stadium(s, t) {
 function title(s, t) {
   const o = once('title', () => { const sc = new T.Scene(), c = newCam(), b = smoke(PRI.clone().multiplyScalar(.5), 1), q = plane(16, 9, b); q.position.z = -5; sc.add(q); const d = dust(260, 12, 7, 6, ACC, 26); sc.add(d); c.position.z = 6; let L = null; if (logo) { const r = logo.image.width / logo.image.height; L = plane(1.5 * r, 1.5, new T.MeshBasicMaterial({ map: logo, transparent: true })); L.position.y = .55; sc.add(L); } return { sc, c, b, d, L }; });
   o.b.uniforms.t.value = o.d.material.uniforms.t.value = t; o.c.position.z = 6 - t * .08; const y = logo ? 720 : 570;
-  text(team.name, 960, y, logo ? 120 : 210, { font: 'Cinzel', w: 700, al: 'center', sp: mix(30, 14, out(t / 3)), max: 1500, a: ss(0, .3, t) }); text(team.tagline, 960, y + 90, 46, { al: 'center', sp: 14, col: team.colors.accent, a: ss(1, 1.7, t) }); text(team.season, 960, y + 145, 32, { al: 'center', sp: 10, col: '#c4cbd1', a: ss(1.8, 2.4, t) });
+  text(team.name, 960, y, logo ? 120 : 210, { font: 'Cinzel', w: 700, al: 'center', sp: mix(30, 14, out(t / 3)), max: 1500, a: ss(0, .3, t) }); if (team.name_en) text(team.name_en, 960, y - (logo ? 330 : 235), 44, { font: 'Cinzel', w: 600, al: 'center', sp: 16, a: ss(.6, 1.2, t) }); text(team.tagline, 960, y + 128, 46, { al: 'center', sp: 14, col: team.colors.accent, a: ss(1, 1.7, t) }); text(team.season, 960, y + 186, 32, { al: 'center', sp: 10, col: '#c4cbd1', a: ss(1.8, 2.4, t) });
   return [o, 1 - ss(s.dur - .5, s.dur, t), Math.exp(-t * 7) * .6];
 }
 function stinger(s, t) {
   const o = once('black', () => ({ sc: new T.Scene(), c: newCam() })), sh = ((t > .6 && t < 1.5) || (t > 2 && t < 2.9)) ? Math.sin(t * 90) * 4 : 0;
-  if (t < 3.2) { text(s.text || 'INCOMING CALL', 960 + sh, 520, 60, { al: 'center', sp: 14, a: ss(.5, .6, t) }); text(s.sub || 'ONE NUMBER', 960 + sh, 590, 40, { al: 'center', sp: 8, col: team.colors.primary, a: ss(.5, .6, t) }); } else text(s.punch || "YOU'RE NEXT.", 960, 580, 130, { font: 'Cinzel', w: 700, al: 'center', sp: 10, a: 1 - ss(s.dur - 1, s.dur - .2, t) });
+  if (t < 3.2) { text(s.text || 'INCOMING CALL', 960 + sh, 520, 60, { al: 'center', sp: 14, a: ss(.5, .6, t) }); text(s.sub || 'ONE NUMBER', 960 + sh, 596, 40, { al: 'center', sp: 8, col: team.colors.accent, a: ss(.5, .6, t) }); } else text(s.punch || "YOU'RE NEXT.", 960, 580, 130, { font: 'Cinzel', w: 700, al: 'center', sp: 10, a: 1 - ss(s.dur - 1, s.dur - .2, t) });
   return [o, 1];
 }
 // ---- STORY SETS
@@ -263,9 +268,9 @@ function lockers(s, t) {
   const P = plan.players, n = P.length + 1, gap = 1.9; const o = once('lockers', () => { const sc = new T.Scene(), c = newCam(), G = [];
     for (let i = -2; i < n + 2; i++) { const p = P[i], last = i === n - 1, x = i * gap; const m = shader('uniform sampler2D a;uniform float i;void main(){vec3 c=texture2D(a,u).rgb;float s=smoothstep(.62,.05,abs(u.x-.5)+(1.-u.y)*.12)*mix(.35,1.,u.y);gl_FragColor=vec4(c*vec3(1.,.93,.82)*(.05+i*s*1.15),1.);}', { a: canvasTex(560, 1000, (g, w, h) => {
       g.fillStyle = '#4b3321'; g.fillRect(0, 0, w, h); g.fillStyle = '#21160e'; g.fillRect(26, 90, w - 52, h - 210); g.fillStyle = '#5d4029'; g.fillRect(0, h - 120, w, 34); g.fillStyle = '#100a06'; g.fillRect(0, 0, 8, h); g.fillRect(w - 8, 0, 8, h); if (!p && !last) return;
-      const col = last ? '#15171c' : team.colors.primary; g.strokeStyle = '#a9adb3'; g.lineWidth = 6; g.beginPath(); g.arc(w / 2, 150, 20, Math.PI, 7.4); g.stroke(); const real = jersey && !last; if (real) { const k = Math.min(450 / jersey.width, 590 / jersey.height); g.save(); g.shadowColor = '#000'; g.shadowBlur = 34; g.shadowOffsetY = 14; g.drawImage(jersey, 280 - jersey.width * k / 2, 172, jersey.width * k, jersey.height * k); g.restore(); } else { g.save(); g.shadowColor = '#000'; g.shadowBlur = 34; g.shadowOffsetY = 14; g.fillStyle = col; g.beginPath(); g.moveTo(215, 178); g.quadraticCurveTo(280, 206, 345, 178); g.lineTo(436, 214); g.lineTo(500, 372); g.lineTo(424, 402); g.lineTo(412, 372); g.lineTo(420, 742); g.quadraticCurveTo(280, 764, 140, 742); g.lineTo(148, 372); g.lineTo(136, 402); g.lineTo(60, 372); g.lineTo(124, 214); g.closePath(); g.fill(); g.restore();
+      const col = last ? '#15171c' : team.colors.primary; g.strokeStyle = '#a9adb3'; g.lineWidth = 6; g.beginPath(); g.arc(w / 2, 150, 20, Math.PI, 7.4); g.stroke(); const real = (jersey || shirt) && !last; if (shirt && !jersey && !last) { const k = 470 / shirt.width; g.save(); g.shadowColor = '#000'; g.shadowBlur = 34; g.shadowOffsetY = 14; g.drawImage(shirt, 45, 176, 470, shirt.height * k); g.restore(); g.textAlign = 'center'; g.fillStyle = '#120d09'; g.fillRect(70, 8, w - 140, 74); g.fillStyle = team.colors.accent; const nm = p.shirt || p.name; fit(g, nm, '$px Anton', 50, 380); g.fillText(nm, w / 2, 62); g.font = '120px Anton'; g.fillStyle = 'rgba(236,201,141,.92)'; g.fillText(p.number ?? '', w / 2, 860); return; } if (real) { const k = Math.min(450 / jersey.width, 590 / jersey.height); g.save(); g.shadowColor = '#000'; g.shadowBlur = 34; g.shadowOffsetY = 14; g.drawImage(jersey, 280 - jersey.width * k / 2, 172, jersey.width * k, jersey.height * k); g.restore(); } else { g.save(); g.shadowColor = '#000'; g.shadowBlur = 34; g.shadowOffsetY = 14; g.fillStyle = col; g.beginPath(); g.moveTo(215, 178); g.quadraticCurveTo(280, 206, 345, 178); g.lineTo(436, 214); g.lineTo(500, 372); g.lineTo(424, 402); g.lineTo(412, 372); g.lineTo(420, 742); g.quadraticCurveTo(280, 764, 140, 742); g.lineTo(148, 372); g.lineTo(136, 402); g.lineTo(60, 372); g.lineTo(124, 214); g.closePath(); g.fill(); g.restore();
       g.save(); g.clip(); for (let k = 0; k < 16; k++) { const X = 140 + rnd(k + i * 7) * 280, q = g.createLinearGradient(X - 26, 0, X + 26, 0); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.5, `rgba(${k % 2 ? '255,255,255' : '0,0,0'},${k % 2 ? .06 : .2})`); q.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = q; g.fillRect(X - 26, 230, 52, 520); } g.restore(); g.fillStyle = team.colors.accent; g.fillRect(140, 716, 280, 9); }
-      g.textAlign = 'center'; g.fillStyle = last ? team.colors.accent : team.jersey_text || '#fff'; const nm = last ? L.name : p.name.split(' ').at(-1); fit(g, nm, '$px Anton', 54, 240); g.fillText(nm, 280, 330); g.font = '250px Anton'; g.fillText(last ? L.number : p.number ?? '', 280, 610); }), i: 0 }, { transparent: false }); const q = plane(gap, gap * 1000 / 560, m); q.position.x = x; sc.add(q); G.push([m, i]);
+      g.textAlign = 'center'; g.fillStyle = last ? team.colors.accent : team.jersey_text || '#fff'; const nm = last ? L.name : p.shirt || p.name.split(' ').at(-1); fit(g, nm, '$px Anton', 54, 240); g.fillText(nm, 280, 330); g.font = '250px Anton'; g.fillText(last ? L.number : p.number ?? '', 280, 610); }), i: 0 }, { transparent: false }); const q = plane(gap, gap * 1000 / 560, m); q.position.x = x; sc.add(q); G.push([m, i]);
       if (p || last) { const b = plane(1.7, 3.4, beam(last ? ACC : new T.Color('#ffe2b8'), .16)); b.position.set(x, .35, .35); sc.add(b); G.push([b.material, i, 1]); } }
     const d = dust(260, n * gap + 6, 4, 2.4, new T.Color('#c9a878'), 20); d.position.set(n * gap / 2, 0, 1.4); sc.add(d); return { sc, c, G, d }; });
   const mv = ss(0, .62, t / s.dur), end = (n - 1) * gap, x = mix(1, end, mv), arr = s.dur * .55; o.d.material.uniforms.t.value = t;
@@ -274,7 +279,15 @@ function lockers(s, t) {
 }
 // ---- ACTION SETS
 const full = (fs, un) => { const sc = new T.Scene(), m = shader(fs, un); m.vertexShader = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}'; const q = plane(2, 2, m); q.frustumCulled = false; sc.add(q); return { sc, m, c: newCam() }; };
-const poster = (p, own) => canvasTex(560, 840, (g, w, h) => { const col = own ? team.colors.accent : p.color || team.colors.primary, gd = g.createLinearGradient(0, 0, 0, h); gd.addColorStop(0, '#0a0c11'); gd.addColorStop(.75, col); g.fillStyle = gd; g.fillRect(0, 0, w, h); const im = tex[p.img.key].cut.image, f = p.img.face, k = 215 / f[3]; g.drawImage(im, w / 2 - (f[0] + f[2] / 2) * k, 250 - (f[1] + f[3] / 2) * k, im.width * k, im.height * k); const q = g.createLinearGradient(0, h * .55, 0, h); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.55, 'rgba(0,0,0,.88)'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, h * .55, w, h * .45); g.textAlign = 'center'; g.fillStyle = '#fff'; fit(g, p.name, '$px Anton', 92, w * .9); g.fillText(p.name, w / 2, 738); g.fillStyle = col; fit(g, p.credit || p.codename || p.role, '$px Barlow', 50, w * .9); g.fillText(p.credit || p.codename || p.role, w / 2, 802); });
+// A display in the scene: the untouched photograph beside the name, in the shape of that particular screen
+const board2 = (p, asp) => once('b2' + p.img.key + asp, () => canvasTex(Math.round(720 * Math.max(1, asp)), Math.round(720 * Math.max(1, asp) / asp), (g, w, h) => {
+  const own = plan.owners.includes(p), col = own ? team.colors.accent : p.color || team.colors.primary, wide = asp > 1.15, gd = g.createLinearGradient(0, 0, w, h); gd.addColorStop(0, '#5468bd'); gd.addColorStop(.6, col); gd.addColorStop(1, team.colors.third || '#2a0608'); g.fillStyle = gd; g.fillRect(0, 0, w, h);
+  g.save(); g.globalAlpha = .16; g.fillStyle = '#fff'; for (let k = -4; k < 14; k++) { g.beginPath(); g.moveTo(k * w * .12, h); g.lineTo(k * w * .12 + w * .05, h); g.lineTo(k * w * .12 + w * .05 + h * .5, 0); g.lineTo(k * w * .12 + h * .5, 0); g.fill(); } g.restore();
+  const im = tex[p.img.key].cut.image, f = p.img.face, fh = h * (wide ? .46 : .36), k = fh / f[3], cx = wide ? w * .29 : w * .5, cy = h * (wide ? .42 : .36); g.drawImage(im, cx - (f[0] + f[2] / 2) * k, cy - (f[1] + f[3] / 2) * k, im.width * k, im.height * k);
+  g.fillStyle = '#fff'; if (wide) { g.textAlign = 'left'; const x = w * .52, m = w * .45; if (p.number) { g.fillStyle = team.colors.accent; g.font = `${h * .42}px Anton`; g.fillText(String(p.number), x, h * .46); } g.fillStyle = '#fff'; fit(g, p.name, '$px Anton', h * .22, m); g.fillText(p.name, x, h * .7); g.fillStyle = team.colors.accent; fit(g, p.role, '$px Barlow', h * .1, m); g.fillText(p.role, x, h * .86); }
+  else { const q = g.createLinearGradient(0, h * .6, 0, h); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.6, 'rgba(0,0,0,.85)'); g.fillStyle = q; g.fillRect(0, h * .6, w, h * .4); g.textAlign = 'center'; g.fillStyle = '#fff'; fit(g, p.name, '$px Anton', h * .12, w * .9); g.fillText(p.name, w / 2, h * .87); g.fillStyle = team.colors.accent; fit(g, p.role, '$px Barlow', h * .06, w * .9); g.fillText(p.role, w / 2, h * .95); }
+}));
+const poster = (p, own) => canvasTex(560, 840, (g, w, h) => { const col = own ? team.colors.accent : p.color || team.colors.primary, gd = g.createLinearGradient(0, 0, 0, h); gd.addColorStop(0, '#5a6cc0'); gd.addColorStop(.75, col); g.fillStyle = gd; g.fillRect(0, 0, w, h); const im = tex[p.img.key].cut.image, f = p.img.face, k = 215 / f[3]; g.drawImage(im, w / 2 - (f[0] + f[2] / 2) * k, 250 - (f[1] + f[3] / 2) * k, im.width * k, im.height * k); const q = g.createLinearGradient(0, h * .55, 0, h); q.addColorStop(0, 'rgba(0,0,0,0)'); q.addColorStop(.55, 'rgba(0,0,0,.88)'); q.addColorStop(1, '#000'); g.fillStyle = q; g.fillRect(0, h * .55, w, h * .45); g.textAlign = 'center'; g.fillStyle = '#fff'; fit(g, p.name, '$px Anton', 92, w * .9); g.fillText(p.name, w / 2, 738); g.fillStyle = col; fit(g, p.credit || p.codename || p.role, '$px Barlow', 50, w * .9); g.fillText(p.credit || p.codename || p.role, w / 2, 802); });
 function skyline(s, t) {
   const fin = s.mode === 'on', o = once('sky' + s.mode, () => {
     const sc = new T.Scene(), c = newCam(); c.fov = 46; c.updateProjectionMatrix(); const U = { w: { value: 0 }, on: { value: fin ? 1 : 0 }, t: { value: 0 }, p: { value: PRI } };
@@ -346,7 +359,7 @@ c*=1.-.7*ring(d,.372,.005);float seg=smoothstep(.02,.0,abs(fract((a+r)/1.0472)-.
 float g=op*op*.95;float gap=smoothstep(g+.004,g-.004,d);float ray=.6+.4*n(vec2(a*9.,t*.5));vec3 wl=vec3(.88,.95,1.);c+=wl*op*.55*exp(-max(0.,d-g)*5.)*ray;c=mix(c,wl*1.25,gap*step(.001,op));c*=smoothstep(1.15,.35,d);gl_FragColor=vec4(c,1.);}`, { t: 0, r: 0, op: 0, bo: 0 })); const U = o.m.uniforms, st = Math.min(6, Math.max(0, (t - .3) / .25)), q = Math.floor(st) + ss(.3, 1, st % 1); U.t.value = t; U.r.value = q * .26 + ss(1.8, 3, t) * 2; U.bo.value = ss(1.9, 2.6, t); U.op.value = ss(3, s.dur - .3, t) * .92; return [o, ss(0, .2, t), ss(s.dur - 1.2, s.dur, t) * .75];
 }
 const glowTex = canvasTex(128, 128, (g, w) => { const q = g.createRadialGradient(64, 64, 0, 64, 64, 64); q.addColorStop(0, '#fff'); q.addColorStop(.18, 'rgba(255,255,255,.55)'); q.addColorStop(.5, 'rgba(255,255,255,.12)'); q.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = q; g.fillRect(0, 0, w, w); });
-const { shot: setShot, seq, burst, city } = makeShots({ R, W, H, plan, tex, img, NOISE, text, g, ss, out, mix, clamp, rnd, wob, dust, ACC, canvasTex, U: { glowTex, accent: team.colors.accent, post } });
+const { shot: setShot, seq, burst, city } = makeShots({ R, W, H, plan, tex, img, NOISE, text, g, ss, out, mix, clamp, rnd, wob, dust, ACC, canvasTex, board2, U: { glowTex, accent: team.colors.accent, post } });
 async function shot(s, t) {   // a real clip, when supplied, plays in place of the photograph
   const p = s.person; if (!p?.clipFrames || s.credit === false) return setShot(s, t);
   const r = await footage(s, t, true), a = out((t - 1) / .45); text(p.name, 170 - (1 - a) * 40, 800, 88, { font: 'Anton', a, sp: 2 }); text(p.role, 170 - (1 - a) * 40, 850, 34, { a: ss(1.2, 1.5, t), sp: 7 }); return r;
@@ -361,7 +374,7 @@ const kinds = { shot, seq, skyline: (s, t) => s.real ? city(s, t, poster) : skyl
 window.frame = async time => {
   const s = plan.scenes.findLast(s => time >= s.start - 1e-6), t = Math.max(0, time - s.start); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, W, H); g.setTransform(W / 1920, 0, 0, W / 1920, 0, 0);
   post.uniforms.wb.value = 0; post.uniforms.gr.value.z = 0; const [o, fade = 1, flash = 0] = await kinds[s.type](s, t);
-  for (const [a, b, c, who] of plan.caps) if (time >= a && time < b + .25) text(c, 960, 1016, 36, { al: 'center', col: who === plan.narrator ? '#e4e7ea' : /^(owner|caller)/.test(who) ? team.colors.accent : who === 'vesper' ? '#ff6a5c' : who === '' ? team.colors.accent : '#9fb3c2', a: ss(a, a + .15, time) });
+  for (const [a, b, c, who] of plan.caps) if (time >= a && time < b + .25) text(c, 960, 1012, KN.test(c) ? 42 : 36, { al: 'center', col: who === 'army' ? '#ffd27a' : who === plan.narrator ? '#e4e7ea' : /^(owner|caller)/.test(who) ? team.colors.accent : who === 'vesper' ? '#ff6a5c' : who === '' ? team.colors.accent : '#9fb3c2', a: ss(a, a + .15, time) });
   uiT.needsUpdate = true; R.setClearColor('#000'); R.setRenderTarget(rt); R.render(o.sc, o.c);
   pass(bright, b1); for (const r of [1, 2.2]) { blur.uniforms.a.value = b1.texture; blur.uniforms.d.value.set(6 * r / W, 0); pass(blur, b2); blur.uniforms.a.value = b2.texture; blur.uniforms.d.value.set(0, 6 * r / H); pass(blur, b1); }
   post.uniforms.t.value = time; post.uniforms.fade.value = fade; post.uniforms.flash.value = flash; pass(post, null);

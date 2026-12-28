@@ -1,102 +1,103 @@
-# EIGHTEEN: one night, one stone, sixteen pairs of hands. This is the one file to edit.
-title: "EIGHTEEN"
-target_seconds: 300
+# ಜ್ಯೋತಿ (JYOTI, "The Flame"): one night, one flame, sixteen players and the 12th Man Army. This is the one file to edit.
+title: "JYOTI"
+target_seconds: 0
 team:
-  name: "TEAM NAME"
-  tagline: "SIXTEEN HANDS. ONE LIGHT."
+  name: "ತಕ್ಷಶಿಲಾ ಟೈಟನ್ಸ್"
+  name_en: "TAKSHASHILA TITANS"
+  tagline: "ಕಳೆದ ವರ್ಷದ ಚಾಂಪಿಯನ್ಸ್. ಈ ವರ್ಷವೂ."     # Last year's champions. This year too.
   season: "SEASON 2027"
   logo: ""                 # cast/brand/logo.png (transparent PNG)
-  jersey: ""               # cast/brand/jersey_back.png: BACK of the shirt, blank, transparent PNG
+  jersey_front: cast/brand/jersey_front.png   # the real shirt: printed on every figure (blender/people.py), the flags and the last scene
+  jersey: ""               # optional cast/brand/jersey_back.png: BACK of the shirt, blank, transparent PNG
   jersey_text: "#ffffff"
-  colors: { primary: "#c8102e", accent: "#f2b64a" }
+  colors: { primary: "#1f2a66", accent: "#ecc98d", third: "#d4482f" }   # navy, sand and coral, sampled from the jersey
 
-# TEMP voices, all synthetic. Replace any line: { who: owner1, say: "caption", file: cast/voices/x.wav }
+# TEMPORARY Kannada voices, all synthetic (AI4Bharat Indic-TTS, free). Replace any line with a recording:
+#   { who: owner1, say: "caption", file: cast/voices/x.wav }.  tts: how to pronounce it, when that differs from the caption.
 voices:
-  vera:   { voice: bf_emma,    speed: 1.0,  lang: en-gb }            # mission control, in everyone's ear
-  vesper: { voice: bm_lewis,   speed: 0.84, lang: en-gb, fx: phone } # the voice on every screen
-  owner1: { voice: am_michael, speed: 0.92, lang: en-us }            # to be recorded by the real owner
-  owner2: { voice: bm_lewis,   speed: 0.84, lang: en-gb }            # to be recorded by the real owner
-narrator: vera
+  veena:  { engine: kn, voice: female, speed: 1.08, fx: radio }              # the 12th Man Army's own radio voice
+  vesper: { engine: kn, voice: male, pitch: 0.84, speed: 0.92, fx: phone }   # the voice on every screen
+  owner1: { engine: kn, voice: male, pitch: 1.0, speed: 1.0 }                # to be recorded by the real owner
+  owner2: { engine: kn, voice: male, pitch: 0.92, speed: 0.94 }              # to be recorded by the real owner
+  army:   { engine: kn, voice: male, pitch: 1.08, speed: 1.12, fx: crowd }   # the supporters
+narrator: veena
 
-# name + role is all that appears on screen. The order here is the order the stone travels.
-# Optional: clip: cast/photos/x.mp4 plays a real 10-second clip in place of the photo.
+# Names and roles can be written in Kannada or English; the shirt number belongs to the player's own scene.
 players:
-  - { name: "PLAYER ONE",      role: "RIGHT-HAND BATTER",      number: 1,  photo: "" }
-  - { name: "PLAYER TWO",      role: "LEFT-HAND BATTER",       number: 2,  photo: "" }
-  - { name: "PLAYER THREE",    role: "RIGHT-ARM FAST BOWLER",  number: 3,  photo: "" }
-  - { name: "PLAYER FOUR",     role: "LEFT-ARM SPINNER",       number: 4,  photo: "" }
-  - { name: "PLAYER FIVE",     role: "WICKETKEEPER BATTER",    number: 5,  photo: "" }
-  - { name: "PLAYER SIX",      role: "BATTING ALL-ROUNDER",    number: 6,  photo: "" }
-  - { name: "PLAYER SEVEN",    role: "LEFT-ARM FAST BOWLER",   number: 7,  photo: "" }
-  - { name: "PLAYER EIGHT",    role: "LEG SPINNER",            number: 8,  photo: "" }
-  - { name: "PLAYER NINE",     role: "RIGHT-HAND BATTER",      number: 9,  photo: "" }
-  - { name: "PLAYER TEN",      role: "BOWLING ALL-ROUNDER",    number: 10, photo: "" }
-  - { name: "PLAYER ELEVEN",   role: "RIGHT-ARM MEDIUM PACER", number: 11, photo: "" }
-  - { name: "PLAYER TWELVE",   role: "OFF SPINNER",            number: 12, photo: "" }
-  - { name: "PLAYER THIRTEEN", role: "RIGHT-ARM FAST BOWLER",  number: 13, photo: "" }
-  - { name: "PLAYER FOURTEEN", role: "LEFT-HAND BATTER",       number: 14, photo: "" }
-  - { name: "PLAYER FIFTEEN",  role: "MYSTERY SPINNER",        number: 15, photo: "" }
-  - { name: "PLAYER SIXTEEN",  role: "CAPTAIN",                number: 16, photo: "" }
+  - { name: "ಆಟಗಾರ ಒಂದು",      role: "ಬಲಗೈ ಬ್ಯಾಟರ್",            number: 1,  photo: "" }
+  - { name: "ಆಟಗಾರ ಎರಡು",      role: "ಎಡಗೈ ಬ್ಯಾಟರ್",            number: 2,  photo: "" }
+  - { name: "ಆಟಗಾರ ಮೂರು",      role: "ಬಲಗೈ ವೇಗದ ಬೌಲರ್",         number: 3,  photo: "" }
+  - { name: "ಆಟಗಾರ ನಾಲ್ಕು",     role: "ಎಡಗೈ ಸ್ಪಿನ್ನರ್",            number: 4,  photo: "" }
+  - { name: "ಆಟಗಾರ ಐದು",       role: "ವಿಕೆಟ್ ಕೀಪರ್ ಬ್ಯಾಟರ್",      number: 5,  photo: "" }
+  - { name: "ಆಟಗಾರ ಆರು",       role: "ಬ್ಯಾಟಿಂಗ್ ಆಲ್‌ರೌಂಡರ್",       number: 6,  photo: "" }
+  - { name: "ಆಟಗಾರ ಏಳು",       role: "ಎಡಗೈ ವೇಗದ ಬೌಲರ್",         number: 7,  photo: "" }
+  - { name: "ಆಟಗಾರ ಎಂಟು",      role: "ಲೆಗ್ ಸ್ಪಿನ್ನರ್",            number: 8,  photo: "" }
+  - { name: "ಆಟಗಾರ ಒಂಬತ್ತು",    role: "ಬಲಗೈ ಬ್ಯಾಟರ್",            number: 9,  photo: "" }
+  - { name: "ಆಟಗಾರ ಹತ್ತು",      role: "ಬೌಲಿಂಗ್ ಆಲ್‌ರೌಂಡರ್",       number: 10, photo: "" }
+  - { name: "ಆಟಗಾರ ಹನ್ನೊಂದು",   role: "ಬಲಗೈ ಮಧ್ಯಮ ವೇಗಿ",         number: 11, photo: "" }
+  - { name: "ಆಟಗಾರ ಹನ್ನೆರಡು",   role: "ಆಫ್ ಸ್ಪಿನ್ನರ್",             number: 12, photo: "" }
+  - { name: "ಆಟಗಾರ ಹದಿಮೂರು",   role: "ಬಲಗೈ ವೇಗದ ಬೌಲರ್",         number: 13, photo: "" }
+  - { name: "ಆಟಗಾರ ಹದಿನಾಲ್ಕು",  role: "ಎಡಗೈ ಬ್ಯಾಟರ್",            number: 14, photo: "" }
+  - { name: "ಆಟಗಾರ ಹದಿನೈದು",   role: "ಮಿಸ್ಟರಿ ಸ್ಪಿನ್ನರ್",          number: 15, photo: "" }
+  - { name: "ಆಟಗಾರ ಹದಿನಾರು",   role: "ನಾಯಕ",                    number: 16, photo: "" }
 owners:
-  - { name: "OWNER ONE", role: "CO-OWNER", photo: "" }
-  - { name: "OWNER TWO", role: "CO-OWNER", photo: "" }
+  - { name: "ಮಾಲೀಕರು ಒಂದು", role: "ಸಹ ಮಾಲೀಕರು", photo: "" }
+  - { name: "ಮಾಲೀಕರು ಎರಡು", role: "ಸಹ ಮಾಲೀಕರು", photo: "" }
 
-# type shot: set (office garage alley server carriage forest fort hall roof), cam 0/1, light (see engine/shots.js), who p1..p16 / o1 o2,
-#   enter rack|walk|left|right|rise, move push|pull|left|right|rise|tilt|hand, x = where the face sits (-1 left .. 1 right), run = stunt silhouettes [x, y, z] in metres.
-# type seq: ray-traced animation. Plain text = the narrator. Others: [who, "words"].
+# type seq: ray-traced action (blender/titans.py). who = whose name rides along with it, faces: [[who, width/height, style 0 LED 1 cloth 2 drones, second it lights]]
+#   tag: { at, len, side, dx, dy } moves the name.   type shot: a photographed person in a ray-traced place.
 scenes:
-  - { act: "ACT ONE: THE BREAK", type: skyline, real: true, mode: "off", min: 10, slug: "EXT. THE CITY, NIGHT", action: "Ten million lights. A voice on every screen. The districts die one by one.", shot: "Across the river. One red voice on every screen, the skyline dying in the water",
-      lines: [[vesper, "Good evening. At midnight, I turn off your city. Forever."]] }
-  - { type: seq, name: seal, from: 1, to: 96, speed: 0.8, min: 5, hit: 0.75, shake: 1, rayk: 0.5, slug: "INT. THE OLD HALL", action: "The Seal, the stone heart that has kept the city lit for a thousand years. It cracks, glows, and bursts.", shot: "Locked wide. Real rigid-body physics", lines: [{ who: vesper, say: "I have already broken its heart." }] }
-  - { type: shot, set: office, cam: 0, who: o1, light: venetian, enter: rack, x: -0.36, at: 1.3, min: 7, move: push, slug: "INT. TOP FLOOR, NO LIGHTS", action: "Blinds, city glow. Someone has been waiting in the dark for this call.", shot: "Rack focus from the window to the face, venetian shadow", lines: [[owner1, "Then you should have counted the pieces."]] }
-  - { type: seq, name: relic, from: 1, to: 120, min: 5, zoom: 0.1, rayk: 0.25, slug: "INSERT. THE LAST PIECE", action: "A shard of the Seal, still burning inside.", shot: "Macro, shallow focus, slow orbit", lines: ["One piece survived. It has to be home by midnight."] }
-  - { type: shot, set: office, cam: 1, who: p1, light: practicals, enter: right, stone: true, x: 0.34, at: 0.9, min: 5, move: left, exit: whip, slug: "INT. TOP FLOOR", action: "The stone changes hands for the first time.", shot: "Lit only by desk lamps and the stone", lines: ["You have five hours. Go."] }
+  - { act: "ACT ONE: LAST YEAR, AND TONIGHT", type: seq, name: a_cup, from: 1, to: 120, min: 7, speed: 0.72, crowd: 1, fadein: 0.6, fadeout: 0.35, slug: "FLASHBACK. LAST YEAR, THE FINAL NIGHT", action: "Gold rain. One cup above a sea of hands. This is what the villain wants to switch off.", shot: "Slow motion, rising through the confetti", label: "ಚಾಂಪಿಯನ್ಸ್", sublabel: "ಕಳೆದ ವರ್ಷ", label_at: 2.6,
+      lines: ["ಕಳೆದ ವರ್ಷ, ಈ ನಗರ ಚಾಂಪಿಯನ್ ಆಯಿತು."] }
+  - { type: seq, name: a_cupb, from: 1, to: 61, min: 4, crowd: 1, slug: "LAST YEAR, THE STANDS", action: "The people who never sat down.", shot: "Along the front row" }
+  - { type: skyline, real: true, mode: "off", min: 11, slug: "EXT. THE CITY, TONIGHT", action: "A voice on every screen. The districts die one by one.", shot: "Across the river. One red voice, the skyline dying in the water",
+      lines: [[vesper, "ಶುಭ ಸಂಜೆ, ಚಾಂಪಿಯನ್ಸ್."], [vesper, "ಇಂದು ಮಧ್ಯರಾತ್ರಿ, ನಿಮ್ಮ ಜ್ಯೋತಿ ಆರಿಹೋಗುತ್ತದೆ."]] }
+  - { type: seq, name: seal, from: 1, to: 96, speed: 0.8, min: 5, hit: 0.75, shake: 1, rayk: 0.5, slug: "INT. THE OLD HALL", action: "The Seal, the stone heart of the champions, cracks, glows and bursts.", shot: "Locked wide. Real rigid-body physics", lines: [[vesper, "ಅದರ ಹೃದಯವನ್ನೇ ಒಡೆದುಬಿಟ್ಟೆ."]] }
+  - { type: shot, set: office, cam: 0, who: o1, light: venetian, enter: walk, x: -0.36, at: 0.5, min: 6, move: left, slug: "INT. TOP FLOOR, NO LIGHTS", action: "He is already moving before the voice has finished.", shot: "Walking past the blinds, camera travelling with him", lines: [[owner1, "ಒಂದು ಚೂರು ಇನ್ನೂ ನಮ್ಮ ಬಳಿ ಇದೆ."]] }
+  - { type: seq, name: relic, from: 1, to: 120, min: 4, zoom: 0.1, rayk: 0.25, slug: "INSERT. THE LAST PIECE", action: "A shard of the Seal, still burning inside.", shot: "Macro, shallow focus, slow orbit", lines: ["ಮಧ್ಯರಾತ್ರಿಯೊಳಗೆ ಇದು ಕೋಟೆ ಸೇರಬೇಕು."] }
 
-  - { act: "ACT TWO: THE RUN", type: shot, set: roof, cam: 0, light: lightning, rain: true, strikes: [0.35, 2.1], min: 4, move: hand, focus: 9, run: [{ from: [-6.5, 8.5, 0], to: [6, 7, 0], stone: true, jump: [0.42, 0.66, 1.1] }], slug: "EXT. ROOFTOPS, STORM", action: "A figure with a light in its hands runs the edge of the city.", shot: "Handheld wide, lightning silhouettes" }
-  - { type: shot, set: roof, cam: 1, light: lightning, rain: true, strikes: [0.9], min: 3, move: right, focus: 8, run: [{ from: [6.5, 9.5, 0], to: [-3.5, 7.5, 0] }, { from: [8.2, 10, 0], to: [-2, 8.6, 0] }, { from: [9.4, 9, 0], to: [-0.6, 6.6, 0] }], slug: "EXT. ROOFTOPS, BEHIND", action: "Three hunters. No light in their hands.", shot: "Low, tracking against them", lines: [[vesper, "Find the light."]] }
-  - { type: shot, set: roof, cam: 1, who: p2, light: lightning, strikes: [0.7, 2.6], rain: true, enter: rise, stone: true, x: -0.32, at: 0.75, min: 5, move: rise, slug: "EXT. ROOFTOPS", action: "Over the parapet and into the lightning.", shot: "Low angle, the strike reveals the face", lines: ["They are on the roof behind you."] }
-  - { type: shot, set: roof, cam: 1, light: lightning, rain: true, strikes: [1.1], min: 3, move: hand, focus: 7, run: [{ from: [-4.5, 5.6, 0], to: [6.5, 7.5, 0], stone: true, jump: [0.2, 0.62, 1.7] }], slug: "EXT. ROOFTOPS, THE GAP", action: "Too far to jump. Jumps.", shot: "From below, frozen by lightning" }
-  - { type: shot, set: roof, cam: 0, who: p3, light: hardtop, rain: true, enter: walk, stone: true, x: 0.3, at: 0.9, min: 5, move: push, exit: whip, slug: "EXT. ROOFTOPS, THE EDGE", action: "A searchlight pins the next pair of hands. One look down. The stone drops.", shot: "Hard top light, straight down", lines: ["Drop it. Trust me."] }
-  - { type: shot, set: alley, cam: 0, light: gels, rain: true, min: 4, move: hand, focus: 9, run: [{ from: [-0.6, 15, 0], to: [0.3, 3.2, 0], stone: true, rim: "#ff4fa0" }], slug: "EXT. NEON ALLEY", action: "Caught before it hits the ground. Already running.", shot: "Long lens, running into camera, reflections in the wet" }
-  - { type: shot, set: alley, cam: 0, who: p4, light: gels, rain: true, enter: left, stone: true, x: -0.3, at: 0.8, min: 5, move: tilt, slug: "EXT. NEON ALLEY", action: "Pink on one side, blue on the other. No hesitation.", shot: "Two coloured gels, dutch tilt", lines: ["Left. No. Your other left."] }
-  - { type: shot, set: alley, cam: 1, light: gels, rain: true, min: 3, move: left, focus: 7, run: [{ from: [-1.6, 13, 0], to: [0.9, 3.4, 0], rim: "#35d6ff" }, { from: [0.4, 15, 0], to: [1.7, 4.6, 0], rim: "#ff4fa0" }], slug: "EXT. NEON ALLEY, SECONDS LATER", action: "The hunters come through the same puddles.", shot: "Ankle height" }
-  - { type: shot, set: alley, cam: 1, who: p5, light: split, enter: rack, stone: true, x: 0.34, at: 0.9, min: 5, move: right, exit: whip, slug: "EXT. ALLEY, A DOORWAY", action: "Half a face in the dark. The hand-over takes less than a second.", shot: "Split light" }
-  - { type: shot, set: garage, cam: 0, who: p6, light: sodium, enter: walk, stone: true, x: -0.34, at: 1, min: 5, move: push, sparks: [{ at: [3.6, 6.8, 1.4], t: 0.3 }, { at: [3.6, 6.8, 1.4], t: 1.5 }], slug: "INT. GARAGE", action: "Sparks, engine heat, a red car with its bonnet still warm.", shot: "Sodium light", lines: ["The keys are in it."] }
-  - { type: shot, set: garage, cam: 0, light: sodium, min: 3, move: hand, focus: 6, sparks: [{ at: [3.6, 6.8, 1.4], t: 0.2 }, { at: [-3, 7.6, 2], t: 1.2 }], run: [{ from: [-3.6, 6.4, 0], to: [-0.2, 6.9, 0], stone: true, rim: "#ffb050" }], slug: "INT. GARAGE", action: "Across the bonnet, into the car.", shot: "Handheld, sparks falling" }
-  - { type: shot, set: garage, cam: 1, who: p7, light: flash, enter: rack, stone: true, x: 0.32, at: 0.9, min: 4, move: pull, hot: true, lines: ["Seat belt."], slug: "INT. GARAGE", action: "Headlights. Full beam.", shot: "Direct flash, straight into the face" }
-  - { type: seq, name: chase, from: 1, to: 96, min: 4, shake: 0.25, whip: true, zoom: 0.1, slug: "EXT. EXPRESSWAY", action: "Two cars, one gap.", shot: "Bumper height, wet road, motion blur" }
-  - { type: seq, name: chase2, from: 1, to: 73, min: 3, speed: 1, shake: 0.2, zoom: 0.08, slug: "EXT. EXPRESSWAY", action: "The gap closes.", shot: "From ahead, headlights filling the lens", lines: ["Faster would be good."] }
+  - { act: "ACT TWO: THE RUN", type: seq, name: p01, who: p1, faces: [[p1, 1.73]], from: 1, to: 96, min: 6, whip: true, zoom: 0.05, slug: "EXT. EXPRESSWAY", action: "The flame is strapped to a motorbike. Full lean, no brakes.", shot: "Camera car circles the bike from nose to tail", lines: ["ಹೊರಡು. ಹಿಂತಿರುಗಿ ನೋಡಬೇಡ."] }
+  - { type: seq, name: p01b, from: 1, to: 51, min: 3, shake: 0.1, slug: "EXT. EXPRESSWAY", action: "The back wheel, a hand above the wet road.", shot: "Camera bolted beside the rear wheel" }
+  - { type: seq, name: p02, who: p2, faces: [[p2, 0.765, 0, 0.3]], from: 1, to: 90, min: 6, slug: "EXT. OVER THE RIVER", action: "The bridge is closed. The cable is not.", shot: "Flying behind the zip-line, sparks off the wheel", lines: ["ಸೇತುವೆ ಮುಚ್ಚಿದೆ. ಮೇಲಿಂದ ಹೋಗು."] }
+  - { type: seq, name: p02b, from: 1, to: 47, min: 3, slug: "EXT. OVER THE RIVER", action: "The team name coming straight at us, the flame at his hip.", shot: "Flying backwards in front of him" }
+  - { type: seq, name: chase2, from: 1, to: 73, min: 3, shake: 0.2, zoom: 0.08, slug: "EXT. EXPRESSWAY", action: "Two black cars. No number plates.", shot: "From ahead, headlights filling the lens", lines: [[vesper, "ಅವರನ್ನು ತಡೆಯಿರಿ."]] }
+  - { type: seq, name: p03b, from: 1, to: 47, min: 3, slug: "EXT. EXPRESSWAY", action: "The nose of the car fills the road.", shot: "Low, ahead of the bumper, drifting across" }
+  - { type: seq, name: p03, who: p3, slot: 1, faces: [[p3, 1.4]], from: 1, to: 92, min: 5, shake: 0.15, zoom: 0.05, exit: whip, slug: "EXT. EXPRESSWAY, THE FOOTBRIDGE", action: "Sideways, at full speed, under a bridge full of supporters.", shot: "Low, inside the drift, tyre smoke swallowing the lens" }
+  - { type: seq, name: a_lights, from: 1, to: 120, min: 9, speed: 0.6, crowd: 0.6, slug: "EXT. OLD TOWN, BLACKOUT", action: "Every lamp in the city is dead. One supporter lifts a phone. Then ten thousand.", shot: "One continuous crane, from one light to all of them", label: "12ನೇ ಮ್ಯಾನ್ ಆರ್ಮಿ", sublabel: "ಅಭಿಮಾನಿಗಳೇ ನಮ್ಮ ಶಕ್ತಿ", label_at: 4.6,
+      lines: ["ನಗರ ಕತ್ತಲಾಗಿದೆ.", { who: army, say: "ನಾವಿದ್ದೇವೆ!" }] }
+  - { type: seq, name: a_lightsb, from: 1, to: 61, min: 4, crowd: 0.5, slug: "EXT. OLD TOWN, BLACKOUT", action: "One supporter, one phone, one small light.", shot: "Close, the crowd waking up behind" }
+  - { type: seq, name: p04, who: p4, faces: [[p4, 1.378, 1, 0]], from: 1, to: 92, min: 6, shake: 0.1, slug: "EXT. NEON ALLEY", action: "An auto-rickshaw on two wheels, supporters hanging off both sides.", shot: "Chasing the auto, his own poster on its back", lines: [{ who: army, say: "ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿದುಕೋ ಅಣ್ಣ!" }], tag: { dy: 150 } }
+  - { type: seq, name: a_block, from: 1, to: 86, min: 5, shake: 0.4, hit: 2.6, flash: 0, crowd: 0.8, slug: "EXT. EXPRESSWAY, THE ROADBLOCK", action: "Autos slide in from both sides and shut the road. The hunters stop.", shot: "Low, behind the braking cars", lines: [[vesper, "ದಾರಿ ಬಿಡಿ!"], { who: army, say: "ಇದು ನಮ್ಮ ದಾರಿ!" }] }
+  - { type: seq, name: a_blockb, from: 1, to: 51, min: 4, crowd: 0.9, slug: "EXT. EXPRESSWAY, THE ROADBLOCK", action: "Nobody moves. Nobody is going to move.", shot: "Tracking along the front line" }
+  - { type: seq, name: p05, who: p5, faces: [[p5, 1.53]], from: 1, to: 84, min: 6, speed: 0.7, slug: "EXT. ROOFTOPS, RAIN", action: "The flame falls between two roofs. The wicketkeeper goes for it, full stretch.", shot: "Slow motion, rain hanging in the air", lines: ["ಬೀಳಲು ಬಿಡಬೇಡ!"], tag: { at: 2.1 } }
+  - { type: seq, name: p06, who: p6, faces: [[p6, 2.0, 1, 0]], from: 1, to: 90, min: 6, slug: "EXT. THE DOCKS", action: "He rides a swinging container across the yard. Supporters are waiting below.", shot: "From the ground, the load swinging overhead" }
+  - { type: seq, name: p07, who: p7, faces: [[p7, 0.8, 0, 0.3]], from: 1, to: 88, min: 6, shake: 0.12, zoom: 0.04, exit: whip, slug: "EXT. THE RIVER", action: "A speedboat jumps its own wake across the dark city.", shot: "At the waterline, tracking", lines: ["ಅಲೆಗಳನ್ನು ಸೀಳಿಕೊಂಡು ಹೋಗು!"] }
+  - { type: seq, name: p07b, from: 1, to: 49, min: 3, slug: "EXT. THE RIVER", action: "One hand on the wheel. The supporter behind him has the flag.", shot: "On board, over the bow" }
   - { type: clock, min: 3, from: 7199, slug: "INSERT. THE COUNTDOWN", action: "Two hours.", shot: "Extreme close, red digits" }
-  - { type: shot, set: server, cam: 0, light: red, min: 4, move: hand, focus: 8, run: [{ from: [0.25, 14, 0], to: [-0.15, 3, 0], stone: true, rim: "#ff5040" }], slug: "INT. GRID CONTROL", action: "Every alarm in the building, at once.", shot: "Corridor sprint in red strobes", lines: ["Somebody has to open the railway."] }
-  - { type: shot, set: server, cam: 0, who: p8, light: red, enter: walk, stone: true, x: 0.3, at: 0.9, min: 5, move: push, slug: "INT. GRID CONTROL", action: "Calm, in the middle of the noise.", shot: "Red emergency light, pulsing" }
-  - { type: shot, set: server, cam: 1, light: red, min: 3, move: left, focus: 7, run: [{ from: [-0.3, 3.2, 0], to: [0.4, 15, 0], stone: true, rim: "#ff5040" }], slug: "INT. GRID CONTROL", action: "Gone, down the long aisle.", shot: "Running away from camera" }
-  - { type: shot, set: server, cam: 1, who: p9, light: fluorescent, enter: rack, facescan: true, stone: true, x: -0.34, at: 1.4, min: 6, move: left, exit: whip, slug: "INT. GRID CONTROL, BACK ROW", action: "Vesper's cameras scan the face, point by point. Too late. The gates are open.", shot: "Dying fluorescent tube, scan overlay", lines: [[vesper, "I can see you."], "Good. Smile."] }
-  - { type: seq, name: train, from: 1, to: 96, min: 4, shake: 0.2, slug: "EXT. NIGHT TRAIN", action: "The last train out of the city does not stop.", shot: "Tracking alongside through bare trees" }
-  - { type: shot, set: carriage, cam: 0, who: p10, light: streaks, enter: walk, stone: true, x: -0.32, at: 1, min: 5, move: hand, slug: "INT. NIGHT TRAIN", lines: ["Tickets, please."], action: "Lamp after lamp sweeps the carriage.", shot: "Moving light, each lamp crossing the face" }
-  - { type: shot, set: carriage, cam: 0, light: streaks, min: 3, move: push, focus: 8, run: [{ from: [0, 14, 0], to: [0, 7, 0], kind: walk, rim: "#ffb060" }], slug: "INT. NIGHT TRAIN, THE AISLE", action: "A hunter, in no hurry at all.", shot: "Slow push. The only walk in the chase", lines: [[vesper, "There is nowhere left to run."]] }
-  - { type: shot, set: carriage, cam: 1, who: p11, light: lowkey, enter: rack, stone: true, x: 0.34, at: 0.9, min: 5, move: pull, slug: "INT. NIGHT TRAIN, LAST CARRIAGE", action: "The end of the line, and nobody is slowing down.", shot: "Low key, one source", lines: ["It does not stop there. So jump."] }
-  - { type: seq, name: bridge, from: 1, to: 72, min: 4, speed: 0.75, hit: 0.42, shake: 0.9, rayk: 0.3, fadeout: 0.25, slug: "EXT. THE BRIDGE", action: "The bridge behind them goes. Stone, fire, dust, and the river closing over all of it.", shot: "Low over the water. Fractured stone, simulated fire and dust" }
+  - { type: seq, name: p08, who: p8, nomask: true, faces: [[p8, 1.19, 2, 3.6]], from: 1, to: 92, min: 7, slug: "EXT. ROOFTOP, THE DRONES", action: "He lifts his hands. Sixty drones rise and draw a face in the sky for the whole city to see.", shot: "Rising with the swarm", lines: [[vesper, "ನಾನು ನಿಮ್ಮನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ."], "ನೋಡು. ಚೆನ್ನಾಗಿ ನೋಡು."], tag: { at: 1.2 } }
+  - { type: seq, name: train, from: 1, to: 96, min: 3, shake: 0.2, slug: "EXT. NIGHT TRAIN", action: "The last train out of the city does not stop.", shot: "Tracking alongside through bare trees" }
+  - { type: seq, name: p09, who: p9, faces: [[p9, 1.6, 0, 0], [p9, 1.6, 0, 0]], from: 1, to: 88, min: 6, slug: "EXT. NIGHT TRAIN, THE ROOF", action: "Walking the roof of the train, into the wind.", shot: "Backing away along the carriages", lines: ["ಈ ರೈಲು ನಿಲ್ಲುವುದಿಲ್ಲ."] }
+  - { type: seq, name: p09b, from: 1, to: 49, min: 3, slug: "EXT. NIGHT TRAIN, THE ROOF", action: "The shirt, the flame and the flag in the wind.", shot: "Close at his side" }
+  - { type: seq, name: bridge, from: 1, to: 72, min: 4, speed: 0.75, hit: 0.42, shake: 0.9, rayk: 0.3, fadeout: 0.2, slug: "EXT. THE BRIDGE", action: "The bridge ahead of them goes. Stone, fire, dust, and the river closing over all of it.", shot: "Low over the water. Fractured stone, simulated fire and dust" }
+  - { type: seq, name: p10, who: p10, faces: [[p10, 1.714, 1, 0]], from: 1, to: 92, min: 6, fadein: 0.2, slug: "EXT. ABOVE THE VALLEY", action: "Off the edge, and into the air under a red and gold canopy.", shot: "Flying alongside, then falling in behind", lines: ["ಹಾರು!"] }
 
-  - { act: "ACT THREE: THE DARK", type: seq, name: forest, from: 1, to: 121, min: 5, fadein: 0.5, zoom: 0.03, slug: "EXT. FOREST", action: "No road. No signal. One small light between the trees.", shot: "Gliding through fractal trees, the stone lighting each trunk as it passes", lines: ["Eleven minutes. No road. No lights."] }
-  - { type: shot, set: forest, cam: 0, who: p12, light: moonlight, leaves: true, enter: rack, stone: true, x: 0.32, at: 0.9, min: 5, move: push, slug: "EXT. FOREST", lines: ["Do not breathe."], action: "Breath in the cold. Listening.", shot: "Moonlight, volumetric haze", ray: [4, 19, 7], rayk: 0.35 }
-  - { type: shot, set: forest, cam: 1, light: moonlight, leaves: true, min: 3, move: right, focus: 8, run: [{ from: [4.5, 9.5, 0], to: [-2.5, 6.6, 0], stone: true }, { from: [7.6, 11, 0], to: [0.6, 8.2, 0] }, { from: [9, 9.6, 0], to: [2, 7.2, 0] }], slug: "EXT. FOREST, FASTER", action: "One light. Two shadows behind it.", shot: "Tracking through the trunks" }
-  - { type: shot, set: forest, cam: 1, who: p13, light: torch, enter: left, stone: true, x: -0.32, at: 0.9, min: 5, move: hand, exit: whip, slug: "EXT. FOREST, DEEPER", action: "A torch beam finds a face. Friend.", shot: "Flashlight from camera", lines: ["That one is ours."] }
-  - { type: seq, name: fort, from: 1, to: 144, min: 6, scan: true, zoom: 0.02, slug: "EXT. THE OLD FORT", action: "A drone maps it from the dark: points, then a mesh, then thousand-year-old stone.", shot: "Drone descent. Point cloud, mesh, finished stone", lines: ["There. Under the old fort."] }
-  - { type: shot, set: fort, cam: 0, who: p14, light: fire, embers: true, enter: walk, stone: true, x: -0.32, at: 1, min: 5, move: push, slug: "EXT. THE FORT GATE", action: "Torches. The gate is already open.", shot: "Firelight" }
-  - { type: shot, set: fort, cam: 1, light: fire, embers: true, min: 3, move: hand, focus: 7, run: [{ from: [-3.4, 4.2, 0], to: [0.6, 7, 0], stone: true, rim: "#ff9a4a" }], slug: "EXT. THE FORT", action: "Through the rubble, toward the gate.", shot: "Low, stone in the foreground" }
-  - { type: shot, set: fort, cam: 1, who: p15, light: silhouette, embers: true, enter: rack, stone: true, x: 0.32, at: 1.2, min: 6, move: rise, slug: "EXT. THE FORT, RAMPARTS", action: "Only an outline. Then the fire catches the face.", shot: "Backlit silhouette, then the reveal", lines: ["Last one. Do not drop it now."] }
+  - { act: "ACT THREE: THE DARK", type: seq, name: p11, who: p11, faces: [[p11, 1.095, 1, 0]], from: 1, to: 92, min: 7, crowd: 0.35, slug: "EXT. THE RIVER GORGE", action: "A round river boat between the boulders. Lamps lit along both banks to guide him.", shot: "Floating backwards in front of the coracle", lines: ["ರಸ್ತೆ ಇಲ್ಲ. ಬೆಳಕಿಲ್ಲ.", "ಆದರೆ ಜನ ಇದ್ದಾರೆ."] }
+  - { type: seq, name: p12, who: p12, faces: [[p12, 0.739, 1, 0]], from: 1, to: 90, min: 6, slug: "EXT. THE OUTER WALL", action: "Straight up thirteen metres of old stone. The 12th Man Army has the other end of the rope.", shot: "Climbing with him", lines: [{ who: army, say: "ಎಳೆಯಿರಿ! ಎಳೆಯಿರಿ!" }] }
+  - { type: seq, name: p12b, from: 1, to: 47, min: 3, shake: 0.05, slug: "EXT. THE OUTER WALL", action: "Glove, rope, boot, stone.", shot: "Straight down the wall, thirteen metres of nothing below" }
+  - { type: seq, name: forest, from: 1, to: 121, min: 4, zoom: 0.03, slug: "EXT. FOREST", action: "One small light between the trees.", shot: "Gliding through fractal trees, the flame lighting each trunk as it passes" }
+  - { type: seq, name: p13, who: p13, faces: [[p13, 0.895, 1, 0]], from: 1, to: 90, min: 6, shake: 0.1, exit: whip, slug: "EXT. FOREST, THE FORD", action: "Headlights, then water everywhere.", shot: "Low on the far bank as the jeep comes through the river", lines: [{ who: army, say: "ಬಿಡಬೇಡ! ಹೋಗು!" }] }
+  - { type: seq, name: fort, from: 1, to: 144, min: 6, scan: true, zoom: 0.02, slug: "EXT. THE OLD FORT", action: "A drone maps it from the dark: points, then a mesh, then thousand-year-old stone.", shot: "Drone descent. Point cloud, mesh, finished stone", lines: ["ಅಗೋ. ಹಳೆಯ ಕೋಟೆ."] }
+  - { type: seq, name: p14, who: p14, faces: [[p14, 0.778, 1, 0]], from: 1, to: 92, min: 7, slug: "EXT. THE FORT, RAMPARTS", action: "He lights the first beacon. The next hill answers, and the next.", shot: "Behind his shoulder, out across the hills", lines: ["ನಾಡಿಗೆಲ್ಲ ತಿಳಿಯಲಿ."], tag: { at: 2.0 } }
+  - { type: seq, name: p15, who: p15, faces: [[p15, 0.5, 1, 0], [p15, 0.5, 1, 0]], from: 1, to: 92, min: 7, crowd: 0.3, slug: "EXT. THE FORT GATE", action: "A gate nobody has moved in a thousand years. He does not push it alone.", shot: "Locked low as the light comes through the gap", lines: ["ಒಬ್ಬರಿಂದ ಆಗುವುದಿಲ್ಲ.", { who: army, say: "ಎಲ್ಲರೂ ಸೇರಿ!" }] }
   - { type: clock, min: 3, from: 19, slug: "INSERT. THE COUNTDOWN", action: "Nineteen seconds.", shot: "Extreme close, shaking harder" }
-  - { type: shot, set: hall, cam: 0, light: candle, embers: true, min: 4, move: hand, focus: 8, ray: [0, 9.2, 6.2], rayk: 0.55, run: [{ from: [0.3, 3.4, 0], to: [0, 12, 0], stone: true }], slug: "INT. THE OLD HALL", action: "The last run. Down the aisle, toward the broken heart.", shot: "Running away from camera into the light" }
-  - { type: shot, set: hall, cam: 1, light: candle, embers: true, min: 3, move: left, focus: 8, run: [{ from: [1.4, 12.5, 0], to: [-0.2, 4, 0], stone: true, rim: "#ffa050" }], slug: "INT. THE OLD HALL", action: "Between the pillars. Eight seconds.", shot: "Side aisle, fire in the foreground" }
-  - { type: shot, set: hall, cam: 1, who: p16, light: under, embers: true, enter: walk, stone: true, x: 0.3, at: 1.3, min: 7, face: 0.42, move: push, fadeout: 0.3, slug: "INT. THE OLD HALL", action: "The sixteenth pair of hands. The one they all ran for.", shot: "Lit from below by the stone. The longest hold in the film" }
-  - { type: chosen, min: 6, slug: "BLACK", action: "Silence. Just the words.", shot: "Title cards", lines: ["Sixteen pairs of hands.", "Nobody let it fall."] }
+  - { type: seq, name: p16, who: p16, faces: [[p16, 0.568, 1, 0], [p16, 0.568, 1, 0]], from: 1, to: 118, min: 9, speed: 0.6, crowd: 0.25, fadeout: 0.3, slug: "EXT. THE FORT, THE ROAD OF LIGHT", action: "The captain is the only one who walks. The whole 12th Man Army opens a road for him.", shot: "Backing away through the crowd. The longest hold in the film", lines: ["ನಾಯಕ ಬಂದ."], tag: { at: 2.4, len: 3.4 } }
+  - { type: chosen, min: 5, slug: "BLACK", action: "Silence. Just the words.", shot: "Title cards", lines: ["ಹದಿನಾರು ಜೋಡಿ ಕೈಗಳು.", "ಒಂದೇ ಜ್ಯೋತಿ."] }
 
-  - { act: "ACT FOUR: HOME", type: seq, name: seal, reverse: true, from: 1, to: 96, speed: 0.8, min: 6, hit: 4.55, shake: 0.6, rayk: 0.6, slug: "INT. THE OLD HALL", action: "The stone goes home. Time runs backwards. Every fragment lifts, turns, and remembers its place.", shot: "The opening shot, in reverse", lines: ["Midnight."] }
-  - { type: shot, set: hall, cam: 0, who: o2, light: rembrandt, embers: true, enter: walk, x: -0.32, at: 1.6, min: 9, move: push, ray: [0, 9.2, 6.2], rayk: 0.4, slug: "INT. THE OLD HALL", action: "Slow footsteps. The voice from every screen has a face, and it is smiling.", shot: "Rembrandt light, long push", lines: [[owner2, "I never wanted the dark. I wanted to see who would carry the light."]] }
-  - { type: skyline, real: true, mode: "on", fireworks: true, min: 17, lead: 1.6, slug: "EXT. THE CITY, MIDNIGHT", action: "District by district the lights return. Fireworks. Eighteen faces burn across the towers.", shot: "Rising crane. Fireworks above, and again in the river", lines: ["And then, the lights came back.", "And the city learned their names."] }
-  - { type: montage, each: 1, move: push, enter: none, at: 0, slug: "THE MORNING AFTER", action: "Sunrise. One beat each.", shot: "Every face in new light", lines: [],
-      day: true, looks: [{ set: roof, cam: 0, light: golden, x: 0.3 }, { set: forest, cam: 1, light: dappled, x: -0.3 }, { set: carriage, cam: 0, light: highkey, x: 0.28 }, { set: fort, cam: 1, light: golden, x: -0.3 }, { set: hall, cam: 0, light: clamshell, x: 0.3 }, { set: office, cam: 1, light: golden, x: 0.3 }, { set: alley, cam: 0, light: overcast, x: 0.3 }, { set: roof, cam: 1, light: golden, x: -0.3 },
-              { set: forest, cam: 0, light: dappled, x: 0.3 }, { set: fort, cam: 0, light: overcast, x: -0.3 }, { set: carriage, cam: 1, light: golden, x: 0.28 }, { set: alley, cam: 1, light: overcast, x: -0.3 }, { set: hall, cam: 1, light: dappled, x: 0.3 }, { set: office, cam: 1, light: clamshell, x: -0.3 }, { set: forest, cam: 1, light: golden, x: 0.3 }, { set: roof, cam: 0, light: golden, x: 0.08, face: 0.46 }] }
-  - { type: lockers, min: 9, last: { name: "YOU", number: "?" }, slug: "INT. THE DRESSING ROOM", action: "One shirt for each of them. At the end of the row, one with no owner.", shot: "Long lateral dolly, stopping on the last", lines: ["Sixteen names on the wall.", "And one space left."] }
-  - { type: title, min: 6, slug: "TITLE", action: "Team name. Tagline.", shot: "Smoke, embers, brass" }
-  - { type: stinger, min: 6, text: "INCOMING CALL", sub: "VERA", punch: "YOUR TURN.", slug: "TAG. BLACK", action: "A phone buzzes. This time it is yours.", shot: "Text only" }
+  - { act: "ACT FOUR: HOME", type: seq, name: seal, reverse: true, from: 1, to: 96, speed: 0.8, min: 6, hit: 4.55, shake: 0.6, rayk: 0.6, slug: "INT. THE OLD HALL", action: "The flame goes home. Every fragment lifts, turns, and remembers its place.", shot: "The breaking of the stone, in reverse", lines: ["ಮಧ್ಯರಾತ್ರಿ."] }
+  - { type: shot, set: hall, cam: 0, who: o2, light: rembrandt, embers: true, enter: walk, x: -0.32, at: 0.7, min: 10, move: push, ray: [0, 9.2, 6.2], rayk: 0.4, slug: "INT. THE OLD HALL", action: "Slow footsteps. The voice from every screen has a face, and it is smiling.", shot: "Rembrandt light, long push", lines: [[owner2, "ಕತ್ತಲು ನನಗೆ ಬೇಕಿರಲಿಲ್ಲ."], [owner2, "ಚಾಂಪಿಯನ್ನರ ಹಸಿವು ಇನ್ನೂ ಇದೆಯೇ ಎಂದು ನೋಡಬೇಕಿತ್ತು."]] }
+  - { type: skyline, real: true, mode: "on", fireworks: true, min: 19, lead: 1.6, crowd: 0.4, slug: "EXT. THE CITY, MIDNIGHT", action: "District by district the lights return. Fireworks. Eighteen faces burn across the towers.", shot: "Rising crane. Fireworks above, and again in the river", lines: ["ಬೆಳಕು ಮರಳಿ ಬಂತು.", "ನಗರ ಅವರ ಹೆಸರನ್ನು ಕೂಗಿತು."] }
+  - { type: seq, name: a_roar, faces: [[o1, 0.568, 1, 0], [o2, 0.568, 1, 0]], from: 1, to: 120, min: 10, speed: 0.5, crowd: 1, slug: "EXT. THE FORT, DAWN", action: "Everyone who carried it, and everyone who carried them.", shot: "Rising over the crowd in the first sun", lines: [{ who: army, say: "ಯಾರು ಚಾಂಪಿಯನ್ಸ್?" }, { who: army, say: "ಟೈಟನ್ಸ್! ಟೈಟನ್ಸ್! ಟೈಟನ್ಸ್!" }] }
+  - { type: seq, name: a_roarb, from: 1, to: 61, min: 4, crowd: 1, slug: "EXT. THE FORT, DAWN", action: "The flame, held up by all of them.", shot: "Close under the raised hands" }
+  - { type: lockers, min: 11, last: { name: "ನೀವು", number: "12" }, slug: "INT. THE DRESSING ROOM", action: "One shirt for each of them. At the end of the row, one for the supporter.", shot: "Long lateral dolly, stopping on the last", lines: ["ಗೋಡೆಯ ಮೇಲೆ ಹದಿನಾರು ಹೆಸರು.", "ಕೊನೆಯದು... ನಿಮ್ಮದು."] }
+  - { type: title, min: 9, slug: "TITLE", action: "Team name. Tagline.", shot: "Smoke, embers, brass" }
+  - { type: stinger, min: 6, text: "ಒಳಬರುವ ಕರೆ", sub: "12ನೇ ಮ್ಯಾನ್ ಆರ್ಮಿ", punch: "ಈಗ ನಿಮ್ಮ ಸರದಿ.", slug: "TAG. BLACK", action: "A phone buzzes. This time it is yours.", shot: "Text only" }

@@ -1,8 +1,7 @@
 # Costume design
 
-Worn on the photo day, never painted on afterwards.
-
-- **Players:** dark jackets, coats or plain black tops. Each location adds the colour. No white, no thin stripes, no logos.
-- **Owners:** Owner One in charcoal, Owner Two in black with one gold pin.
-- **Team jersey:** hangs in the dressing-room scene with each name and number. If you prefer, players can wear it in their photos and it will appear in every shot.
-- **Running figure:** a hooded, faceless computer figure. It is never presented as one of your players.
+- **The team jersey is the costume.** `cast/brand/jersey_front.png` is printed over the folds of the cloth on every player: navy, the sand band, stripes fading into coral. Navy hood, mask and gloves keep each figure faceless until the real photo appears.
+- **The back was not supplied**, so it continues the same bands with the player's number. Send a back view to replace it.
+- **Supporters:** about a third wear the jersey, the rest their own clothes. Flags and banners use the band and stripes.
+- **Photo day:** players in the jersey, clean and fitted. Owners in plain dark clothes.
+- **Colours for titles and props:** navy `#1f2a66`, sand `#ecc98d`, coral `#d4482f`.

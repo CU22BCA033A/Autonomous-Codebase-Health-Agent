@@ -66,6 +66,13 @@ def scan(im, alpha, face):
     out = np.stack([-gx * nz * .5 + .5, gy * nz * .5 + .5, np.clip(.45 + z / (fw * 1.6), 0, 1)], -1)
     return Image.fromarray((out.clip(0, 1) * 255 + .5).astype("u1")).resize(im.size, Image.BILINEAR)
 
+def shirt(p):
+    """The supplied jersey photograph, lifted off its background."""
+    out = OUT / "shirt.png"
+    if out.exists() and out.stat().st_mtime > p.stat().st_mtime: return
+    im = cv2.imread(str(p)); h, w = im.shape[:2]; m = np.full((h, w), cv2.GC_BGD, "u1"); S = lambda q: (np.array(q) * [w / 1344, h / 756]).astype(int)
+    cv2.fillPoly(m, [S([(598, 50), (750, 50), (905, 125), (1034, 245), (945, 360), (893, 325), (902, 708), (442, 708), (450, 325), (402, 360), (310, 245), (440, 120)])], cv2.GC_PR_FGD); cv2.fillPoly(m, [S([(615, 72), (735, 72), (860, 125), (1010, 240), (940, 335), (870, 270), (880, 690), (464, 690), (474, 270), (404, 335), (335, 240), (480, 125)])], cv2.GC_FGD)
+    cv2.grabCut(im, m, None, np.zeros((1, 65)), np.zeros((1, 65)), 4, cv2.GC_INIT_WITH_MASK); a = cv2.GaussianBlur(((m == 1) | (m == 3)).astype("u1") * 255, (3, 3), 0); y, x = np.where(a > 128); OUT.mkdir(parents=True, exist_ok=True); cv2.imwrite(str(out), np.dstack([im, a])[y.min():y.max() + 1, x.min():x.max() + 1])
 def prepare(person, i, key):
     OUT.mkdir(parents=True, exist_ok=True)
     ph = person.get("photo")
@@ -73,7 +80,7 @@ def prepare(person, i, key):
         p = ROOT / ph
         if not p.exists(): raise SystemExit(f"Photo not found for {person['name']}: {ph}")
         tag = hashlib.md5(p.read_bytes()).hexdigest()[:10] + "-scan3"
-    else: tag = f"stand-in-v3-{i}"
+    else: tag = f"stand-in-v4-{i}"
     meta_p = OUT / f"{key}.json"
     if meta_p.exists() and (m := json.loads(meta_p.read_text()))["tag"] == tag: return m
     warn = []

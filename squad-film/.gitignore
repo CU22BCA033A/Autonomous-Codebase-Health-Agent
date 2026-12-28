@@ -10,3 +10,4 @@ cast/brand/*
 !cast/*/.gitkeep
 __pycache__/
 .venv-blender/
+.venv-tts/

@@ -17,11 +17,12 @@
 4. One moment built to be clipped and shared.
 5. Longer is not a problem when there is a story: the longest film here is also the most watched. RCB's fan base explains part of that.
 
-## How EIGHTEEN uses this
-- One mission in one sentence: get the stone home before midnight.
-- Players are met in the middle of the chase, by name and role only.
+## How JYOTI uses this
+- One mission in one sentence: get the flame home before midnight.
+- Players are met in the middle of a stunt. Name and role ride along and leave.
 - The captain is the last of the sixteen: the star entrance.
 - One owner opens the story, the other is its twist.
+- The supporters get a part, not a cutaway.
 
 ## Sources
 - [Yahoo Sports: Archer and the Royals video](https://sports.yahoo.com/cricket/articles/jofra-archer-appears-snub-psl-120020041.html)

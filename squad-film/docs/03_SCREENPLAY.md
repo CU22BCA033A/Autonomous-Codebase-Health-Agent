@@ -1,333 +1,287 @@
-# EIGHTEEN: shooting script
+# JYOTI: shooting script
 
-Generated from `film.yaml`. Running time 5:00.
+Generated from `film.yaml`. Running time 4:47.
 
 
-## ACT ONE: THE BREAK
+## ACT ONE: LAST YEAR, AND TONIGHT
 
-**1. EXT. THE CITY, NIGHT** (0:00, 12s)
+**1. FLASHBACK. LAST YEAR, THE FINAL NIGHT** (0:00, 7s)
 
-Ten million lights. A voice on every screen. The districts die one by one.
+Gold rain. One cup above a sea of hands. This is what the villain wants to switch off.
 
-> **VESPER (on the phone):** Good evening. At midnight, I turn off your city. Forever.
+> **VEENA (on the phone):** ಕಳೆದ ವರ್ಷ, ಈ ನಗರ ಚಾಂಪಿಯನ್ ಆಯಿತು.
 
-**2. INT. THE OLD HALL** (0:12, 5s)
+**2. LAST YEAR, THE STANDS** (0:07, 4s)
 
-The Seal, the stone heart that has kept the city lit for a thousand years. It cracks, glows, and bursts.
+The people who never sat down.
 
-> **VESPER (on the phone):** I have already broken its heart.
+**3. EXT. THE CITY, TONIGHT** (0:11, 11s)
 
-**3. INT. TOP FLOOR, NO LIGHTS** (0:17, 9s)
+A voice on every screen. The districts die one by one.
 
-Blinds, city glow. Someone has been waiting in the dark for this call.
+> **VESPER (on the phone):** ಶುಭ ಸಂಜೆ, ಚಾಂಪಿಯನ್ಸ್.
 
-> **OWNER1:** Then you should have counted the pieces.
+> **VESPER (on the phone):** ಇಂದು ಮಧ್ಯರಾತ್ರಿ, ನಿಮ್ಮ ಜ್ಯೋತಿ ಆರಿಹೋಗುತ್ತದೆ.
 
-**4. INSERT. THE LAST PIECE** (0:26, 5s)
+**4. INT. THE OLD HALL** (0:22, 5s)
+
+The Seal, the stone heart of the champions, cracks, glows and bursts.
+
+> **VESPER (on the phone):** ಅದರ ಹೃದಯವನ್ನೇ ಒಡೆದುಬಿಟ್ಟೆ.
+
+**5. INT. TOP FLOOR, NO LIGHTS** (0:27, 6s)
+
+He is already moving before the voice has finished.
+
+> **OWNER1:** ಒಂದು ಚೂರು ಇನ್ನೂ ನಮ್ಮ ಬಳಿ ಇದೆ.
+
+**6. INSERT. THE LAST PIECE** (0:33, 5s)
 
 A shard of the Seal, still burning inside.
 
-> **VERA:** One piece survived. It has to be home by midnight.
-
-**5. INT. TOP FLOOR** (0:31, 7s)
-
-The stone changes hands for the first time.
-
-> **VERA:** You have five hours. Go.
+> **VEENA (on the phone):** ಮಧ್ಯರಾತ್ರಿಯೊಳಗೆ ಇದು ಕೋಟೆ ಸೇರಬೇಕು.
 
 
 ## ACT TWO: THE RUN
 
-**6. EXT. ROOFTOPS, STORM** (0:38, 4s)
+**7. EXT. EXPRESSWAY** (0:38, 6s)
 
-A figure with a light in its hands runs the edge of the city.
+The flame is strapped to a motorbike. Full lean, no brakes.
 
-**7. EXT. ROOFTOPS, BEHIND** (0:42, 3s)
+> **VEENA (on the phone):** ಹೊರಡು. ಹಿಂತಿರುಗಿ ನೋಡಬೇಡ.
 
-Three hunters. No light in their hands.
+**8. EXT. EXPRESSWAY** (0:44, 3s)
 
-> **VESPER (on the phone):** Find the light.
+The back wheel, a hand above the wet road.
 
-**8. EXT. ROOFTOPS** (0:45, 7s)
+**9. EXT. OVER THE RIVER** (0:47, 6s)
 
-Over the parapet and into the lightning.
+The bridge is closed. The cable is not.
 
-> **VERA:** They are on the roof behind you.
+> **VEENA (on the phone):** ಸೇತುವೆ ಮುಚ್ಚಿದೆ. ಮೇಲಿಂದ ಹೋಗು.
 
-**9. EXT. ROOFTOPS, THE GAP** (0:52, 3s)
+**10. EXT. OVER THE RIVER** (0:53, 3s)
 
-Too far to jump. Jumps.
+The team name coming straight at us, the flame at his hip.
 
-**10. EXT. ROOFTOPS, THE EDGE** (0:55, 7s)
+**11. EXT. EXPRESSWAY** (0:56, 3s)
 
-A searchlight pins the next pair of hands. One look down. The stone drops.
+Two black cars. No number plates.
 
-> **VERA:** Drop it. Trust me.
+> **VESPER (on the phone):** ಅವರನ್ನು ತಡೆಯಿರಿ.
 
-**11. EXT. NEON ALLEY** (1:02, 4s)
+**12. EXT. EXPRESSWAY** (0:59, 3s)
 
-Caught before it hits the ground. Already running.
+The nose of the car fills the road.
 
-**12. EXT. NEON ALLEY** (1:06, 7s)
+**13. EXT. EXPRESSWAY, THE FOOTBRIDGE** (1:02, 5s)
 
-Pink on one side, blue on the other. No hesitation.
+Sideways, at full speed, under a bridge full of supporters.
 
-> **VERA:** Left. No. Your other left.
+**14. EXT. OLD TOWN, BLACKOUT** (1:07, 9s)
 
-**13. EXT. NEON ALLEY, SECONDS LATER** (1:13, 3s)
+Every lamp in the city is dead. One supporter lifts a phone. Then ten thousand.
 
-The hunters come through the same puddles.
+> **VEENA (on the phone):** ನಗರ ಕತ್ತಲಾಗಿದೆ.
 
-**14. EXT. ALLEY, A DOORWAY** (1:16, 7s)
+> **ARMY (on the phone):** ನಾವಿದ್ದೇವೆ!
 
-Half a face in the dark. The hand-over takes less than a second.
+**15. EXT. OLD TOWN, BLACKOUT** (1:16, 4s)
 
-**15. INT. GARAGE** (1:23, 7s)
+One supporter, one phone, one small light.
 
-Sparks, engine heat, a red car with its bonnet still warm.
+**16. EXT. NEON ALLEY** (1:20, 6s)
 
-> **VERA:** The keys are in it.
+An auto-rickshaw on two wheels, supporters hanging off both sides.
 
-**16. INT. GARAGE** (1:30, 3s)
+> **ARMY (on the phone):** ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿದುಕೋ ಅಣ್ಣ!
 
-Across the bonnet, into the car.
+**17. EXT. EXPRESSWAY, THE ROADBLOCK** (1:26, 5s)
 
-**17. INT. GARAGE** (1:33, 4s)
+Autos slide in from both sides and shut the road. The hunters stop.
 
-Headlights. Full beam.
+> **VESPER (on the phone):** ದಾರಿ ಬಿಡಿ!
 
-> **VERA:** Seat belt.
+> **ARMY (on the phone):** ಇದು ನಮ್ಮ ದಾರಿ!
 
-**18. EXT. EXPRESSWAY** (1:37, 4s)
+**18. EXT. EXPRESSWAY, THE ROADBLOCK** (1:31, 4s)
 
-Two cars, one gap.
+Nobody moves. Nobody is going to move.
 
-**19. EXT. EXPRESSWAY** (1:41, 3s)
+**19. EXT. ROOFTOPS, RAIN** (1:35, 6s)
 
-The gap closes.
+The flame falls between two roofs. The wicketkeeper goes for it, full stretch.
 
-> **VERA:** Faster would be good.
+> **VEENA (on the phone):** ಬೀಳಲು ಬಿಡಬೇಡ!
 
-**20. INSERT. THE COUNTDOWN** (1:44, 3s)
+**20. EXT. THE DOCKS** (1:41, 6s)
+
+He rides a swinging container across the yard. Supporters are waiting below.
+
+**21. EXT. THE RIVER** (1:47, 6s)
+
+A speedboat jumps its own wake across the dark city.
+
+> **VEENA (on the phone):** ಅಲೆಗಳನ್ನು ಸೀಳಿಕೊಂಡು ಹೋಗು!
+
+**22. EXT. THE RIVER** (1:53, 3s)
+
+One hand on the wheel. The supporter behind him has the flag.
+
+**23. INSERT. THE COUNTDOWN** (1:56, 3s)
 
 Two hours.
 
-**21. INT. GRID CONTROL** (1:47, 4s)
+**24. EXT. ROOFTOP, THE DRONES** (1:59, 7s)
 
-Every alarm in the building, at once.
+He lifts his hands. Sixty drones rise and draw a face in the sky for the whole city to see.
 
-> **VERA:** Somebody has to open the railway.
+> **VESPER (on the phone):** ನಾನು ನಿಮ್ಮನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ.
 
-**22. INT. GRID CONTROL** (1:51, 7s)
+> **VEENA (on the phone):** ನೋಡು. ಚೆನ್ನಾಗಿ ನೋಡು.
 
-Calm, in the middle of the noise.
-
-**23. INT. GRID CONTROL** (1:58, 3s)
-
-Gone, down the long aisle.
-
-**24. INT. GRID CONTROL, BACK ROW** (2:01, 8s)
-
-Vesper's cameras scan the face, point by point. Too late. The gates are open.
-
-> **VESPER (on the phone):** I can see you.
-
-> **VERA:** Good. Smile.
-
-**25. EXT. NIGHT TRAIN** (2:09, 4s)
+**25. EXT. NIGHT TRAIN** (2:06, 3s)
 
 The last train out of the city does not stop.
 
-**26. INT. NIGHT TRAIN** (2:13, 7s)
+**26. EXT. NIGHT TRAIN, THE ROOF** (2:09, 6s)
 
-Lamp after lamp sweeps the carriage.
+Walking the roof of the train, into the wind.
 
-> **VERA:** Tickets, please.
+> **VEENA (on the phone):** ಈ ರೈಲು ನಿಲ್ಲುವುದಿಲ್ಲ.
 
-**27. INT. NIGHT TRAIN, THE AISLE** (2:20, 4s)
+**27. EXT. NIGHT TRAIN, THE ROOF** (2:15, 3s)
 
-A hunter, in no hurry at all.
+The shirt, the flame and the flag in the wind.
 
-> **VESPER (on the phone):** There is nowhere left to run.
+**28. EXT. THE BRIDGE** (2:18, 4s)
 
-**28. INT. NIGHT TRAIN, LAST CARRIAGE** (2:24, 7s)
+The bridge ahead of them goes. Stone, fire, dust, and the river closing over all of it.
 
-The end of the line, and nobody is slowing down.
+**29. EXT. ABOVE THE VALLEY** (2:22, 6s)
 
-> **VERA:** It does not stop there. So jump.
+Off the edge, and into the air under a red and gold canopy.
 
-**29. EXT. THE BRIDGE** (2:31, 4s)
-
-The bridge behind them goes. Stone, fire, dust, and the river closing over all of it.
+> **VEENA (on the phone):** ಹಾರು!
 
 
 ## ACT THREE: THE DARK
 
-**30. EXT. FOREST** (2:35, 5s)
+**30. EXT. THE RIVER GORGE** (2:28, 7s)
 
-No road. No signal. One small light between the trees.
+A round river boat between the boulders. Lamps lit along both banks to guide him.
 
-> **VERA:** Eleven minutes. No road. No lights.
+> **VEENA (on the phone):** ರಸ್ತೆ ಇಲ್ಲ. ಬೆಳಕಿಲ್ಲ.
 
-**31. EXT. FOREST** (2:40, 7s)
+> **VEENA (on the phone):** ಆದರೆ ಜನ ಇದ್ದಾರೆ.
 
-Breath in the cold. Listening.
+**31. EXT. THE OUTER WALL** (2:35, 6s)
 
-> **VERA:** Do not breathe.
+Straight up thirteen metres of old stone. The 12th Man Army has the other end of the rope.
 
-**32. EXT. FOREST, FASTER** (2:47, 3s)
+> **ARMY (on the phone):** ಎಳೆಯಿರಿ! ಎಳೆಯಿರಿ!
 
-One light. Two shadows behind it.
+**32. EXT. THE OUTER WALL** (2:41, 3s)
 
-**33. EXT. FOREST, DEEPER** (2:50, 7s)
+Glove, rope, boot, stone.
 
-A torch beam finds a face. Friend.
+**33. EXT. FOREST** (2:44, 4s)
 
-> **VERA:** That one is ours.
+One small light between the trees.
 
-**34. EXT. THE OLD FORT** (2:57, 6s)
+**34. EXT. FOREST, THE FORD** (2:48, 6s)
+
+Headlights, then water everywhere.
+
+> **ARMY (on the phone):** ಬಿಡಬೇಡ! ಹೋಗು!
+
+**35. EXT. THE OLD FORT** (2:54, 6s)
 
 A drone maps it from the dark: points, then a mesh, then thousand-year-old stone.
 
-> **VERA:** There. Under the old fort.
+> **VEENA (on the phone):** ಅಗೋ. ಹಳೆಯ ಕೋಟೆ.
 
-**35. EXT. THE FORT GATE** (3:03, 7s)
+**36. EXT. THE FORT, RAMPARTS** (3:00, 7s)
 
-Torches. The gate is already open.
+He lights the first beacon. The next hill answers, and the next.
 
-**36. EXT. THE FORT** (3:10, 3s)
+> **VEENA (on the phone):** ನಾಡಿಗೆಲ್ಲ ತಿಳಿಯಲಿ.
 
-Through the rubble, toward the gate.
+**37. EXT. THE FORT GATE** (3:07, 7s)
 
-**37. EXT. THE FORT, RAMPARTS** (3:13, 8s)
+A gate nobody has moved in a thousand years. He does not push it alone.
 
-Only an outline. Then the fire catches the face.
+> **VEENA (on the phone):** ಒಬ್ಬರಿಂದ ಆಗುವುದಿಲ್ಲ.
 
-> **VERA:** Last one. Do not drop it now.
+> **ARMY (on the phone):** ಎಲ್ಲರೂ ಸೇರಿ!
 
-**38. INSERT. THE COUNTDOWN** (3:21, 3s)
+**38. INSERT. THE COUNTDOWN** (3:14, 3s)
 
 Nineteen seconds.
 
-**39. INT. THE OLD HALL** (3:24, 4s)
+**39. EXT. THE FORT, THE ROAD OF LIGHT** (3:17, 9s)
 
-The last run. Down the aisle, toward the broken heart.
+The captain is the only one who walks. The whole 12th Man Army opens a road for him.
 
-**40. INT. THE OLD HALL** (3:28, 3s)
+> **VEENA (on the phone):** ನಾಯಕ ಬಂದ.
 
-Between the pillars. Eight seconds.
-
-**41. INT. THE OLD HALL** (3:31, 9s)
-
-The sixteenth pair of hands. The one they all ran for.
-
-**42. BLACK** (3:40, 6s)
+**40. BLACK** (3:26, 6s)
 
 Silence. Just the words.
 
-> **VERA:** Sixteen pairs of hands.
+> **VEENA (on the phone):** ಹದಿನಾರು ಜೋಡಿ ಕೈಗಳು.
 
-> **VERA:** Nobody let it fall.
+> **VEENA (on the phone):** ಒಂದೇ ಜ್ಯೋತಿ.
 
 
 ## ACT FOUR: HOME
 
-**43. INT. THE OLD HALL** (3:46, 6s)
+**41. INT. THE OLD HALL** (3:32, 6s)
 
-The stone goes home. Time runs backwards. Every fragment lifts, turns, and remembers its place.
+The flame goes home. Every fragment lifts, turns, and remembers its place.
 
-> **VERA:** Midnight.
+> **VEENA (on the phone):** ಮಧ್ಯರಾತ್ರಿ.
 
-**44. INT. THE OLD HALL** (3:52, 11s)
+**42. INT. THE OLD HALL** (3:38, 10s)
 
 Slow footsteps. The voice from every screen has a face, and it is smiling.
 
-> **OWNER2:** I never wanted the dark. I wanted to see who would carry the light.
+> **OWNER2:** ಕತ್ತಲು ನನಗೆ ಬೇಕಿರಲಿಲ್ಲ.
 
-**45. EXT. THE CITY, MIDNIGHT** (4:03, 19s)
+> **OWNER2:** ಚಾಂಪಿಯನ್ನರ ಹಸಿವು ಇನ್ನೂ ಇದೆಯೇ ಎಂದು ನೋಡಬೇಕಿತ್ತು.
+
+**43. EXT. THE CITY, MIDNIGHT** (3:48, 19s)
 
 District by district the lights return. Fireworks. Eighteen faces burn across the towers.
 
-> **VERA:** And then, the lights came back.
+> **VEENA (on the phone):** ಬೆಳಕು ಮರಳಿ ಬಂತು.
 
-> **VERA:** And the city learned their names.
+> **VEENA (on the phone):** ನಗರ ಅವರ ಹೆಸರನ್ನು ಕೂಗಿತು.
 
-**46. THE MORNING AFTER: PLAYER ONE** (4:22, 1s)
+**44. EXT. THE FORT, DAWN** (4:07, 10s)
 
-Sunrise. One beat each.
+Everyone who carried it, and everyone who carried them.
 
-**47. THE MORNING AFTER: PLAYER TWO** (4:23, 1s)
+> **ARMY (on the phone):** ಯಾರು ಚಾಂಪಿಯನ್ಸ್?
 
-Sunrise. One beat each.
+> **ARMY (on the phone):** ಟೈಟನ್ಸ್! ಟೈಟನ್ಸ್! ಟೈಟನ್ಸ್!
 
-**48. THE MORNING AFTER: PLAYER THREE** (4:24, 1s)
+**45. EXT. THE FORT, DAWN** (4:17, 4s)
 
-Sunrise. One beat each.
+The flame, held up by all of them.
 
-**49. THE MORNING AFTER: PLAYER FOUR** (4:25, 1s)
+**46. INT. THE DRESSING ROOM** (4:21, 11s)
 
-Sunrise. One beat each.
+One shirt for each of them. At the end of the row, one for the supporter.
 
-**50. THE MORNING AFTER: PLAYER FIVE** (4:26, 1s)
+> **VEENA (on the phone):** ಗೋಡೆಯ ಮೇಲೆ ಹದಿನಾರು ಹೆಸರು.
 
-Sunrise. One beat each.
+> **VEENA (on the phone):** ಕೊನೆಯದು... ನಿಮ್ಮದು.
 
-**51. THE MORNING AFTER: PLAYER SIX** (4:27, 1s)
-
-Sunrise. One beat each.
-
-**52. THE MORNING AFTER: PLAYER SEVEN** (4:28, 1s)
-
-Sunrise. One beat each.
-
-**53. THE MORNING AFTER: PLAYER EIGHT** (4:29, 1s)
-
-Sunrise. One beat each.
-
-**54. THE MORNING AFTER: PLAYER NINE** (4:30, 1s)
-
-Sunrise. One beat each.
-
-**55. THE MORNING AFTER: PLAYER TEN** (4:31, 1s)
-
-Sunrise. One beat each.
-
-**56. THE MORNING AFTER: PLAYER ELEVEN** (4:32, 1s)
-
-Sunrise. One beat each.
-
-**57. THE MORNING AFTER: PLAYER TWELVE** (4:33, 1s)
-
-Sunrise. One beat each.
-
-**58. THE MORNING AFTER: PLAYER THIRTEEN** (4:34, 1s)
-
-Sunrise. One beat each.
-
-**59. THE MORNING AFTER: PLAYER FOURTEEN** (4:35, 1s)
-
-Sunrise. One beat each.
-
-**60. THE MORNING AFTER: PLAYER FIFTEEN** (4:36, 1s)
-
-Sunrise. One beat each.
-
-**61. THE MORNING AFTER: PLAYER SIXTEEN** (4:37, 1s)
-
-Sunrise. One beat each.
-
-**62. INT. THE DRESSING ROOM** (4:38, 10s)
-
-One shirt for each of them. At the end of the row, one with no owner.
-
-> **VERA:** Sixteen names on the wall.
-
-> **VERA:** And one space left.
-
-**63. TITLE** (4:48, 6s)
+**47. TITLE** (4:32, 9s)
 
 Team name. Tagline.
 
-**64. TAG. BLACK** (4:54, 6s)
+**48. TAG. BLACK** (4:41, 6s)
 
 A phone buzzes. This time it is yours.

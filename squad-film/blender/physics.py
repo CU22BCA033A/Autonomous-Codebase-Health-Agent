@@ -1,7 +1,7 @@
 """The Seal: Voronoi fracture + Bullet rigid bodies, and the missing piece on its own.  -> build/seq/{seal,relic}/####.jpg"""
 import sys; from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
-from kit import *; from render_sets import setup; import sets
+from kit import *; from kit import _memo; from render_sets import setup; import sets
 ROOT = Path(__file__).resolve().parent.parent; test = "--test" in sys.argv
 def pieces(sm, hot, n=44):
     r = random.Random(11); base = cyl((0, 0, 0), 1.5, .42, sm, (math.pi/2, 0, 0), n=72, bevel=.04)
@@ -80,9 +80,9 @@ def move(o, a, b, n=97):
         for fc in (ad.action.fcurves if hasattr(ad.action, "fcurves") else ad.action.layers[0].strips[0].channelbags[0].fcurves):
             for k in fc.keyframe_points: k.interpolation = "LINEAR"
 def chase2(): chase("chase2", True)
-def chase(name="chase", front=False):
-    """The world streams past two cars on a wet expressway."""
-    s = reset(); scans("Object", road=("asphalt_02", 3.2), conc=("concrete_wall_006", 3), steel=("green_metal_rust", 1.5, .7)); world((.012, .02, .045), .8); r = random.Random(3); road = mat("road", (.05, .05, .055), (.025, .025, .028), 5, (.06, .4), bump=.35, puddles=True); con = mat("conc", (.24, .23, .22), scale=.9, bump=.4); st = mat("steel", (.3, .3, .32), rough=(.3, .6), metal=.8, bump=.1); wh = mat("line", (.7, .7, .66), rough=(.4, .7), dirt=False)
+def expressway(front=False, speed=190):
+    """A wet elevated road that streams past whatever stands at the origin, travelling +x. Returns (scene, moving parent)."""
+    s = reset(); scans("Object", road=("asphalt_02", 3.2), conc=("concrete_wall_006", 3), steel=("green_metal_rust", 1.5, .7)); hdri("moonless_golf", 40, .55); r = random.Random(3); road = mat("road", (.05, .05, .055), (.025, .025, .028), 5, (.06, .4), bump=.35, puddles=True); con = mat("conc", (.24, .23, .22), scale=.9, bump=.4); st = mat("steel", (.3, .3, .32), rough=(.3, .6), metal=.8, bump=.1); wh = mat("line", (.7, .7, .66), rough=(.4, .7), dirt=False)
     W = link(D.objects.new("W", None)); P = [box((190, 0, -.05), (860, 13, .1), road)]; [P.extend(prop("concrete_road_barrier", (i*3.2+r.uniform(-.1, .1), sd*6.05, 0), r.uniform(-.03, .03), .95)) for i in range(-6, 110) for sd in (-1, 1) if i % 9 < 5]
     for i in range(-3, 44): P.append(box((i*8, -1.9, .004), (3.2, .13, .006), wh)); P.append(box((i*8, 1.9, .004), (3.2, .13, .006), wh))
     for sd in (-1, 1): P.append(box((150, sd*5.7, .012), (420, .16, .012), wh)); P.append(box((150, sd*6.6, .45), (420, .3, .9), con)); [P.append(box((i*4, sd*6.42, .5), (.05, .05, 1), st)) for i in range(-6, 90)]
@@ -90,12 +90,14 @@ def chase(name="chase", front=False):
         x = i*24
         for sd in (-1, 1): P.append(cyl((x, sd*7, 4), .09, 8, st, n=10)); P.append(box((x, sd*6, 8), (.3, 2.2, .1), st)); P.append(box((x, sd*5.2, 7.92), (.36, .9, .05), glow("so%d%d" % (i, sd), (1, .5, .13), 40))); P.append(lamp("SPOT", (x, sd*5.2, 7.85), 2600, (1, .5, .14), .3, (x, sd*4.4, 0), angle=130, blend=.7))
     for i in range(3): P.append(box((40+i*96, 0, 7.4), (.5, 15, 1.3), st)); P.append(box((39.7+i*96, 0, 7.4), (.06, 9, .9), glow("gan%d" % i, (.05, .5, .28), 1.3)))
-    wm = [glow("w1", (1, .7, .38), 3), glow("w2", (.55, .78, 1), 2.4)]
+    fc = [facade("fa", (.2, .17, .14)), facade("fb", (.12, .13, .15), .5, .8, 1.7, 3.3, "concrete_wall_008"), facade("fc", (.24, .19, .13), .28, 1.1, 3.2, 3.0, "painted_plaster_wall")]
     for _ in range(90):
-        x, sd = r.uniform(-20, 380), r.choice([-1, 1]); y = sd*r.uniform(24, 90); h = r.uniform(12, 46); P.append(box((x, y, h/2), (12, 12, h), con))
-        for _ in range(12): P.append(box((x+(6.05 if front else -6.05), y+r.uniform(-5, 5), r.uniform(2, h-1)), (.05, 1.1, .8), r.choice(wm)))
+        x, sd = r.uniform(-20, 380), r.choice([-1, 1]); y = sd*r.uniform(20, 95); h = r.uniform(10, 34)*(1.7 if abs(y) > 55 and r.random() < .4 else 1); w, d_ = r.uniform(10, 19), r.uniform(10, 18); P.append(box((x, y, h/2-3), (w, d_, h+6), r.choice(fc))); P.append(box((x, y, h+.5), (w+.3, d_+.3, 1.0), con)); q = r.uniform(-.25, .25); P.append(box((x+w*q, y-d_*q, h+2.2), (w*.3, d_*.3, 3), con)); r.random() < .5 and P.append(cyl((x-w*q, y+d_*q, h+2), 1.1, 2.4, con, n=16)); r.random() < .3 and (P.append(cyl((x, y, h+6), .06, 8, st, n=6)), P.append(box((x, y, h+10), (.3, .3, .3), _memo("avi2", lambda: glow("avi2", (1, .03, .02), 30)))))
     for p in P: p.parent = W
-    move(W, (0, 0, 0), (-190, 0, 0))
+    move(W, (0, 0, 0), (-speed, 0, 0)); return s, W
+def chase(name="chase", front=False):
+    """The world streams past two cars on a wet expressway."""
+    s, W = expressway(front)
     a = car((0, 0, 0), mat("red", (.32, .014, .01), (.2, .008, .006), 1, (.12, .2), .5, 0, coat=1, dirt=False), math.pi); b = car((0, 0, 0), mat("blk", (.015, .02, .028), rough=(.14, .24), metal=.6, bump=0, coat=1, dirt=False), math.pi)
     for c in (a, b):
         for k in c.children:
@@ -108,10 +110,10 @@ def chase(name="chase", front=False):
     if front:   # the same chase from ahead, headlights filling the lens
         c.animation_data_clear(); c.data.lens = 40
         for f, l, a in ((1, (27, -.6, .5), (8, .3, .9)), (50, (24, -1.6, .6), (10, -.6, .85)), (97, (21, .9, .5), (11, 0, .8))): c.location = l; c.rotation_euler = (Vector(a)-Vector(l)).to_track_quat("-Z", "Y").to_euler(); c.keyframe_insert("location", frame=f); c.keyframe_insert("rotation_euler", frame=f)
-        c.data.dof.focus_distance = 15; world((.02, .034, .075), 1.5)
+        c.data.dof.focus_distance = 15
     frames(name + ("_t" if test else ""), (12, 48, 84) if test else (range(1, 74) if front else range(1, 97)), s)
-def train():
-    """The night train at full speed, tracked through moonlit fractal trees."""
+def trainyard():
+    """The train and the country it runs through. Returns (scene, train parent, land parent)."""
     s = reset(); scans("Object", body=("blue_metal_plate", 2.2, .8), steel=("rusty_metal_02", 1.5, .6), bark=("bark_brown_02", 1.3)); world((.012, .022, .05), .7); r = random.Random(8); bd = mat("body", (.05, .06, .075), (.03, .035, .045), 2, (.2, .45), .6, .12, coat=.3); st = mat("steel", (.26, .26, .28), rough=(.3, .6), metal=.8, bump=.2); warm = glow("winw", (1, .66, .3), 6); soil = mat("soil", (.055, .05, .035), (.025, .028, .016), 1.5, (.7, 1), bump=1)
     ground(150, soil, .5, 200, (0, 20, -1.0), .12); T_ = link(D.objects.new("T", None)); G = link(D.objects.new("G", None)); P, Q = [], []
     for i in range(6):
@@ -128,8 +130,12 @@ def train():
         near = i < 16; o = link(D.objects.new("t", r.choice(seeds).data)); o.location = (-150+i*13.5 if near else r.uniform(-140, 130), -4.9-r.random()*1.2 if near else r.uniform(5, 45), -1.0); k = r.uniform(.7, 1.25); o.scale = (k,)*3; o.rotation_euler = (0, 0, r.uniform(0, 6)); Q.append(o)
     for i in range(14): x = -150+i*21; Q.append(cyl((x, 2.6, 3), .08, 7, st, n=8)); Q.append(box((x, 1.2, 6), (.08, 3, .08), st))
     for p in Q: p.parent = G
-    move(G, (0, 0, 0), (118, 0, 0)); T_.location = (4, 0, 0); T_.keyframe_insert("location", frame=1); T_.location = (-5, 0, 0); T_.keyframe_insert("location", frame=97)
     lamp("SUN", (0, 0, 9), 1.4, (.5, .68, 1), .01, (5, -7, 0)); lamp("AREA", (-40, 50, 22), 26000, (.5, .7, 1), 10, (0, 0, 2)); fog((0, 14, 4), (150, 34, 10), .007, .6)
+    return s, T_, G
+def train():
+    """The night train at full speed, tracked through moonlit fractal trees."""
+    s, T_, G = trainyard()
+    move(G, (0, 0, 0), (118, 0, 0)); T_.location = (4, 0, 0); T_.keyframe_insert("location", frame=1); T_.location = (-5, 0, 0); T_.keyframe_insert("location", frame=97)
     setup(s, 1024, 436, 10); s.cycles.max_bounces = 3; s.render.use_persistent_data = True; blur(s); c = cam((-13, -8.5, .5), (-2, 0, 2.2), 26, 11, 5.6); c.keyframe_insert("location", frame=1); c.keyframe_insert("rotation_euler", frame=1); c.location = (-15, -7.2, 1.7); c.rotation_euler = (Vector((-4, 0, 1.9))-Vector((-15, -7.2, 1.7))).to_track_quat("-Z", "Y").to_euler(); c.keyframe_insert("location", frame=97); c.keyframe_insert("rotation_euler", frame=97)
     frames("train", (10, 50, 88) if test else range(1, 97), s)
 if __name__ == "__main__":

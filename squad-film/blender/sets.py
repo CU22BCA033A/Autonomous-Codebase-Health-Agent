@@ -154,15 +154,14 @@ def hall():
     lamp("SPOT", (0, 8.6, 13), 9000, (.72, .84, 1), .12, (.0, 9.2, 0), "A", 26, .25); lamp("AREA", (0, 21, 2), 260, (.6, .78, 1), 1.6, (0, 8, 1), "A"); fog((0, 9, 3.3), (8.4, 18, 6.8), .045, .3); return [((.2, -1.7, 1.4), (0, 9, 2.0), 28, 2.4), ((-.9, -1.1, .9), (1.4, 8, 2.4), 27, 2.4)]
 def roof():
     scans(conc=("concrete_wall_006", 2.6), deck=("concrete_floor_02", 2.6), steel=("green_metal_rust", 1.6, .8), **{"tank-4.2": ("weathered_brown_planks", 1.6), "tank4.8": ("weathered_brown_planks", 1.6)}); prop("utility_box_01", (3.0, 9.4, 0), -.3, 1.1); prop("utility_box_02", (-1.0, 12.1, 0), 0, 1); prop("Barrel_02", (-2.6, 8.4, 0), 0); prop("wooden_crate_01", (.7, 11.9, 0), .2, 1.3); prop("cardboard_box_01", (6.2, 9, 0), .3, 1.2)
-    world((.03, .05, .105), .9); r = W(); co = mat("conc", (.3, .28, .26), scale=1.2, bump=.5); st = mat("steel", (.35, .35, .37), (.22, .12, .07), 3, (.35, .7), .8, .2, wear=(.6, .58, .55)); ground(16, mat("deck", (.12, .115, .11), scale=1.5, rough=(.08, .6), bump=.4, puddles=True), .008, at=(0, 5, 0))
+    hdri("moonless_golf", 210, .5); r = W(); co = mat("conc", (.3, .28, .26), scale=1.2, bump=.5); st = mat("steel", (.35, .35, .37), (.22, .12, .07), 3, (.35, .7), .8, .2, wear=(.6, .58, .55)); ground(16, mat("deck", (.12, .115, .11), scale=1.5, rough=(.08, .6), bump=.4, puddles=True), .008, at=(0, 5, 0))
     box((0, 12.6, .5), (16, .35, 1), co, bevel=.03); [box((s*7.8, 5, .5), (.35, 16, 1), co, bevel=.03) for s in (-1, 1)]
     for x, y, s in ((-4.2, 9.5, 1), (4.8, 7.2, .8)): cyl((x, y, 2.3*s+.7), 1.15*s, 2.4*s, mat("tank%s" % x, (.12, .085, .06), (.06, .045, .035), 9, bump=.4)); cyl((x, y, 3.8*s+.75), 1.28*s, .7*s, st, r2=.05); [box((x+a*.75*s, y+b*.75*s, (1.1*s+.7)/2), (.09, .09, 1.1*s+.75), st) for a in (-1, 1) for b in (-1, 1)]
     for x, y in ((-1.8, 10.6), (2.2, 11), (5.9, 10.8)): box((x, y, .55), (1.3, .9, 1), st, bevel=.03); cyl((x, y, 1.08), .34, .06, CH())
     for x, h in ((-2.9, 6.5), (.9, 4.6), (3.3, 7.4)): cyl((x, 11.9, h/2), .03, h, st, n=8); [box((x, 11.9, h-.3-k*.45), (.9-.15*k, .02, .02), st) for k in range(4)]
-    bd = mat("bld", (.035, .037, .045), scale=.4, rough=(.5, .8), bump=0, dirt=False); wn = [glow("ca", (1, .68, .35), 1.6), glow("cb", (.6, .8, 1), 1.3)]
+    fc = [facade("fa", (.2, .17, .14)), facade("fb", (.12, .13, .15), .5, .8, 1.7, 3.3, "concrete_wall_008"), facade("fc", (.24, .19, .13), .28, 1.1, 3.2, 3.0, "painted_plaster_wall")]
     for i in range(120): 
-        x, y = r.uniform(-110, 110), r.uniform(38, 170); h = r.uniform(4, 26)*(1.5 if r.random() < .15 else 1); w = r.uniform(6, 12); box((x, y, h/2-16), (w, w, h+18), bd)
-        for _ in range(16): box((x+r.uniform(-.45, .45)*w, y-w/2-.03, r.uniform(-8, h-8)), (.9, .05, .7), r.choice(wn), g="A")
+        x, y = r.uniform(-110, 110), r.uniform(38, 170); h = r.uniform(4, 26)*(1.5 if r.random() < .15 else 1); w = r.uniform(9, 18); box((x, y, h/2-18), (w, w*r.uniform(.7, 1.2), h+18), r.choice(fc)); box((x+w*.2, y, h-8), (w*.3, w*.3, 2.6), co); r.random() < .5 and cyl((x-w*.25, y, h-8), 1.1, 2.4, co, n=16)
     lamp("AREA", (-4, 11.5, 6), 260, (1, .6, .28), 1.2, (0, 7, 0), "A"); lamp("AREA", (9, 14, 7), 420, (.4, .6, 1), 3, (0, 6, 0), "A"); lamp("SUN", (0, 0, 9), 5.5, (.62, .76, 1), .01, (4, -5, 0), "B"); lamp("AREA", (-16, 32, 20), 60000, (.6, .75, 1), 5, (0, 5, 1), "B"); return [((.2, -1.7, 1.4), (0, 9, 2.0), 28, 2.4), ((-1.4, -1.2, 1.0), (1.8, 9, 2.6), 26, 2.4)]
 def city():
     """The city across the water. Modular towers, thousands of emissive windows, everything doubled in the river."""

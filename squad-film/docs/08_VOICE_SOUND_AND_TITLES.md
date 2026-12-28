@@ -1,26 +1,27 @@
 # Voice, sound, music and titles
 
-## Voices
+## Voices, in Kannada
 Every voice in the preview is a **temporary computer voice**. Real voices are never cloned.
 
 | Part | Casting note |
 |---|---|
-| Vera, mission control, in every runner's ear | A woman, dry and quick, enjoying this slightly too much |
+| Veena, the 12th Man Army's radio voice | A woman, quick and warm, thrilled to be needed |
 | Vesper | The same person as Owner Two, heard through a phone line |
-| Owner One | **The real owner should record this line.** |
-| Owner Two | **The real owner should record this line.** |
+| The supporters | Record real fans shouting the lines together |
+| Owner One and Owner Two | **The real owners should record these lines** |
 
-Record on a phone, 20 cm from the mouth, in a room with curtains or inside a parked car. Three takes: normal, quieter, almost whispered. The third is usually the one.
+**The Kannada needs a native reader** before release: wording, spelling and how the computer voice pronounces it.
+Record on a phone, 20 cm from the mouth, in a room with curtains or inside a parked car. Three takes: normal, quieter, almost whispered.
 
 ## Music and effects
-- **The run:** one driving beat from the first rooftop to the bridge. Each hand-over lands on a held breath, a hit and a small bell: the sound of the stone.
-- **The dark:** the drums drop out. Heartbeat, wind, fire.
+- **The run:** dollu and tamate style folk drums over a driving pulse. Original, played by the software.
+- **Every vehicle has its own engine**; the river, train, rope, gate, rain and fire are all built sounds.
+- **The crowd** is a character: silent in the blackout, then one voice, then thousands.
 - **The Seal:** stone breaking in act one, the same sound backwards in act four.
-- **The morning after:** the first major chords in the film.
 
-Score and effects are original and made by the software, so there is no licence to buy. If the franchise has an anthem you own, it belongs in the finale.
+There is no licence to buy. If the franchise owns an anthem, it belongs in the finale.
 
 ## Titles
-- Names: Anton. Story cards: Cinzel. Roles and subtitles: Barlow Condensed. All free for commercial use.
-- Subtitle colours: white for Vera, red for Vesper, gold for the owners.
+- Names: Anek Kannada, or Anton when written in English. Both are free for commercial use.
+- A name is on screen for about two and a half seconds and moves with the player.
 - Add a closing card if any voices stay synthetic: "Some voices in this film are computer-generated."

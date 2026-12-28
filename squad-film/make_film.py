@@ -50,6 +50,7 @@ def main():
     for i, (k, p) in enumerate(people):
         p["img"] = casting.prepare(p, i, f"{k}{i:02d}")
         for w in p["img"]["warn"]: print(f"  ! {p['name']}: {w}")
+    if cfg["team"].get("jersey_front") and (ROOT / cfg["team"]["jersey_front"]).exists(): casting.shirt(ROOT / cfg["team"]["jersey_front"])
     V = cfg["voices"]; heroes = [p for p in cfg["players"] if p.get("tier") == "hero"]; squad = [p for p in cfg["players"] if p.get("tier") != "hero"]
     # crew / relay scenes expand to one scene per member, using that member's own line or verb
     script = []
@@ -57,7 +58,7 @@ def main():
         if q["type"] == "montage":   # one beat each, a different look for every face
             for i, p in enumerate(cfg["players"]): lk = q["looks"][i % len(q["looks"])]; script.append(dict({k: v for k, v in q.items() if k not in ("looks", "lines", "act") or (i == 0 and k != "looks")}, **lk, type="shot", person=p, credit=False, min=q.get("each", 1), slug=f"{q['slug']}: {p['name']}"))
             continue
-        if q["type"] == "shot" and "who" in q: q = dict(q, person=cfg["owners"][int(q["who"][1:]) - 1] if q["who"][0] == "o" else cfg["players"][int(q["who"][1:]) - 1])
+        if q["type"] in ("shot", "seq") and "who" in q: q = dict(q, person=cfg["owners"][int(q["who"][1:]) - 1] if q["who"][0] == "o" else cfg["players"][int(q["who"][1:]) - 1])
         if q["type"] not in ("crew", "relay"): script.append(q); continue
         crew = [(i, p) for i, p in enumerate(cfg["players"]) if p.get("crew") == q["crew"]]
         if not crew: raise SystemExit(f"{q['slug']}: no players in crew {q['crew']}")
@@ -69,6 +70,7 @@ def main():
     for i, p in enumerate(cfg["players"] + cfg.get("owners", [])):
         c = cfg.get("crews", {}).get(p.get("crew"))
         if c: p.update(color=c["color"], world=c["world"], role=p.get("role") or p["skill"])
+    sound.prepare_kn([dict(who=l[0], say=l[1]) if isinstance(l, list) else dict(who=cfg.get("narrator", "meera"), say=l) if isinstance(l, str) else l for q in script for l in q.get("lines", []) if l], V)   # Kannada voices, all in one go
     beats = []   # one per script scene, before timing is fixed
     for q in script:
         at, caps, takes = q.get("lead", .4 if q["type"] in ("shot", "seq") else .8), [], []
@@ -86,6 +88,9 @@ def main():
         if ty == "owner": need += 3
         if ty == "squad_run": dur = max(q["each"] * len(squad), math.ceil(need))
         else: dur = max(q.get("min", 8), math.ceil(need))
+        if ty == "seq":   # rendered motion always fills its shot: slowed a little when the line needs longer, never frozen
+            n = (q["to"] - q["from"]) / FPS; q["speed"] = round(max(0.05, q.get("speed", 1) if n / q.get("speed", 1) >= dur else n / dur), 4)
+            if q["speed"] < .97 and (B / "seq" / q["name"] / "x2").exists(): q["smooth"] = 2
         beats.append([q, dur, caps, takes])
     # land on the target: quiet shots breathe first, one second at a time so cuts stay on the beat
     want = cfg.get("target_seconds"); have = sum(b[1] for b in beats)
@@ -95,14 +100,14 @@ def main():
     scenes, vo, t = [], [], 0.0
     for q, dur, caps, takes in beats:
         vo += [(x, t + c[0]) for x, c in zip(takes, caps)]
-        base = {k: q[k] for k in ("act", "slug", "action", "shot", "move", "text", "place", "sub", "mode", "from", "chase", "last", "punch", "word", "fireworks", "set", "cam", "light", "x", "y", "face", "enter", "exit", "at", "credit", "stone", "rain", "leaves", "sparks", "embers", "run", "scan", "facescan", "strikes", "shake", "hit", "bright", "fog", "flip", "ray", "rayk", "hot", "fadein", "fadeout", "focus", "name", "to", "speed", "reverse", "zoom", "gain", "whip", "day", "real") if k in q}
+        base = {k: q[k] for k in ("act", "slug", "action", "shot", "move", "text", "place", "sub", "mode", "from", "chase", "last", "punch", "word", "fireworks", "set", "cam", "light", "x", "y", "face", "enter", "exit", "at", "credit", "stone", "rain", "leaves", "sparks", "embers", "run", "scan", "facescan", "strikes", "shake", "hit", "bright", "fog", "flip", "ray", "rayk", "hot", "fadein", "fadeout", "focus", "name", "to", "speed", "reverse", "zoom", "gain", "whip", "day", "real", "tag", "faces", "slot", "nomask", "lum", "label", "sublabel", "label_at", "smooth", "flash", "crowd") if k in q}
         if q["type"] == "squad_run":   # whole-second cuts, spread evenly
             marks = [round(i * dur / len(squad)) for i in range(len(squad) + 1)]
             for i, p in enumerate(squad): scenes.append(dict(base, type="squad", start=t + marks[i], dur=float(marks[i+1] - marks[i]), person=p, idx=i, caps=caps if i == 0 else []))
         else:
             s = dict(base, type=q["type"], start=t, dur=float(dur), caps=caps)
             if q["type"] in ("hero", "owner"): s.update(person=q.get("person") or (heroes if q["type"] == "hero" else cfg["owners"])[q["who"]], idx=q.get("idx", q.get("who")), cut=dur - (3. if "person" in q else 4.))
-            if q["type"] == "shot" and q.get("person"): s.update(person=q["person"])
+            if q["type"] in ("shot", "seq") and q.get("person"): s.update(person=q["person"])
             if q["type"] == "squad": s.update(person=q["person"], idx=q["idx"])
             scenes.append(s)
         t += dur
