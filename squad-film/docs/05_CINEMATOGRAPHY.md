@@ -19,7 +19,7 @@
 | 11 Coracle | Floating lamps, planar reflection | Drifting |
 | 12 The wall | Torchlight raking stone | Climbing, then straight down |
 | 13 Jeep | Its own headlights through spray | Low on the far bank |
-| 14 Beacon | Fire | Handheld |
+| 14 Ramparts | Searchlights | Handheld |
 | 15 The gate | A blade of light that widens | Locked low |
 | 16 Captain | A corridor of phones | Walking backwards before him |
 | Owners | Venetian blinds; firelight | Travelling with them |
@@ -40,13 +40,12 @@
 | Procedural textures and noise | Building fronts (storeys, lit rooms, curtains, rain streaks), terrain, water |
 | Boolean cutting, modular modelling | The fort gate's arch, wheel arches, building kits |
 | Weathering, stone wear | Fort walls, containers, stained facades |
-| Voxel remeshing | The Seal, worn blocks |
+| Voxel remeshing | Worn blocks |
 | Planar reflection | Skyline and fireworks in the river |
 | Volumetric light, dust simulation | Tyre smoke, gate, docks, fog, headlights |
-| Emissive light and bloom | The flame, phones, neon |
+| Emissive light and bloom | Phones, neon, searchlights |
 | Particles | Rain, river spray, sparks, confetti, embers |
-| Fracture, rigid-body physics | The Seal, the falling bridge |
-| Reverse physics | The Seal rebuilding |
+| Fracture, rigid-body physics | The falling bridge |
 | Point cloud, meshing | The drone scan of the fort |
 | Flow map | Drifting fog |
 | Rigging | Every person: 15 joints, hands that hold what they hold |

@@ -92,7 +92,7 @@ def forest():
 def fort():
     s = reset(); sets.fort(); N = 145; c = cam((9, -6, 9), (0, 7, 2), 24, 14, 11); path(c, [(1, (10.5, -7.5, 9.5), (0, 7.5, 2.2)), (72, (3.5, -9.5, 5.2), (0, 7.5, 2.4)), (N, (-1.2, -4.6, 1.9), (0, 7.8, 2.3))]); W_, H_ = (640, 272) if test else (1024, 436); d = ROOT/"build/seq"/("fort" + ("_t" if test else "")); d.mkdir(parents=True, exist_ok=True)
     for o in s.objects:
-        if "flame" in o.keys(): o.scale = (.8, .8, 1.25)
+        if "flame" in o.keys(): o.hide_render = True; box(tuple(o.location+Vector((0, 0, .1))), (.3, .3, .16), glow("fld%.1f" % o.location.x, (1, .8, .55), 22), bevel=.02)   # floodlights, no open fire
     dg = bpy.context.evaluated_depsgraph_get(); r = np.random.default_rng(3); P, Nn, E0, E1, En = [], [], [], [], []
     for o in list(s.objects):   # the scan: real surface points and real edges of the real model
         if o.type not in ("MESH", "CURVE") or "fog" in o.keys(): continue

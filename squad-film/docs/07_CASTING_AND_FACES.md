@@ -15,7 +15,7 @@ Direct with a thought, not an expression.
 | 5, 12 (the catch, the wall) | "Do not breathe." | Focus |
 | 4, 15 (with the crowd) | "Listen to them." | Joy |
 | 8, 9, 11 (alone) | "Every alarm is ringing. You are calm." | Stillness |
-| 14 (the beacon) | "Now everyone can see you." | Hope |
+| 14 (the ramparts) | "Now everyone can see you." | Hope |
 | 16, captain | "They all did this so you could finish it." | Weight |
 | Owner One | "They missed a piece. You did not." | Patience |
 | Owner Two | "They passed the test." | Warmth |

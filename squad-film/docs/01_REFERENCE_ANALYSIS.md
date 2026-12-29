@@ -17,8 +17,8 @@
 4. One moment built to be clipped and shared.
 5. Longer is not a problem when there is a story: the longest film here is also the most watched. RCB's fan base explains part of that.
 
-## How JYOTI uses this
-- One mission in one sentence: get the flame home before midnight.
+## How MATTOMME uses this
+- One mission in one sentence: get the cup home before midnight.
 - Players are met in the middle of a stunt. Name and role ride along and leave.
 - The captain is the last of the sixteen: the star entrance.
 - One owner opens the story, the other is its twist.
@@ -33,4 +33,4 @@
 - [RR: squad film](https://www.youtube.com/watch?v=HCFTLhxLhfo), [KKR: The Heist Film](https://www.youtube.com/watch?v=Plvunbe6RqA), [LSG: Super Giants Assemble](https://www.youtube.com/watch?v=3SkiQ5ImSXY), [Punjab Kings](https://www.youtube.com/watch?v=uMGV2qUitZg)
 
 ## Launch idea borrowed from RCB
-Two teasers before the film: (1) the city going dark under Vesper's voice; (2) the Seal shattering, cut before the surviving piece is seen.
+Two teasers before the film: (1) the city going dark under Vesper's voice; (2) the two pedestals, cut before the second light comes on.

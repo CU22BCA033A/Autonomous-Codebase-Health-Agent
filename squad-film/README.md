@@ -1,4 +1,4 @@
-# Takshashila Titans squad film: JYOTI (ಜ್ಯೋತಿ, "The Flame")
+# Takshashila Titans squad film: MATTOMME (ಮತ್ತೊಮ್ಮೆ, "Once More")
 
 Turns `film.yaml`, the team jersey and real photos into a finished Kannada action film: picture, voices, score, titles. Free tools only, nothing leaves the machine.
 

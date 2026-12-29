@@ -156,7 +156,7 @@ def score(plan, vo, out):
                 for z in s.get("sparks") or []: add(filt(noise(.7), 3000, "high")*np.exp(-T(.7)*6), t0+z.get("t", 0), .5, .4)
             if s.get("rain"): add(filt(noise(d+.3), [900, 7500], "band")*env(d+.3, .15, .15), t0, .11); add(filt(noise(d+.3), 300)*env(d+.3, .15, .15), t0, .35)
             for z in (s.get("strikes") or ([.9, 2.9] if s.get("light") == "lightning" else [])): add(filt(noise(3), 170)*np.exp(-T(3)*1.5), t0+z+.12, 2.4); add(filt(noise(.5), 1500, "high")*np.exp(-T(.5)*14), t0+z+.08, .5)
-            if st in ("fort", "hall") and not dawn:
+            if s.get("embers") and not dawn:
                 c = np.zeros(int((d+.2)*SR)); ix = rng.integers(0, len(c)-600, int(d*26)); c[ix] = rng.uniform(.3, 1, len(ix)); add(filt(np.convolve(c, np.exp(-np.arange(500)/60.), "same")*noise(d+.2), [500, 6000], "band"), t0, .5); add(filt(noise(d+.2), 220)*env(d+.2, .2, .2), t0, .25)
             if st == "forest" and not dawn: add(filt(noise(d+.4), [220, 900], "band")*env(d+.4, .4, .4)*(1+.4*np.sin(T(d+.4)*1.7)), t0, .2)
             if st == "server" and not dawn: tt = T(d); add(np.sign(np.sin(2*np.pi*np.where((tt*1.655) % 1 < .5, 620, 466)*tt))*.05*env(d, .05, .1), t0, .55 if s.get("light") == "red" else .15)
@@ -170,6 +170,8 @@ def score(plan, vo, out):
                 h_ = s.get("hit", .4); add(boom(4), t0+h_, 1.9); add(filt(noise(4), [60, 1800], "band")*np.exp(-T(4)*1.1), t0+h_, 1.2); add(braam(36.7, 3), t0+h_, .5)
                 for k in range(34): add(filt(noise(.4), rng.uniform(150, 800))*np.exp(-T(.4)*14), t0+h_+.5+rng.random()*2.4, rng.uniform(.4, 1), rng.uniform(-.8, .8))
                 for k in range(9): add(filt(noise(1.1), [300, 2600], "band")*env(1.1, .05, .9), t0+1.5+k*.22, .35, rng.uniform(-.7, .7))   # stone hitting water
+            if st == "a_twice":   # a heavy switch, then the light: the second place is waiting
+                h_ = s.get("hit", 3.7); add(riser(h_-.3), t0+.3, .3); add(filt(noise(.12), [300, 5000], "band")*np.exp(-T(.12)*60), t0+h_, 1.4); add(boom(4), t0+h_, 1.5); add(braam(36.7, 4), t0+h_, .55); add(pad([73.4, 110, 146.8, 220], d-h_+1.5, .1, 1.4, 2200), t0+h_, 1.3)
             if st == "seal":
                 h_ = s.get("hit", .6); shards = [(rng.uniform(0, 2.4)**1.0, rng.uniform(.2, .8)) for _ in range(46)]
                 rock = lambda: filt(noise(.35), rng.uniform(300, 1400))*np.exp(-T(.35)*22)
