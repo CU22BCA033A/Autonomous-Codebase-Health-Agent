@@ -74,3 +74,18 @@ export interface ScanRun {
   /** Non-fatal problems surfaced to the UI (e.g. rate-limit, partial scan). */
   warnings: string[];
 }
+
+/**
+ * One line of the NDJSON stream the API route emits as the scan
+ * progresses, so the UI can show real phase/finding progress instead of a
+ * fake timer — a scan can take up to five minutes, and staring at a
+ * spinner for that long with no real signal is worse than useless.
+ */
+export type ScanEvent =
+  | { type: "repo"; repo: string }
+  | { type: "phase"; phase: "fetching" | "dependency-audit" | "code-scan" | "triage" | "fixer"; message: string }
+  | { type: "case"; case: Case }
+  | { type: "fixplan"; fixPlan: FixPlan }
+  | { type: "warning"; message: string }
+  | { type: "done"; finishedAt: string }
+  | { type: "error"; message: string };

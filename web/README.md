@@ -18,6 +18,21 @@ Claude Agent SDK gives for free. One deliberate change from the CLI: the
 Dependency Auditor here is plain deterministic code, not an LLM call at all
 — see the table below.
 
+## Features
+
+- **Live progress, not a fake timer.** The scan endpoint streams NDJSON
+  (`lib/types.ts`'s `ScanEvent`) as it goes — phase changes, each case the
+  moment it's triaged, each warning — instead of one big JSON blob at the
+  end. A scan can take up to five minutes; staring at a spinner that whole
+  time with no real signal was worse than useless.
+- **Quick-pick example repos** — chips below the input for one-click
+  testing without needing to remember or type a repo name.
+- **Export** — once a scan finishes, download the report as Markdown or
+  JSON, generated client-side from the same data the page is already
+  rendering (no extra request, no server-side persistence).
+- **Collapsible reasoning** per case (native `<details>`, no extra JS) so a
+  run with many findings stays scannable.
+
 ## What's different from the CLI version
 
 | | CLI (`../src`) | This app (`web/`) |
