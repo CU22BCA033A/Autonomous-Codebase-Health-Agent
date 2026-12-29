@@ -17,7 +17,7 @@ const SET = { // exposure of the base light (a) and the animated light (b), wet 
 const N3 = [1, .95, .88], C3 = [.6, .78, 1], W3 = [1, .62, .3];
 const m3 = (c, k) => c.map(v => v * k), flick = (t, s = 1) => .82 + .12 * Math.sin(t * 11 * s) + .1 * Math.sin(t * 23.7 * s + 1) + .06 * Math.sin(t * 5.1);
 const LIGHT = {
-  venetian:   () => ({ L: [[[-.7, .5, .7], m3([1, .84, .62], 2.4), .15, .4]], amb: m3(C3, .05), rim: [C3, .9, 1, .3], gobo: 1 }),
+  venetian:   () => ({ L: [[[-.7, .5, .7], m3([1, .84, .62], 1.5), .15, .4]], amb: m3([1, .88, .74], .8), rim: [C3, .9, 1, .3], gobo: 1 }),
   practicals: t => ({ L: [[[.9, -.1, .45], m3(W3, 1.9 * (.96 + .04 * Math.sin(t * 9))), .3, .5]], amb: m3(C3, .05), rim: [W3, .8, 1, 0] }),
   lowkey:     () => ({ L: [[[-.85, .35, .35], m3(N3, 1.7), .05, .8]], amb: m3(C3, .025), rim: [C3, .7, 1, .4], a: .7 }),
   lightning:  (t, z) => ({ L: [[[.6, .7, .35], m3([.75, .86, 1], .45 + 3 * z), .05, .8]], amb: m3(C3, .09), rim: [C3, .7 + 2 * z, -1, .5], b: z }),
@@ -36,7 +36,7 @@ const LIGHT = {
   silhouette: (t, z, s) => { const k = Math.min(1, Math.max(0, (s - .1) / .8)); return { L: [[[-.6, .35, .6], m3([1, .6, .28], 1.7 * k), .2, .6]], amb: m3(C3, .012 + .02 * k), rim: [[.75, .88, 1], 3.4, 1, .5], a: 1.3, b: .3 + .7 * k }; },
   candle:     t => ({ L: [[[.35, -.35, .8], m3([1, .5, .16], 1.9 * flick(t, .7)), .35, .4]], amb: [.03, .018, .01], rim: [[.6, .78, 1], .9, -1, .6], b: flick(t, .7) }),
   under:      t => ({ L: [[[.05, -.95, .45], m3([1, .5, .14], 3 * flick(t, .5)), .12, .5]], amb: m3(C3, .035), rim: [[.7, .84, 1], 1.8, 1, .7], b: flick(t) }),
-  rembrandt:  () => ({ L: [[[-.62, .62, .5], m3([1, .82, .62], 2.3), .06, 1]], amb: m3(C3, .06), rim: [N3, 1.1, 1, .5] }),
+  rembrandt:  () => ({ L: [[[-.62, .62, .5], m3([1, .82, .62], 2.3), .06, 1]], amb: m3([1, .88, .76], .42), rim: [N3, 1.1, 1, .5] }),
   // daylight looks, for the morning after
   golden:     () => ({ L: [[[.8, .28, .45], m3([1, .66, .32], 2.2), .3, .4]], amb: [.17, .15, .17], rim: [[1, .72, .35], 2.4, 1, .3], a: 2.2, b: 1.2, tint: [1.15, .92, .7] }),
   overcast:   () => ({ L: [[[0, .8, .7], m3([.92, .97, 1], .95), .7, .2]], amb: [.22, .235, .25], rim: [[.9, .95, 1], .5, 1, .8], a: 2.1, b: 1, tint: [.9, 1, 1.1] }),
@@ -160,7 +160,7 @@ gl_FragColor=vec4(c,1.);}`, { A: S.A, B: S.B, fogc: new T.Vector3(...X.fog), tin
       if (s.credit !== false) { // name and role, on the image, while the story keeps moving
         const x0 = side > 0 ? 170 : 1750, al = side > 0 ? 'left' : 'right', c = t - (s.credit || ti + .15), i = out(c / .45), ou = 1 - ss(s.dur - .3, s.dur - .05, t), y = 800, dx = (1 - i) * -36 * side - c * 3 * side;
         g.save(); g.globalAlpha = clamp(c / .2) * ou; g.fillStyle = P.accent; g.fillRect(side > 0 ? x0 + dx : x0 + dx - 92 * i, y - 96, 92 * i, 5); g.restore();
-        text(p.name, x0 + dx, y, 88, { font: 'Anton', al, a: clamp(c / .18) * ou, sp: 2, max: 860 }); text(p.role, x0 + dx, y + 50, 34, { col: '#eef1f4', al, a: clamp((c - .22) / .25) * ou, sp: 7, max: 860 });
+        text(p.name, x0 + dx, y, 88, { font: 'Anton', al, a: clamp(c / .18) * ou, sp: 2, max: 860 }); g.save(); g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 18; text(p.role, x0 + dx, y + 62, 50, { col: '#ffe3ae', al, a: clamp((c - .22) / .25) * ou, sp: 1, max: 860 }); g.restore();
       }
     }
     if (o.rain) o.rain.material.uniforms.t.value = t, o.rain.material.uniforms.o.value = .35 + z * .8; if (o.leaf) o.leaf.tick(t + 3); o.sparks.forEach(([b, q]) => b.material.uniforms.q.value = t - (q.t || 0)); o.dust.material.uniforms.t.value = t * (s.embers ? 3 : 1);
@@ -173,7 +173,7 @@ gl_FragColor=vec4(c,1.);}`, { A: S.A, B: S.B, fogc: new T.Vector3(...X.fog), tin
   const SQ = (() => { const sc = new T.Scene(), c = new T.PerspectiveCamera(30, 16 / 9, .1, 10), m = mat(VS2, `uniform sampler2D a,p0,p1,m0,m1;uniform float z,k,t;uniform vec2 o;uniform mat3 h0,h1;uniform vec4 s0,s1;
 // a display inside the shot: the picture is laid onto the tracked surface, behind whatever passes in front of it. s = brightness, LED rows, style, focus
 vec3 disp(vec3 c,vec2 q,mat3 H,sampler2D p,sampler2D m,vec4 s){vec3 w=H*vec3(q,1.);if(w.z<=0.||s.x<=0.)return c;vec2 v=w.xy/w.z;if(v.x<0.||v.y<0.||v.x>1.||v.y>1.)return c;float e=smoothstep(0.,.006,min(min(v.x,1.-v.x),min(v.y,1.-v.y)));float a=smoothstep(.25,.75,texture2D(m,v).r)*e;vec3 g=vec3(0.);for(int i=0;i<5;i++){vec2 d=vec2(float(i-2))*s.w*.004;g+=texture2D(p,v+d).rgb;}g/=5.;
-if(s.z>1.5){vec2 f=fract(v*vec2(84.,84.*s.y))-.5;float l=dot(g,vec3(.3,.59,.11));g=mix(vec3(.25,.75,1.),g*1.6,.55)*(.15+l*2.2)*smoothstep(.42,.12,length(f));return c+g*a*s.x*1.5;}
+if(s.z>1.5){vec2 n=vec2(130.,130.*s.y),f=fract(v*n)-.5;vec3 q=texture2D(p,(floor(v*n)+.5)/n).rgb;return mix(c,c*.25+(q*q*1.55+q*.1)*smoothstep(.62,.2,length(f))*s.x,a);}
 if(s.z>.5){return mix(c,g*(.16+dot(c,vec3(.33))*3.2)*s.x+c*.25,a);}
 float r=.86+.14*step(.35,fract(v.y*s.y));return mix(c,c*.5+g*r*s.x,a);}
 void main(){vec2 q=(u-.5)*vec2(1.,${ASP})/z+.5+o;vec3 c=texture2D(a,q).rgb;vec2 y=vec2(q.x,1.-q.y);c=disp(c,y,h0,p0,m0,s0);c=disp(c,y,h1,p1,m1,s1);float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,1.28);c=pow(max(c,0.),vec3(1.1));gl_FragColor=vec4(c*k,1.);}`, { a: null, z: 1, k: 1, t: 0, o: new T.Vector2(), h0: new T.Matrix3(), h1: new T.Matrix3(), p0: blank, p1: blank, m0: blank, m1: blank, s0: new T.Vector4(), s1: new T.Vector4() }, { transparent: false, depthTest: false }), q = new T.Mesh(new T.PlaneGeometry(2, 2), m); q.frustumCulled = false; sc.add(q); return { sc, c, m }; })();
