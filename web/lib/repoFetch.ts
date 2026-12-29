@@ -2,9 +2,16 @@ import { randomUUID } from "node:crypto";
 import { mkdir, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
-import { Readable, Transform } from "node:stream";
-import { pipeline } from "node:stream/promises";
-import * as tar from "tar";
+// tar's package.json routes the bare "tar" import to a minified bundle
+// (index.min.js) by design. That bundle has a real defect — it contains a
+// template literal with an invalid octal escape — which Node itself
+// tolerates but Next.js's stricter build-time parser rejects outright
+// ("Octal escape sequences are not allowed in template strings"), failing
+// the build during "Collecting page data" with no indication tar is the
+// cause. tar/raw resolves to the equivalent unminified Node entry point
+// (with sensible fs/cwd/platform defaults already wired up, unlike the
+// lower-level tar/core/raw, which demands a hand-rolled fs abstraction).
+import { extract } from "tar/raw";
 
 /**
  * Fetches a public GitHub repo as a tarball (codeload.github.com) and
@@ -57,20 +64,12 @@ export async function fetchRepo(owner: string, repo: string, ref?: string): Prom
   const extractDir = path.join(os.tmpdir(), `docket-${randomUUID()}`);
   await mkdir(extractDir, { recursive: true });
 
-  let bytesSeen = 0;
-  const sizeGuard = new Transform({
-    transform(chunk, _enc, callback) {
-      bytesSeen += chunk.length;
-      if (bytesSeen > MAX_TARBALL_BYTES) {
-        callback(new Error(`Repo tarball exceeds the ${MAX_TARBALL_BYTES / (1024 * 1024)}MB limit for this free demo`));
-        return;
-      }
-      callback(null, chunk);
-    },
-  });
-
   try {
-    await pipeline(Readable.fromWeb(res.body as never), sizeGuard, tar.extract({ cwd: extractDir, strip: 1 }));
+    // tar@8's extract() takes its input as a Web ReadableStream directly
+    // (fetch()'s res.body already is one) rather than a Node stream piped
+    // through — simpler than the old Node-stream pipeline, and the size
+    // guard is now a Web TransformStream for the same reason.
+    await extract({ input: sizeLimited(res.body), cwd: extractDir, strip: 1 });
   } catch (err) {
     await rm(extractDir, { recursive: true, force: true });
     throw err;
@@ -81,6 +80,22 @@ export async function fetchRepo(owner: string, repo: string, ref?: string): Prom
     ref: resolvedRef,
     cleanup: () => rm(extractDir, { recursive: true, force: true }),
   };
+}
+
+function sizeLimited(source: ReadableStream<Uint8Array>): ReadableStream<Uint8Array> {
+  let bytesSeen = 0;
+  return source.pipeThrough(
+    new TransformStream<Uint8Array, Uint8Array>({
+      transform(chunk, controller) {
+        bytesSeen += chunk.byteLength;
+        if (bytesSeen > MAX_TARBALL_BYTES) {
+          controller.error(new Error(`Repo tarball exceeds the ${MAX_TARBALL_BYTES / (1024 * 1024)}MB limit for this free demo`));
+          return;
+        }
+        controller.enqueue(chunk);
+      },
+    }),
+  );
 }
 
 async function defaultBranch(owner: string, repo: string): Promise<string> {
