@@ -159,6 +159,7 @@ gl_FragColor=vec4(c,1.);}`, { A: S.A, B: S.B, fogc: new T.Vector3(...X.fog), tin
       if (o.glow) { o.glow.position.set(q.position.x - side * .12, -S.hx / OV * 9 / 16 * VIS * 1.02 * D, q.position.z + .1); o.glow.scale.setScalar(1.5 * (.4 + sto)); o.glow.material.opacity = sto * .8; }
       if (s.credit !== false) { // name and role, on the image, while the story keeps moving
         const x0 = side > 0 ? 170 : 1750, al = side > 0 ? 'left' : 'right', c = t - (s.credit || ti + .15), i = out(c / .45), ou = 1 - ss(s.dur - .3, s.dur - .05, t), y = 800, dx = (1 - i) * -36 * side - c * 3 * side;
+        { const v = clamp(c / .2) * ou, q = g.createRadialGradient(0, 0, 0, 0, 0, 1); for (const [k, z] of [[0, .85], [.5, .62], [1, 0]]) q.addColorStop(k, `rgba(4,6,14,${z * v})`); g.save(); g.translate(x0 + dx + side * 230, y + 5); g.scale(520, 200); g.fillStyle = q; g.fillRect(-1, -1, 2, 2); g.restore(); } // soft shade, so flames never eat the words
         g.save(); g.globalAlpha = clamp(c / .2) * ou; g.fillStyle = P.accent; g.fillRect(side > 0 ? x0 + dx : x0 + dx - 92 * i, y - 96, 92 * i, 5); g.restore();
         text(p.name, x0 + dx, y, 88, { font: 'Anton', al, a: clamp(c / .18) * ou, sp: 2, max: 860 }); g.save(); g.shadowColor = 'rgba(0,0,0,.9)'; g.shadowBlur = 18; text(p.role, x0 + dx, y + 62, 50, { col: '#ffe3ae', al, a: clamp((c - .22) / .25) * ou, sp: 1, max: 860 }); g.restore();
       }
