@@ -1,264 +1,272 @@
-# JYOTI: shooting script
+# MATTOMME: shooting script
 
-Generated from `film.yaml`. Running time 4:47.
+Generated from `film.yaml`. Running time 4:42.
 
 
 ## ACT ONE: LAST YEAR, AND TONIGHT
 
 **1. FLASHBACK. LAST YEAR, THE FINAL NIGHT** (0:00, 7s)
 
-Gold rain. One cup above a sea of hands. This is what the villain wants to switch off.
+Gold rain. One cup above a sea of hands.
 
-> **VEENA (on the phone):** ಕಳೆದ ವರ್ಷ, ಈ ನಗರ ಚಾಂಪಿಯನ್ ಆಯಿತು.
+> **KATHA:** ಕಳೆದ ವರ್ಷ, ಕಪ್ ನಮ್ಮದಾಯ್ತು.
 
 **2. LAST YEAR, THE STANDS** (0:07, 4s)
 
 The people who never sat down.
 
-**3. EXT. THE CITY, TONIGHT** (0:11, 11s)
+> **KATHA:** ಕೆಲವರು ಅಂದ್ರು... ಅದೃಷ್ಟ ಅಂತ.
+
+**3. INT. THE TEAM ROOM** (0:11, 6s)
+
+Last year's cup on its pedestal, a bar of light running over the gold.
+
+> **KATHA:** ಅದೃಷ್ಟ ಒಂದ್ಸಲ ಬರುತ್ತೆ.
+
+> **KATHA:** ನಾವು... ಮತ್ತೆ ಬರ್ತೀವಿ.
+
+**4. EXT. THE CITY, TONIGHT** (0:17, 11s)
 
 A voice on every screen. The districts die one by one.
 
 > **VESPER (on the phone):** ಶುಭ ಸಂಜೆ, ಚಾಂಪಿಯನ್ಸ್.
 
-> **VESPER (on the phone):** ಇಂದು ಮಧ್ಯರಾತ್ರಿ, ನಿಮ್ಮ ಜ್ಯೋತಿ ಆರಿಹೋಗುತ್ತದೆ.
+> **VESPER (on the phone):** ಇವತ್ತು ರಾತ್ರಿ, ಆ ಕಪ್ ನನ್ನದು.
 
-**4. INT. THE OLD HALL** (0:22, 5s)
-
-The Seal, the stone heart of the champions, cracks, glows and bursts.
-
-> **VESPER (on the phone):** ಅದರ ಹೃದಯವನ್ನೇ ಒಡೆದುಬಿಟ್ಟೆ.
-
-**5. INT. TOP FLOOR, NO LIGHTS** (0:27, 6s)
+**5. INT. TOP FLOOR, NO LIGHTS** (0:28, 6s)
 
 He is already moving before the voice has finished.
 
-> **OWNER1:** ಒಂದು ಚೂರು ಇನ್ನೂ ನಮ್ಮ ಬಳಿ ಇದೆ.
-
-**6. INSERT. THE LAST PIECE** (0:33, 5s)
-
-A shard of the Seal, still burning inside.
-
-> **VEENA (on the phone):** ಮಧ್ಯರಾತ್ರಿಯೊಳಗೆ ಇದು ಕೋಟೆ ಸೇರಬೇಕು.
+> **OWNER1:** ಕಪ್ ನಮ್ಮ ಮನೇಲಿದೆ. ಧೈರ್ಯ ಇದ್ರೆ, ಬಂದು ಮುಟ್ಟು.
 
 
 ## ACT TWO: THE RUN
 
-**7. EXT. EXPRESSWAY** (0:38, 6s)
+**6. EXT. EXPRESSWAY** (0:34, 6s)
 
-The flame is strapped to a motorbike. Full lean, no brakes.
+The cup is strapped behind him. Full lean, no brakes.
 
-> **VEENA (on the phone):** ಹೊರಡು. ಹಿಂತಿರುಗಿ ನೋಡಬೇಡ.
+> **VEENA (on the phone):** ಕಪ್ ಕೋಟೆ ಸೇರಬೇಕು. ಮಧ್ಯರಾತ್ರಿಯೊಳಗೆ!
 
-**8. EXT. EXPRESSWAY** (0:44, 3s)
+**7. EXT. EXPRESSWAY** (0:40, 3s)
 
 The back wheel, a hand above the wet road.
 
-**9. EXT. OVER THE RIVER** (0:47, 6s)
+**8. EXT. OVER THE RIVER** (0:43, 7s)
 
 The bridge is closed. The cable is not.
 
-> **VEENA (on the phone):** ಸೇತುವೆ ಮುಚ್ಚಿದೆ. ಮೇಲಿಂದ ಹೋಗು.
+> **VEENA (on the phone):** ಸೇತುವೆ ಮುಚ್ಚಿದೆ!
 
-**10. EXT. OVER THE RIVER** (0:53, 3s)
+> **KATHA:** ದಾರಿ ಇಲ್ಲ ಅಂದ್ರೆ, ನಾವೇ ದಾರಿ.
 
-The team name coming straight at us, the flame at his hip.
+**9. EXT. OVER THE RIVER** (0:50, 3s)
 
-**11. EXT. EXPRESSWAY** (0:56, 3s)
+The team name coming straight at us, the cup at his hip.
+
+**10. EXT. EXPRESSWAY** (0:53, 3s)
 
 Two black cars. No number plates.
 
 > **VESPER (on the phone):** ಅವರನ್ನು ತಡೆಯಿರಿ.
 
-**12. EXT. EXPRESSWAY** (0:59, 3s)
+**11. EXT. EXPRESSWAY** (0:56, 3s)
 
 The nose of the car fills the road.
 
-**13. EXT. EXPRESSWAY, THE FOOTBRIDGE** (1:02, 5s)
+**12. EXT. EXPRESSWAY, THE FOOTBRIDGE** (0:59, 5s)
 
 Sideways, at full speed, under a bridge full of supporters.
 
-**14. EXT. OLD TOWN, BLACKOUT** (1:07, 9s)
+> **KATHA:** ತಡೆಯೋಕೆ ಬಂದವರು, ಹಿಂದೇನೇ ಉಳಿದ್ರು.
+
+**13. EXT. OLD TOWN, BLACKOUT** (1:04, 9s)
 
 Every lamp in the city is dead. One supporter lifts a phone. Then ten thousand.
 
-> **VEENA (on the phone):** ನಗರ ಕತ್ತಲಾಗಿದೆ.
+> **KATHA:** ನಗರ ಕತ್ತಲಾಗಿದೆ.
 
 > **ARMY (on the phone):** ನಾವಿದ್ದೇವೆ!
 
-**15. EXT. OLD TOWN, BLACKOUT** (1:16, 4s)
+**14. EXT. OLD TOWN, BLACKOUT** (1:13, 5s)
 
 One supporter, one phone, one small light.
 
-**16. EXT. NEON ALLEY** (1:20, 6s)
+> **KATHA:** ಆಡೋರು ಹನ್ನೊಂದು ಜನ. ಹನ್ನೆರಡನೆಯವರು... ಇವರು.
 
-An auto-rickshaw on two wheels, supporters hanging off both sides.
+**15. EXT. NEON ALLEY** (1:18, 6s)
+
+An auto-rickshaw on two wheels. A supporter hangs off the side with the cup held high.
 
 > **ARMY (on the phone):** ಗಟ್ಟಿಯಾಗಿ ಹಿಡಿದುಕೋ ಅಣ್ಣ!
 
-**17. EXT. EXPRESSWAY, THE ROADBLOCK** (1:26, 5s)
+**16. EXT. EXPRESSWAY, THE ROADBLOCK** (1:24, 6s)
 
 Autos slide in from both sides and shut the road. The hunters stop.
 
 > **VESPER (on the phone):** ದಾರಿ ಬಿಡಿ!
 
-> **ARMY (on the phone):** ಇದು ನಮ್ಮ ದಾರಿ!
+> **ARMY (on the phone):** ಕಪ್ ಬೇಕಾ? ಮೊದಲು ನಮ್ಮನ್ನ ದಾಟು!
 
-**18. EXT. EXPRESSWAY, THE ROADBLOCK** (1:31, 4s)
+**17. EXT. EXPRESSWAY, THE ROADBLOCK** (1:30, 4s)
 
 Nobody moves. Nobody is going to move.
 
-**19. EXT. ROOFTOPS, RAIN** (1:35, 6s)
+**18. EXT. ROOFTOPS, RAIN** (1:34, 6s)
 
-The flame falls between two roofs. The wicketkeeper goes for it, full stretch.
+The cup falls between two roofs. The wicketkeeper goes for it, full stretch.
 
 > **VEENA (on the phone):** ಬೀಳಲು ಬಿಡಬೇಡ!
 
-**20. EXT. THE DOCKS** (1:41, 6s)
+**19. EXT. THE DOCKS** (1:40, 6s)
 
-He rides a swinging container across the yard. Supporters are waiting below.
+He rides a swinging container across the yard, the cup in his arm. Supporters are waiting below.
 
-**21. EXT. THE RIVER** (1:47, 6s)
+> **KATHA:** ಗೆಲ್ಲೋದು ಕಷ್ಟ.
+
+> **KATHA:** ಗೆದ್ದಿದ್ದನ್ನ ಉಳಿಸ್ಕೊಳ್ಳೋದು... ಇನ್ನೂ ಕಷ್ಟ.
+
+**20. EXT. THE RIVER** (1:46, 6s)
 
 A speedboat jumps its own wake across the dark city.
 
 > **VEENA (on the phone):** ಅಲೆಗಳನ್ನು ಸೀಳಿಕೊಂಡು ಹೋಗು!
 
-**22. EXT. THE RIVER** (1:53, 3s)
+**21. EXT. THE RIVER** (1:52, 3s)
 
-One hand on the wheel. The supporter behind him has the flag.
+One hand on the wheel. The cup on the dash.
 
-**23. INSERT. THE COUNTDOWN** (1:56, 3s)
+> **KATHA:** ಕಷ್ಟ ಅಂದ್ರೆ... ನಮಗಿಷ್ಟ.
+
+**22. INSERT. THE COUNTDOWN** (1:55, 3s)
 
 Two hours.
 
-**24. EXT. ROOFTOP, THE DRONES** (1:59, 7s)
+**23. EXT. ROOFTOP, THE DRONES** (1:58, 7s)
 
 He lifts his hands. Sixty drones rise and draw a face in the sky for the whole city to see.
 
 > **VESPER (on the phone):** ನಾನು ನಿಮ್ಮನ್ನು ನೋಡುತ್ತಿದ್ದೇನೆ.
 
-> **VEENA (on the phone):** ನೋಡು. ಚೆನ್ನಾಗಿ ನೋಡು.
+> **KATHA:** ನೋಡು. ಚೆನ್ನಾಗಿ ನೋಡು.
 
-**25. EXT. NIGHT TRAIN** (2:06, 3s)
+**24. EXT. NIGHT TRAIN** (2:05, 3s)
 
 The last train out of the city does not stop.
 
-**26. EXT. NIGHT TRAIN, THE ROOF** (2:09, 6s)
+**25. EXT. NIGHT TRAIN, THE ROOF** (2:08, 6s)
 
 Walking the roof of the train, into the wind.
 
-> **VEENA (on the phone):** ಈ ರೈಲು ನಿಲ್ಲುವುದಿಲ್ಲ.
+> **KATHA:** ಈ ರೈಲು ನಿಲ್ಲಲ್ಲ. ನಾವೂ ನಿಲ್ಲಲ್ಲ.
 
-**27. EXT. NIGHT TRAIN, THE ROOF** (2:15, 3s)
+**26. EXT. NIGHT TRAIN, THE ROOF** (2:14, 3s)
 
-The shirt, the flame and the flag in the wind.
+The shirt and the cup in the wind.
 
-**28. EXT. THE BRIDGE** (2:18, 4s)
+**27. EXT. THE BRIDGE** (2:17, 4s)
 
-The bridge ahead of them goes. Stone, fire, dust, and the river closing over all of it.
+The bridge ahead of them goes. Stone, dust, and the river closing over all of it.
 
-**29. EXT. ABOVE THE VALLEY** (2:22, 6s)
+**28. EXT. ABOVE THE VALLEY** (2:21, 6s)
 
-Off the edge, and into the air under a red and gold canopy.
+Off the edge, and into the air under a navy and coral canopy.
 
 > **VEENA (on the phone):** ಹಾರು!
 
 
-## ACT THREE: THE DARK
+## ACT THREE: THE OLD FORT
 
-**30. EXT. THE RIVER GORGE** (2:28, 7s)
+**29. EXT. THE RIVER GORGE** (2:27, 7s)
 
-A round river boat between the boulders. Lamps lit along both banks to guide him.
+A round river boat between the boulders. Supporters on both banks light the way with their phones.
 
-> **VEENA (on the phone):** ರಸ್ತೆ ಇಲ್ಲ. ಬೆಳಕಿಲ್ಲ.
+> **KATHA:** ರಸ್ತೆ ಇಲ್ಲ. ಬೆಳಕಿಲ್ಲ.
 
-> **VEENA (on the phone):** ಆದರೆ ಜನ ಇದ್ದಾರೆ.
+> **KATHA:** ಆದರೆ ಜನ ಇದ್ದಾರೆ.
 
-**31. EXT. THE OUTER WALL** (2:35, 6s)
+**30. EXT. THE OUTER WALL** (2:34, 6s)
 
 Straight up thirteen metres of old stone. The 12th Man Army has the other end of the rope.
 
 > **ARMY (on the phone):** ಎಳೆಯಿರಿ! ಎಳೆಯಿರಿ!
 
-**32. EXT. THE OUTER WALL** (2:41, 3s)
+**31. EXT. THE OUTER WALL** (2:40, 3s)
 
 Glove, rope, boot, stone.
 
-**33. EXT. FOREST** (2:44, 4s)
-
-One small light between the trees.
-
-**34. EXT. FOREST, THE FORD** (2:48, 6s)
+**32. EXT. FOREST, THE FORD** (2:43, 6s)
 
 Headlights, then water everywhere.
 
 > **ARMY (on the phone):** ಬಿಡಬೇಡ! ಹೋಗು!
 
-**35. EXT. THE OLD FORT** (2:54, 6s)
+**33. EXT. THE OLD FORT** (2:49, 6s)
 
 A drone maps it from the dark: points, then a mesh, then thousand-year-old stone.
 
-> **VEENA (on the phone):** ಅಗೋ. ಹಳೆಯ ಕೋಟೆ.
+> **KATHA:** ಅಗೋ. ನಮ್ಮ ಕೋಟೆ.
 
-**36. EXT. THE FORT, RAMPARTS** (3:00, 7s)
+**34. EXT. THE FORT, RAMPARTS** (2:55, 7s)
 
-He lights the first beacon. The next hill answers, and the next.
+He lifts the cup over the wall. Hill after hill answers with a beam of light.
 
-> **VEENA (on the phone):** ನಾಡಿಗೆಲ್ಲ ತಿಳಿಯಲಿ.
+> **KATHA:** ಎಲ್ಲರೂ ನೋಡ್ಲಿ. ಕಪ್ ಇನ್ನೂ ನಮ್ಮ ಕೈಲಿದೆ.
 
-**37. EXT. THE FORT GATE** (3:07, 7s)
+**35. EXT. THE FORT GATE** (3:02, 7s)
 
 A gate nobody has moved in a thousand years. He does not push it alone.
 
-> **VEENA (on the phone):** ಒಬ್ಬರಿಂದ ಆಗುವುದಿಲ್ಲ.
+> **KATHA:** ಒಬ್ಬರಿಂದ ಆಗುವುದಿಲ್ಲ.
 
 > **ARMY (on the phone):** ಎಲ್ಲರೂ ಸೇರಿ!
 
-**38. INSERT. THE COUNTDOWN** (3:14, 3s)
+**36. INSERT. THE COUNTDOWN** (3:09, 3s)
 
 Nineteen seconds.
 
-**39. EXT. THE FORT, THE ROAD OF LIGHT** (3:17, 9s)
+**37. EXT. THE FORT, THE LAST WALK** (3:12, 9s)
 
-The captain is the only one who walks. The whole 12th Man Army opens a road for him.
+The captain is the only one who walks. The whole 12th Man Army opens a road, and the cup comes home.
 
-> **VEENA (on the phone):** ನಾಯಕ ಬಂದ.
+> **KATHA:** ನಾಯಕ ಬಂದ್ರು. ಕಪ್ ಬಂತು.
 
-**40. BLACK** (3:26, 6s)
+**38. BLACK** (3:21, 5s)
 
 Silence. Just the words.
 
-> **VEENA (on the phone):** ಹದಿನಾರು ಜೋಡಿ ಕೈಗಳು.
+> **KATHA:** ಹದಿನಾರು ಜೋಡಿ ಕೈಗಳು.
 
-> **VEENA (on the phone):** ಒಂದೇ ಜ್ಯೋತಿ.
+> **KATHA:** ಒಂದೇ ಕಪ್.
 
 
-## ACT FOUR: HOME
+## ACT FOUR: ONCE MORE
 
-**41. INT. THE OLD HALL** (3:32, 6s)
-
-The flame goes home. Every fragment lifts, turns, and remembers its place.
-
-> **VEENA (on the phone):** ಮಧ್ಯರಾತ್ರಿ.
-
-**42. INT. THE OLD HALL** (3:38, 10s)
+**39. INT. THE ROOM BEHIND EVERY SCREEN** (3:26, 10s)
 
 Slow footsteps. The voice from every screen has a face, and it is smiling.
 
-> **OWNER2:** ಕತ್ತಲು ನನಗೆ ಬೇಕಿರಲಿಲ್ಲ.
+> **OWNER2:** ಕಪ್ ನನಗೆ ಬೇಕಿರಲಿಲ್ಲ.
 
-> **OWNER2:** ಚಾಂಪಿಯನ್ನರ ಹಸಿವು ಇನ್ನೂ ಇದೆಯೇ ಎಂದು ನೋಡಬೇಕಿತ್ತು.
+> **OWNER2:** ನಿಮ್ಮ ಹಸಿವು ಇನ್ನೂ ಇದೆಯಾ ಅಂತ ನೋಡಬೇಕಿತ್ತು.
 
-**43. EXT. THE CITY, MIDNIGHT** (3:48, 19s)
+**40. INT. THE TEAM ROOM** (3:36, 7.6s)
+
+The cup is home. A second light comes on, over an empty pedestal.
+
+> **KATHA:** ಒಂದು... ಇಲ್ಲಿದೆ.
+
+> **KATHA:** ಇನ್ನೊಂದರ ಜಾಗ... ಖಾಲಿ ಇದೆ.
+
+**41. EXT. THE CITY, MIDNIGHT** (3:43, 19s)
 
 District by district the lights return. Fireworks. Eighteen faces burn across the towers.
 
-> **VEENA (on the phone):** ಬೆಳಕು ಮರಳಿ ಬಂತು.
+> **KATHA:** ಒಂದ್ಸಲ ಗೆದ್ರೆ, ಇತಿಹಾಸ.
 
-> **VEENA (on the phone):** ನಗರ ಅವರ ಹೆಸರನ್ನು ಕೂಗಿತು.
+> **KATHA:** ಎರಡನೇ ಸಲ ಗೆದ್ರೆ... ಅದು ಅಭ್ಯಾಸ.
 
-**44. EXT. THE FORT, DAWN** (4:07, 10s)
+**42. EXT. THE FORT, DAWN** (4:02, 10s)
 
 Everyone who carried it, and everyone who carried them.
 
@@ -266,22 +274,24 @@ Everyone who carried it, and everyone who carried them.
 
 > **ARMY (on the phone):** ಟೈಟನ್ಸ್! ಟೈಟನ್ಸ್! ಟೈಟನ್ಸ್!
 
-**45. EXT. THE FORT, DAWN** (4:17, 4s)
+**43. EXT. THE FORT, DAWN** (4:12, 4s)
 
-The flame, held up by all of them.
+The cup, held up by all of them.
 
-**46. INT. THE DRESSING ROOM** (4:21, 11s)
+> **ARMY (on the phone):** ಮತ್ತೊಮ್ಮೆ! ಮತ್ತೊಮ್ಮೆ!
+
+**44. INT. THE DRESSING ROOM** (4:16, 11s)
 
 One shirt for each of them. At the end of the row, one for the supporter.
 
-> **VEENA (on the phone):** ಗೋಡೆಯ ಮೇಲೆ ಹದಿನಾರು ಹೆಸರು.
+> **KATHA:** ಗೋಡೆಯ ಮೇಲೆ ಹದಿನಾರು ಹೆಸರು.
 
-> **VEENA (on the phone):** ಕೊನೆಯದು... ನಿಮ್ಮದು.
+> **KATHA:** ಕೊನೆಯದು... ನಿಮ್ಮದು.
 
-**47. TITLE** (4:32, 9s)
+**45. TITLE** (4:27, 9s)
 
 Team name. Tagline.
 
-**48. TAG. BLACK** (4:41, 6s)
+**46. TAG. BLACK** (4:36, 6s)
 
 A phone buzzes. This time it is yours.
